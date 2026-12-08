@@ -1,3 +1,13 @@
-neovim_source_path: /etc/apt/sources.list.d/neovim.list
+neovim_version: v0.12.7
+neovim_archive_name: nvim-linux-x86_64.tar.gz
+neovim_release_url: "https://github.com/neovim/neovim/releases/download/{{ neovim_version }}"
+neovim_archive_url: "{{ neovim_release_url }}/{{ neovim_archive_name }}"
+# Release has no shasum.txt: update this with neovim_version
+neovim_archive_sha256: bb488a65a18b75c4bf35f128ac91b962eab845ba0e89685f33609b70f6090a12
+neovim_local: "{{ ansible_facts['env']['HOME'] }}/.local"
+neovim_local_share: "{{ neovim_local }}/share"
+neovim_opt_path: "{{ neovim_local }}/opt"
+neovim_install_path: "{{ neovim_opt_path }}/nvim-{{ neovim_version }}"
+neovim_nvim_bin: "{{ neovim_local }}/bin/nvim"
 neovim_config_git_url: https://github.com/automas-dev/dotfiles-nvim.git
 neovim_config_path: "{{ ansible_facts['env']['HOME'] }}/.config/nvim"
