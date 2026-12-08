@@ -1,0 +1,4 @@
+neovim_version: v0.12.7
+neovim_archive_name: nvim-linux-x86_64.tar.gz
+# Release has no shasum.txt: update this with neovim_version or neovim_archive_name
+neovim_archive_sha256: bb488a65a18b75c4bf35f128ac91b962eab845ba0e89685f33609b70f6090a12
