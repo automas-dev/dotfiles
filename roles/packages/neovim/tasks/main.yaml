@@ -8,47 +8,90 @@
 - name: Install neovim Ubuntu
   when: ansible_facts["distribution"] == "Ubuntu"
   block:
-    - name: Ubuntu Pre 24
-      when: ansible_facts["distribution_major_version"] | int < 24
-      block:
-        # PPA reportedly not working, using older nvim version from apt
-        # - name: Add Neovim PPA
-        #   become: true
-        #   ansible.builtin.apt_repository:
-        #     repo: ppa:neovim-ppa/stable
-
-        - name: Add Vim PPA
-          become: true
-          ansible.builtin.apt_repository:
-            repo: ppa:jonathonf/vim
-
-        - name: Update Apt Repositories
-          become: true
-          ansible.builtin.package:
-            update_cache: true
-          changed_when: false
-
     - name: Install vim
       become: true
       ansible.builtin.package:
         state: latest
         name: vim
 
-    - name: Install neovim
-      become: true
-      ansible.builtin.package:
-        state: latest
-        name: neovim
-
     - name: Install vim-gtk for clipboard support
       become: true
       ansible.builtin.package:
         state: latest
-        name: vim-gtk
-      when: ansible_facts["distribution_major_version"] | int < 24
+        name: vim-gtk3
       tags:
         - desktop
         - vim-clipboard
+
+    - name: Install neovim from apt
+      become: true
+      ansible.builtin.package:
+        name: neovim
+        state: latest
+      when: neovim_use_apt
+
+    - name: Remove old neovim symlinks from ~/.local
+      ansible.builtin.file:
+        path: "{{ item }}"
+        state: absent
+      loop:
+        - "{{ neovim_local }}/bin/nvim"
+        - "{{ neovim_local_share }}/applications/nvim.desktop"
+        - "{{ neovim_local_share }}/icons/hicolor/128x128/apps/nvim.png"
+        - "{{ neovim_local_share }}/man/man1/nvim.1"
+      when: neovim_use_apt
+
+    - name: Install neovim from release archive
+      when: not neovim_use_apt
+      block:
+        - name: Remove apt neovim
+          become: true
+          ansible.builtin.package:
+            state: absent
+            name: neovim
+
+        - name: Create neovim install paths
+          ansible.builtin.file:
+            path: "{{ item }}"
+            state: directory
+            mode: "0755"
+          loop:
+            - "{{ neovim_opt_path }}"
+            - "{{ neovim_install_path }}"
+            - "{{ neovim_local_share }}/applications"
+            - "{{ neovim_local_share }}/icons/hicolor/128x128/apps"
+            - "{{ neovim_local_share }}/man/man1"
+
+        - name: Download neovim archive
+          ansible.builtin.get_url:
+            url: "{{ neovim_archive_url }}"
+            dest: "{{ neovim_opt_path }}/{{ neovim_archive_name }}"
+            checksum: "sha256:{{ neovim_archive_sha256 }}"
+            mode: "0644"
+
+        - name: Extract neovim archive
+          ansible.builtin.unarchive:
+            src: "{{ neovim_opt_path }}/{{ neovim_archive_name }}"
+            dest: "{{ neovim_install_path }}"
+            remote_src: true
+            extra_opts:
+              - --strip-components=1
+            creates: "{{ neovim_install_path }}/bin/nvim"
+
+        - name: Link neovim files into ~/.local
+          ansible.builtin.file:
+            src: "{{ neovim_install_path }}/{{ item.src }}"
+            dest: "{{ item.dest }}"
+            state: link
+          loop:
+            - src: bin/nvim
+              dest: "{{ neovim_nvim_bin }}"
+            - src: share/applications/nvim.desktop
+              dest: "{{ neovim_local_share }}/applications/nvim.desktop"
+            - src: share/icons/hicolor/128x128/apps/nvim.png
+              dest: "{{ neovim_local_share }}/icons/hicolor/128x128/apps/nvim.png"
+            - src: share/man/man1/nvim.1
+              dest: "{{ neovim_local_share }}/man/man1/nvim.1"
 
 - name: Install Config
   ansible.builtin.git:
@@ -78,14 +121,14 @@
     - user_config
 
 - name: Plugged Install
-  ansible.builtin.command: "nvim +'PlugInstall --sync' +qa"
+  ansible.builtin.command: "{{ neovim_nvim_bin }} +'PlugInstall --sync' +qa"
   args:
     creates: "{{ neovim_config_path }}/plugged"
   tags:
     - user_config
 
 - name: CoC Install
-  ansible.builtin.command: "nvim +'CocUpdate' +qa"
+  ansible.builtin.command: "{{ neovim_nvim_bin }} +'CocUpdate' +qa"
   args:
     creates: "{{ neovim_config_path }}/plugged/coc.nvim/node_modules/"
   tags:
