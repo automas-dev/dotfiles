@@ -4,6 +4,7 @@ neovim_local: "{{ ansible_facts['env']['HOME'] }}/.local"
 neovim_local_share: "{{ neovim_local }}/share"
 neovim_opt_path: "{{ neovim_local }}/opt"
 neovim_install_path: "{{ neovim_opt_path }}/nvim-{{ neovim_version }}"
-neovim_nvim_bin: "{{ neovim_local }}/bin/nvim"
+neovim_use_apt: "{{ ansible_facts['distribution'] == 'Ubuntu' and ansible_facts['distribution_major_version'] | int >= 26 }}"
+neovim_nvim_bin: "{{ '/usr/bin/nvim' if neovim_use_apt else neovim_local + '/bin/nvim' }}"
 neovim_config_git_url: https://github.com/automas-dev/dotfiles-nvim.git
 neovim_config_path: "{{ ansible_facts['env']['HOME'] }}/.config/nvim"
