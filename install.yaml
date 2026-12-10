@@ -7,8 +7,9 @@
       ansible.builtin.group_by:
         key: os_{{ ansible_facts['distribution'] }}
 
-- hosts: os_Archlinux
-  gather_facts: False
+- name: Archlinux pre-install
+  hosts: os_Archlinux
+  gather_facts: false
   roles:
     - pacman_conf
     - update_keyring
@@ -34,16 +35,13 @@
 
     # Desktop
     # - desktop/fonts
-    - desktop/config
 
     # Desktop Applications
     # - apps/blender
     # - apps/arduino
-    - apps/appimage_launcher
-    - apps/gnome-terminal
-    - apps/google-chrome
+    - apps/gnome_terminal
+    - apps/google_chrome
     - apps/inkscape
-    - apps/play_on_linux
     - apps/virtualbox
     - apps/vscode
     - apps/webots
@@ -55,9 +53,9 @@
     - bash_config
     - project_templates
     - gitprompt
-    #- backup/client
+    # - backup/client
 
-    #- name: Enable backups
+    # - name: Enable backups
     #  hosts: tom-lan
     #  vars:
     #    restic_public_key: "{{ lookup('file', lookup('env', 'HOME') + '/.ssh/id_ed25519.pub') }}"

@@ -19,7 +19,6 @@ packages_all:
     - gnupg
     - httpie
     - lolcat
-    - neofetch
     - nmap
     - openconnect
     - ranger
@@ -48,3 +47,5 @@ packages_archlinux:
     - inetutils
   extra:
     - htop
+    # Arch only: Ubuntu dropped neofetch in 26.04
+    - neofetch

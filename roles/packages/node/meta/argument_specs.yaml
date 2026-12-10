@@ -1,0 +1,6 @@
+argument_specs:
+  main:
+    options:
+      node_version:
+        type: int
+        description: Node major version that nvm installs and makes default

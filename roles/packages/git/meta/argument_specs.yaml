@@ -1,0 +1,9 @@
+argument_specs:
+  main:
+    options:
+      git_user_name:
+        type: str
+        description: user.name in ~/.gitconfig
+      git_user_email:
+        type: str
+        description: user.email in ~/.gitconfig

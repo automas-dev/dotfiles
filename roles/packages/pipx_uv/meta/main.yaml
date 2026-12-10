@@ -1,2 +1,10 @@
+galaxy_info:
+  author: automas-dev
+  description: Install uv with pipx and its bash completion
+  license: none
+  min_ansible_version: '2.16'
+  platforms:
+    - name: Ubuntu
+    - name: ArchLinux
 dependencies:
   - role: packages/pipx

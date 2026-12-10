@@ -14,7 +14,6 @@
   roles:
     - packages/docker
     - packages/python
-    - packages/python_extra
     - packages/rust
     - packages/node
     - packages/ansible
@@ -35,7 +34,6 @@
     - desktop/apps
     - packages/bluetooth
     - desktop/fonts
-    - desktop/config
     - apps/alacritty
     - apps/blender
   tags:

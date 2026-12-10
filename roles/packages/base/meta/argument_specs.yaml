@@ -1,0 +1,4 @@
+argument_specs:
+  main:
+    description:
+      - Tasks tagged extra install the optional tools.

@@ -1,14 +1,5 @@
-- name: Check if Yay is installed
-  ansible.builtin.command: yay --version
-  register: yay_exists
-  changed_when: false
-  ignore_errors: true
-  when: ansible_facts["distribution"] == "Archlinux"
-  tags:
-    - skip_ansible_lint
-
 - name: Install Yay
-  when: yay_exists is failed and ansible_distribution == "Archlinux"
+  when: ansible_facts["distribution"] == "Archlinux"
   block:
     - name: Clone Yay AUR
       ansible.builtin.git:
@@ -20,5 +11,4 @@
       ansible.builtin.command: makepkg -si --noconfirm
       args:
         chdir: "{{ yay_build_path }}"
-      tags:
-        - skip_ansible_lint
+        creates: /usr/bin/yay

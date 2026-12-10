@@ -10,17 +10,18 @@
 - name: Install Webots Ubuntu
   when: ansible_facts["distribution"] == "Ubuntu"
   block:
-    - name: Install apt repo
-      ansible.builtin.import_role:
-        name: install_apt_repo
-      vars:
-        source_name: Cyberbotics
-        source_url: https://cyberbotics.com/debian
-        key_url: https://cyberbotics.com/Cyberbotics.asc
-        distribution: binary-amd64/
+    # Flat repo: the suite is a path and there are no components
+    - name: Add Cyberbotics apt repo
+      become: true
+      ansible.builtin.deb822_repository:
+        name: cyberbotics
+        uris: https://cyberbotics.com/debian
+        suites: binary-amd64/
+        signed_by: https://cyberbotics.com/Cyberbotics.asc
+        install_python_debian: true
 
     - name: Install webots
       become: true
-      ansible.builtin.package:
-        state: present
+      ansible.builtin.apt:
+        update_cache: true
         name: webots

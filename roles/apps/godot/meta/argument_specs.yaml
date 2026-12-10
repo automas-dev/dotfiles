@@ -1,0 +1,8 @@
+argument_specs:
+  main:
+    description:
+      - x86_64 only.
+    options:
+      godot_version:
+        type: str
+        description: Godot release to download

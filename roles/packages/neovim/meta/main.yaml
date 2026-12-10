@@ -1,3 +1,11 @@
+galaxy_info:
+  author: automas-dev
+  description: Install neovim and clone the dotfiles-nvim config
+  license: none
+  min_ansible_version: '2.16'
+  platforms:
+    - name: Ubuntu
+    - name: ArchLinux
 dependencies:
   - role: package_cache
   - role: packages/node

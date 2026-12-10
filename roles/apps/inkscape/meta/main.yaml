@@ -1,2 +1,10 @@
+galaxy_info:
+  author: automas-dev
+  description: Install Inkscape
+  license: none
+  min_ansible_version: '2.16'
+  platforms:
+    - name: Ubuntu
+    - name: ArchLinux
 dependencies:
   - role: package_cache

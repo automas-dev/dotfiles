@@ -1,0 +1,4 @@
+argument_specs:
+  main:
+    description:
+      - Uses Docker's apt repo on Ubuntu.

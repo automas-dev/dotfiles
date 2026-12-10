@@ -1,0 +1,9 @@
+argument_specs:
+  main:
+    options:
+      bash_completion_dir:
+        type: str
+        description: Folder for bash completion scripts
+      pipx_venv_dir:
+        type: str
+        description: Folder where pipx keeps its venvs

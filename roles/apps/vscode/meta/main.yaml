@@ -1,2 +1,9 @@
+galaxy_info:
+  author: automas-dev
+  description: Install VS Code from Microsoft's .deb
+  license: none
+  min_ansible_version: '2.16'
+  platforms:
+    - name: Ubuntu
 dependencies:
   - role: package_cache

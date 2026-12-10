@@ -1,0 +1,4 @@
+argument_specs:
+  main:
+    description:
+      - Also adds the user to the uucp group for serial port access.
