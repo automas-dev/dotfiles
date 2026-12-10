@@ -1,0 +1,8 @@
+galaxy_info:
+  author: automas-dev
+  description: Let the current user run sudo without a password
+  license: none
+  min_ansible_version: '2.16'
+  platforms:
+    - name: Ubuntu
+    - name: ArchLinux

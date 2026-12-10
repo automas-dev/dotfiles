@@ -1,0 +1,6 @@
+argument_specs:
+  main:
+    options:
+      project_templates_git_url:
+        type: str
+        description: Templates repository to clone

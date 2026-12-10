@@ -1,2 +1,9 @@
+galaxy_info:
+  author: automas-dev
+  description: Move Docker's data folder with daemon.json and restart Docker
+  license: none
+  min_ansible_version: '2.16'
+  platforms:
+    - name: Ubuntu
 dependencies:
   - role: packages/docker

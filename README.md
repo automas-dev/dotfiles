@@ -42,6 +42,30 @@ in the hosts file.
 ./install_server.yaml --ask-become-pass -u thomas
 ```
 
+## Roles
+
+[ROLES.md](ROLES.md) lists every role with what it does, which OS it supports
+and its inputs. It is generated from each role's `meta/` files, so to document a
+role:
+
+- `meta/main.yaml`: set `galaxy_info.description` (one line) and
+  `galaxy_info.platforms`.
+- `meta/argument_specs.yaml`: add it when the role takes inputs or needs a
+  longer description. Ansible checks the inputs against it when the role runs.
+  Put defaults in `defaults/main.yaml` as usual, not in the spec.
+
+Then run `make docs` and commit `ROLES.md`. CI fails if it is out of date.
+
+## Linting
+
+```sh
+pip install -r requirements-dev.txt
+make lint
+```
+
+This runs yamllint and ansible-lint (production profile). Where a rule has to be
+broken, use a `# noqa: <rule>` comment on that line with a short reason.
+
 ## Using Vaults
 
 Vaults can be included with `-e@vaults/vault_name.yml --ask-vault-pass`
@@ -141,6 +165,3 @@ To install the os without encrypting the hard drive, run `install.sh` in place o
 
 - mdadm for raid
 
-## Errors
-
-User desktop keyboard interval fails when desktop is installed at same time.

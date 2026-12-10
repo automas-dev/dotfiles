@@ -1,0 +1,4 @@
+argument_specs:
+  main:
+    description:
+      - 'Destructive: make sure your SSH key works first.'

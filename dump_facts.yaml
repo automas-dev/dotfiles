@@ -1,18 +1,17 @@
 #!/usr/bin/env ansible-playbook
+# Write facts and host vars to JSON files in the current directory for debugging
 
-- name: Gather facts about localhost
-  hosts: localhost
-
-- name: Dump vars
-  gather_facts: false
+- name: Dump facts and host vars
   hosts: localhost
   tasks:
-    - ansible.builtin.copy:
+    - name: Write ansible_facts.json
+      ansible.builtin.copy:
         content: "{{ ansible_facts }}"
         dest: ansible_facts.json
-    - ansible.builtin.copy:
+        mode: "0600"
+
+    - name: Write hostvars.json
+      ansible.builtin.copy:
         content: "{{ hostvars }}"
         dest: hostvars.json
-    - ansible.builtin.copy:
-        content: "{{ hostvars['localhost'] }}"
-        dest: local_hostvars.json
+        mode: "0600"

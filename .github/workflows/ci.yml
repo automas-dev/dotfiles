@@ -22,13 +22,21 @@ jobs:
       - name: Install Python
         uses: actions/setup-python@v6
         with:
-          python-version: "3.11"
+          python-version: "3.13"
 
       - name: Install Dependencies
-        run: pip install yamllint
+        run: pip install -r requirements-dev.txt
+
+      # ansible.cfg lists vault password files, and ansible refuses to start
+      # without them. Lint never decrypts anything, so stand-ins are fine.
+      - name: Create stand-in vault password files
+        run: for f in .localhost.vaultpass .server.vaultpass; do echo lint > $f; done
 
       - name: Lint
-        run: yamllint -c yamllint.yml .
+        run: make lint
+
+      - name: Check ROLES.md is up to date
+        run: make docs-check
 
   increment_version:
     name: Increment Version

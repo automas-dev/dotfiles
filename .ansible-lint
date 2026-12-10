@@ -1,4 +1,14 @@
+# https://ansible.readthedocs.io/projects/lint/configuring/
+profile: production
+
+exclude_paths:
+  - .ansible/
+  - .github/
+  - os/
+  - files/
+
 skip_list:
-  - yaml[comments]
-  - yaml[comments]
+  # Roles are nested in folders (packages/git, apps/vscode, ...)
   - role-name[path]
+  # Role variables are not prefixed with the role name yet. Revisit in the refactor.
+  - var-naming[no-role-prefix]

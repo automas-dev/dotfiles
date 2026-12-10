@@ -1,0 +1,8 @@
+argument_specs:
+  main:
+    description:
+      - 'Destructive: edits mdadm.conf and fstab. Not in the server playbook because it does not handle mounting yet.'
+    options:
+      raid_user:
+        type: str
+        description: Group that owns the RAID mount

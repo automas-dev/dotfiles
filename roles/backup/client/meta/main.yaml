@@ -1,3 +1,11 @@
+galaxy_info:
+  author: automas-dev
+  description: Back up the home folder to the backup server with restic on a timer
+  license: none
+  min_ansible_version: '2.16'
+  platforms:
+    - name: Ubuntu
+    - name: ArchLinux
 dependencies:
   - role: local_bin
   - role: package_cache

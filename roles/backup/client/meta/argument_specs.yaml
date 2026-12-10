@@ -1,0 +1,9 @@
+argument_specs:
+  main:
+    description:
+      - Installs restic, a user systemd timer and the backup script, and writes the restic password to ~/.restic_pass.
+    options:
+      restic_password:
+        type: str
+        required: true
+        description: Password of the restic repository on the server. Keep it in a vault.

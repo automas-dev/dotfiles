@@ -1,0 +1,4 @@
+argument_specs:
+  main:
+    description:
+      - An existing ~/.bashrc is left alone.
