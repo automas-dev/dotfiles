@@ -39,7 +39,6 @@
     # Desktop Applications
     # - apps/blender
     # - apps/arduino
-    - apps/gnome_terminal
     - apps/google_chrome
     - apps/inkscape
     - apps/virtualbox

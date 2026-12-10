@@ -39,3 +39,15 @@
     state: present
     name: "{{ packages_archlinux.extra }}"
   when: ansible_facts["distribution"] == "Archlinux"
+
+# Replaces neofetch, which is unmaintained and was dropped from Ubuntu.
+# Ubuntu only packages fastfetch from 25.04 on.
+- name: Install fastfetch
+  become: true
+  ansible.builtin.package:
+    state: present
+    name: fastfetch
+  when: >-
+    ansible_facts["distribution"] == "Archlinux"
+    or (ansible_facts["distribution"] == "Ubuntu" and ansible_facts["distribution_major_version"] | int >= 25)
+  tags: extra

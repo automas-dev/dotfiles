@@ -1,6 +1,6 @@
 galaxy_info:
   author: automas-dev
-  description: Install the Arduino IDE and CLI tools
+  description: Install Arduino IDE 2 and arduino-cli
   license: none
   min_ansible_version: '2.16'
   platforms:

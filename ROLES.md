@@ -5,7 +5,7 @@
 | Role | Description | Platforms |
 | --- | --- | --- |
 | [apps/alacritty](#appsalacritty) | Install the Alacritty terminal and its config | ArchLinux |
-| [apps/arduino](#appsarduino) | Install the Arduino IDE and CLI tools | ArchLinux |
+| [apps/arduino](#appsarduino) | Install Arduino IDE 2 and arduino-cli | ArchLinux |
 | [apps/blender](#appsblender) | Install Blender | ArchLinux |
 | [apps/gnome_terminal](#appsgnome_terminal) | Install GNOME Terminal | Ubuntu, ArchLinux |
 | [apps/godot](#appsgodot) | Install the Godot editor into ~/.local/bin with a desktop entry | Ubuntu, ArchLinux |
@@ -70,9 +70,9 @@ Depends on: `package_cache`
 
 ## apps/arduino
 
-Install the Arduino IDE and CLI tools
+Install Arduino IDE 2 and arduino-cli
 
-Also adds the user to the uucp group for serial port access.
+Also adds the user to the uucp group for serial port access. Ubuntu support comes with the archive installer in the refactor.
 
 Depends on: `package_cache`
 
@@ -85,6 +85,8 @@ Depends on: `package_cache`
 ## apps/gnome_terminal
 
 Install GNOME Terminal
+
+Only for GNOME desktops. KDE ships Konsole, so do not run it on Kubuntu.
 
 Depends on: `package_cache`
 
@@ -241,7 +243,7 @@ Depends on: `package_cache`
 
 Install base command line packages
 
-Tasks tagged extra install the optional tools.
+Tasks tagged extra install the optional tools. fastfetch is only installed on Arch and Ubuntu 25.04 or later.
 
 Depends on: `package_cache`
 

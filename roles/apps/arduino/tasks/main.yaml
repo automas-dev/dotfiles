@@ -3,15 +3,14 @@
   ansible.builtin.package:
     state: present
     name:
-      - arduino
-      - arduino-avr-core
-      - arduino-builder
+      # IDE 2.x. The "arduino" package is the legacy 1.8 IDE.
+      # IDE 2 installs board cores itself, so arduino-avr-core is not needed.
+      - arduino-ide
       - arduino-cli
-      - arduino-docs
-      - arduino-language-server
   when: ansible_facts["distribution"] == "Archlinux"
 
 - name: Add user to serial groups
+  become: true
   ansible.builtin.user:
     name: "{{ ansible_facts['user_id'] }}"
     append: true
