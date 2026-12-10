@@ -22,6 +22,7 @@
 | [desktop/fonts](#desktopfonts) | Install a set of fonts | ArchLinux |
 | [desktop/i3](#desktopi3) | Install the i3 window manager | ArchLinux |
 | [desktop/plasma](#desktopplasma) | Install KDE Plasma and enable SDDM | ArchLinux |
+| [dev_config](#dev_config) | Install user configs for developer tools: ~/.gdbinit and ~/.clang-format | Ubuntu, ArchLinux |
 | [gitprompt](#gitprompt) | Install the git-aware bash prompt | Ubuntu, ArchLinux |
 | [local_bin](#local_bin) | Create ~/.local/bin | Ubuntu, ArchLinux |
 | [mail_system_report](#mail_system_report) | Send a periodic system report with apprise on a user timer | Ubuntu, ArchLinux |
@@ -206,6 +207,12 @@ Depends on: `package_cache`, `packages/xorg`
 Install KDE Plasma and enable SDDM
 
 Depends on: `package_cache`
+
+## dev_config
+
+Install user configs for developer tools: ~/.gdbinit and ~/.clang-format
+
+Existing files are backed up before they are replaced. Put machine-specific gdb settings in ~/.gdbinit.local.
 
 ## gitprompt
 

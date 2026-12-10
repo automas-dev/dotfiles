@@ -50,6 +50,7 @@
     - ssh_keygen
     - no_sudo_password
     - bash_config
+    - dev_config
     - project_templates
     - gitprompt
     # - backup/client

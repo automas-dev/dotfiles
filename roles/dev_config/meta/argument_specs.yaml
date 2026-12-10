@@ -1,0 +1,4 @@
+argument_specs:
+  main:
+    description:
+      - Existing files are backed up before they are replaced. Put machine-specific gdb settings in ~/.gdbinit.local.
