@@ -1,0 +1,7 @@
+# The snap is published by the Blender Foundation and is newer than apt's
+- name: Install Blender
+  become: true
+  community.general.snap:
+    state: present
+    classic: true
+    name: blender

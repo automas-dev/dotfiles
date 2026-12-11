@@ -1,0 +1,67 @@
+# Installs <name>-<version> into ~/.local/opt and links its executable into
+# ~/.local/bin. A new version installs beside the old one and the link moves.
+
+- name: Set install paths for {{ install_archive_name }}
+  ansible.builtin.set_fact:
+    install_archive_home: "{{ ansible_facts['env']['HOME'] }}"
+    install_archive_file: "{{ ansible_facts['env']['HOME'] }}/.cache/dotfiles/{{ install_archive_url | urlsplit('path') | basename }}"
+    install_archive_dir: "{{ ansible_facts['env']['HOME'] }}/.local/opt/{{ install_archive_name }}-{{ install_archive_version }}"
+
+- name: Create folders for {{ install_archive_name }}
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+    mode: "0755"
+  loop:
+    - "{{ install_archive_file | dirname }}"
+    - "{{ install_archive_dir }}"
+    - "{{ install_archive_home }}/.local/bin"
+
+- name: Install unzip for .zip archives
+  become: true
+  ansible.builtin.package:
+    name: unzip
+    state: present
+  when: install_archive_file is search('\\.zip$')
+
+- name: Download {{ install_archive_name }}
+  ansible.builtin.get_url:
+    url: "{{ install_archive_url }}"
+    dest: "{{ install_archive_file }}"
+    checksum: "{{ install_archive_checksum }}"
+    mode: "0644"
+
+- name: Extract {{ install_archive_name }}
+  ansible.builtin.unarchive:
+    src: "{{ install_archive_file }}"
+    dest: "{{ install_archive_dir }}"
+    remote_src: true
+    creates: "{{ install_archive_dir }}/{{ install_archive_bin }}"
+
+- name: Link the command into ~/.local/bin as {{ install_archive_command }}
+  ansible.builtin.file:
+    src: "{{ install_archive_dir }}/{{ install_archive_bin }}"
+    dest: "{{ install_archive_home }}/.local/bin/{{ install_archive_command }}"
+    state: link
+
+- name: Link other files for {{ install_archive_name }}
+  ansible.builtin.file:
+    src: "{{ install_archive_dir }}/{{ item.src }}"
+    dest: "{{ item.dest }}"
+    state: link
+  loop: "{{ install_archive_links }}"
+
+- name: Add a desktop entry for {{ install_archive_name }}
+  when: install_archive_desktop | length > 0
+  block:
+    - name: Create ~/.local/share/applications
+      ansible.builtin.file:
+        path: "{{ install_archive_home }}/.local/share/applications"
+        state: directory
+        mode: "0755"
+
+    - name: Write the desktop file for {{ install_archive_name }}
+      ansible.builtin.template:
+        src: app.desktop.j2
+        dest: "{{ install_archive_home }}/.local/share/applications/{{ install_archive_name }}.desktop"
+        mode: "0644"

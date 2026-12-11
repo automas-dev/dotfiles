@@ -1,4 +1,11 @@
 argument_specs:
   main:
     description:
-      - Also adds the user to the uucp group for serial port access. Ubuntu support comes with the archive installer in the refactor.
+      - >-
+        Also adds the user to the serial port group (uucp on Arch, dialout on
+        Ubuntu). On Ubuntu the release zip goes into ~/.local/opt and
+        arduino-ide is linked into ~/.local/bin.
+    options:
+      arduino_ide_version:
+        type: str
+        description: Arduino IDE release to install on Ubuntu

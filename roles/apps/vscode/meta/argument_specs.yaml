@@ -1,4 +1,0 @@
-argument_specs:
-  main:
-    description:
-      - The package adds Microsoft's apt repo so later updates come through apt.

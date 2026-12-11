@@ -1,18 +1,70 @@
-- name: Disable password login
-  become: true
-  ansible.builtin.lineinfile:
-    path: /etc/ssh/sshd_config
-    line: PasswordAuthentication no
+- name: Refuse to run on a local connection
+  ansible.builtin.assert:
+    that: ansible_connection | default('ssh') != 'local'
+    fail_msg: Run this from another machine over SSH, so the key login can be checked.
 
-- name: Disable root login
+# Like ssh-copy-id. This still works while password login is on.
+- name: Authorise this machine's SSH keys for the login user
+  ansible.posix.authorized_key:
+    user: "{{ ansible_facts['user_id'] }}"
+    key: "{{ item }}"
+    state: present
+  loop: "{{ ssh_lockdown_public_keys }}"
+  loop_control:
+    label: "{{ item.split()[-1] }}"
+
+- name: Check this machine can log in with a key alone
+  delegate_to: localhost
+  ansible.builtin.command:
+    argv:
+      - ssh
+      - -o
+      - BatchMode=yes
+      - -o
+      - PasswordAuthentication=no
+      - -o
+      - KbdInteractiveAuthentication=no
+      - -p
+      - "{{ ansible_port | default(22) }}"
+      - "{{ ansible_facts['user_id'] }}@{{ ansible_host | default(inventory_hostname) }}"
+      - "true"
+  register: ssh_key_login
+  changed_when: false
+  failed_when: false
+
+- name: Stop if key login does not work
+  ansible.builtin.fail:
+    msg: >-
+      Logging in to {{ inventory_hostname }} with a key failed, so password
+      login stays on. Check the key with
+      ssh -o PasswordAuthentication=no -p {{ ansible_port | default(22) }} {{ ansible_facts['user_id'] }}@{{ ansible_host | default(inventory_hostname) }}
+      ({{ ssh_key_login.stderr | trim }})
+  when: ssh_key_login.rc != 0
+
+# sshd uses the first value it reads, and sshd_config includes
+# sshd_config.d/*.conf in name order at the top, so 10- wins over the 50-
+# file some Ubuntu installs add with PasswordAuthentication yes.
+- name: Turn off password and root login
+  become: true
+  ansible.builtin.copy:
+    dest: /etc/ssh/sshd_config.d/10-lockdown.conf
+    content: |
+      # Managed by Ansible (server/disable_ssh_password)
+      PasswordAuthentication no
+      KbdInteractiveAuthentication no
+      PermitRootLogin no
+    mode: "0644"
+    validate: /usr/sbin/sshd -t -f %s
+  notify: Restart sshd
+
+# Older runs of this role added these lines at the end of sshd_config
+- name: Remove the old lines from sshd_config
   become: true
   ansible.builtin.lineinfile:
     path: /etc/ssh/sshd_config
-    line: PermitRootLogin no
-# TODO will this break a full install if ssh keys are not yet setup?
-# - name: Restart sshd service
-#   become: true
-#   ansible.builtin.systemd:
-#     state: restarted
-#     name: sshd
-#     daemon_reload: true
+    line: "{{ item }}"
+    state: absent
+  loop:
+    - PasswordAuthentication no
+    - PermitRootLogin no
+  notify: Restart sshd

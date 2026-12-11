@@ -1,10 +1,9 @@
 galaxy_info:
   author: automas-dev
-  description: Install desktop apps from packages, flatpak and snap
+  description: Install desktop apps from packages and Flathub
   license: none
   min_ansible_version: '2.16'
   platforms:
     - name: ArchLinux
 dependencies:
   - role: package_cache
-  - role: packages/yay

@@ -1,0 +1,6 @@
+- name: Upgrade pacman packages
+  become: true
+  community.general.pacman:
+    update_cache: true
+    upgrade: true
+  tags: [update, never]

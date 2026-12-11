@@ -1,0 +1,26 @@
+# The compose plugin below replaces the old standalone docker-compose
+- name: Remove old docker-compose
+  become: true
+  ansible.builtin.apt:
+    state: absent
+    name: docker-compose
+
+- name: Add Docker apt repo
+  become: true
+  ansible.builtin.deb822_repository:
+    name: docker
+    uris: https://download.docker.com/linux/ubuntu
+    suites: "{{ ansible_facts['distribution_release'] }}"
+    components: stable
+    signed_by: https://download.docker.com/linux/ubuntu/gpg
+    install_python_debian: true
+
+- name: Install Docker
+  become: true
+  ansible.builtin.apt:
+    update_cache: true
+    name:
+      - docker-ce
+      - docker-ce-cli
+      - containerd.io
+      - docker-compose-plugin

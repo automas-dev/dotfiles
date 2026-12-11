@@ -32,7 +32,10 @@ file is the rules for changing the repo.
   settings. Secrets go in `vault.yaml` beside a `main.yaml`.
 - `roles/`: roles, some nested by category (`packages/*`, `apps/*`,
   `desktop/*`, `server/*`, `backup/*`). Refer to them by path, e.g.
-  `packages/neovim`.
+  `packages/neovim`. `install_archive` is a helper other roles call with
+  `include_role` to install an upstream `.tar.gz`/`.zip` release into
+  `~/.local/opt`; it is never in a role list. `update_all` only does
+  something with `--tags update`.
 - `ROLES.md`: generated from each role's `meta/`. Never edit it by hand.
 - `tools/`: `vault`, `vault-ids`, `vault-keyring-client`, `check-vaults`,
   `gen_roles_md.py`.
@@ -51,6 +54,7 @@ make docs-check    # CI: fails if ROLES.md is stale
 make vault-check   # CI and pre-commit: fails if a vault.yaml isn't encrypted
 ./setup --roles [host]           # list the roles a machine gets
 ./setup [host] --check --diff    # dry run
+./setup --tags update            # update packages, flatpaks and snaps
 ```
 
 Never run a playbook against a real machine to test a change. Use
@@ -81,7 +85,13 @@ docs-check; run all three before pushing.
   `creates:`, `removes:` or `changed_when:`.
 - Branch on `ansible_facts['distribution']` (`Ubuntu`, `Archlinux`). When a
   role differs a lot per OS, split it into per-OS task files instead of
-  piling up `when:` blocks.
+  piling up `when:` blocks: `tasks/Ubuntu.yaml` and `tasks/Archlinux.yaml`,
+  loaded with `include_tasks: "{{ ansible_facts['distribution'] }}.yaml"`.
+  When only package names differ, put them in `vars/Ubuntu.yaml` and
+  `vars/Archlinux.yaml` and load them the same way with `include_vars`.
+  Give these includes `tags: always` so tag filters reach the tasks inside.
+- For an upstream release archive, use `install_archive` (see
+  `apps/godot`) rather than new download and extract tasks.
 - Use `become: true` per task or block, only where root is needed.
 - Name every task and play. Use handlers to restart services after config
   changes.

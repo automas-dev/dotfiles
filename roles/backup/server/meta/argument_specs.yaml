@@ -1,21 +1,31 @@
 argument_specs:
   main:
     description:
-      - 'Destructive: needs the RAID mounted at /data and owns /data/restic. Creates the restic user. Initialising the repo only runs with --tags init_restic.'
+      - >-
+        Destructive: owns backups_path and creates the restic user. It never
+        creates or changes the restic repository itself, apart from client
+        keys. Creating a new repo only runs with --tags init_restic. The
+        clean_backups timer is installed but left off.
     options:
       restic_user:
         type: str
         description: User that owns the restic repository
-      raid_user:
+      backups_path:
         type: str
-        description: Group that owns the RAID mount
+        description: Folder of the restic repository. The folder above it must exist.
+      backup_server_groups:
+        type: list
+        elements: str
+        description: Extra groups for the restic user, e.g. the group that owns the RAID mount
+      backup_server_client_keys:
+        type: list
+        elements: str
+        description: SSH public keys of the backup clients, allowed to log in as the restic user
       restic_password:
         type: str
         required: true
         description: Password of the restic repository. Keep it in a vault.
-      restic_public_key:
-        type: str
-        description: SSH public key of a backup client to authorise
       clean_backups_hosts:
         type: list
+        elements: str
         description: Hosts whose old snapshots the clean_backups timer prunes

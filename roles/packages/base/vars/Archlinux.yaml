@@ -1,0 +1,6 @@
+base_os_packages:
+  - inetutils
+
+base_os_extra_packages:
+  - fastfetch
+  - htop

@@ -1,4 +1,13 @@
 argument_specs:
   main:
     description:
-      - 'Destructive: make sure your SSH key works first.'
+      - >-
+        Destructive: turns off SSH password and root login. Run it over SSH
+        from another machine. It first adds that machine's public keys to the
+        login user's authorized_keys, then stops unless a key-only login
+        works.
+    options:
+      ssh_lockdown_public_keys:
+        type: list
+        elements: str
+        description: Public keys to authorise first. Defaults to every ~/.ssh/id_*.pub on the machine running the playbook.

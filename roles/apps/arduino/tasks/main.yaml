@@ -1,19 +1,31 @@
-- name: Install Arduino
+- name: Install Arduino IDE 2 Archlinux
   become: true
   ansible.builtin.package:
     state: present
     name:
-      # IDE 2.x. The "arduino" package is the legacy 1.8 IDE.
-      # IDE 2 installs board cores itself, so arduino-avr-core is not needed.
+      # The "arduino" package is the legacy 1.8 IDE. IDE 2 installs board
+      # cores itself, so arduino-avr-core is not needed.
       - arduino-ide
       - arduino-cli
   when: ansible_facts["distribution"] == "Archlinux"
 
-- name: Add user to serial groups
+# Ubuntu has no package for IDE 2, so install the upstream release
+- name: Install Arduino IDE 2 Ubuntu
+  ansible.builtin.include_role:
+    name: install_archive
+  vars:
+    install_archive_name: arduino-ide
+    install_archive_version: "{{ arduino_ide_version }}"
+    install_archive_url: "https://downloads.arduino.cc/arduino-ide/arduino-ide_{{ arduino_ide_version }}_Linux_64bit.zip"
+    install_archive_bin: "arduino-ide_{{ arduino_ide_version }}_Linux_64bit/arduino-ide"
+    install_archive_desktop:
+      name: Arduino IDE
+      categories: Development;Electronics;
+  when: ansible_facts["distribution"] == "Ubuntu"
+
+- name: Add user to serial port group
   become: true
   ansible.builtin.user:
     name: "{{ ansible_facts['user_id'] }}"
     append: true
-    groups:
-      - uucp
-  when: ansible_facts["distribution"] == "Archlinux"
+    groups: "{{ 'uucp' if ansible_facts['distribution'] == 'Archlinux' else 'dialout' }}"

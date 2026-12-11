@@ -10,3 +10,5 @@ dependencies:
   - role: local_bin
   - role: package_cache
   - role: systemd_notify_failure
+  # The backup logs in to the server with this key
+  - role: ssh_keygen

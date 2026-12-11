@@ -1,53 +1,16 @@
-- name: Install All Base Packages
-  become: true
-  ansible.builtin.package:
-    state: present
-    name: "{{ packages_all.base }}"
+- name: Load package names for this OS
+  ansible.builtin.include_vars: "{{ ansible_facts['distribution'] }}.yaml"
+  tags: always
 
-- name: Install All Extra Packages
+- name: Install base packages
   become: true
   ansible.builtin.package:
     state: present
-    name: "{{ packages_all.extra }}"
-  tags: extra
+    name: "{{ base_packages + base_os_packages }}"
 
-- name: Install Ubuntu Base Packages
+- name: Install extra packages
   become: true
   ansible.builtin.package:
     state: present
-    name: "{{ packages_ubuntu.base }}"
-  when: ansible_facts["distribution"] == "Ubuntu"
-
-- name: Install Ubuntu Extra Packages
-  become: true
-  ansible.builtin.package:
-    state: present
-    name: "{{ packages_ubuntu.extra }}"
-  when: ansible_facts["distribution"] == "Ubuntu"
-  tags: extra
-
-- name: Install Archlinux Base Packages
-  become: true
-  ansible.builtin.package:
-    state: present
-    name: "{{ packages_archlinux.base }}"
-  when: ansible_facts["distribution"] == "Archlinux"
-
-- name: Install Archlinux Extra Packages
-  become: true
-  ansible.builtin.package:
-    state: present
-    name: "{{ packages_archlinux.extra }}"
-  when: ansible_facts["distribution"] == "Archlinux"
-
-# Replaces neofetch, which is unmaintained and was dropped from Ubuntu.
-# Ubuntu only packages fastfetch from 25.04 on.
-- name: Install fastfetch
-  become: true
-  ansible.builtin.package:
-    state: present
-    name: fastfetch
-  when: >-
-    ansible_facts["distribution"] == "Archlinux"
-    or (ansible_facts["distribution"] == "Ubuntu" and ansible_facts["distribution_major_version"] | int >= 25)
+    name: "{{ base_extra_packages + base_os_extra_packages }}"
   tags: extra

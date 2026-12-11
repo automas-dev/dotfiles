@@ -8,3 +8,5 @@ galaxy_info:
     - name: ArchLinux
 dependencies:
   - role: package_cache
+  # The nvm installer clones with git
+  - role: packages/git

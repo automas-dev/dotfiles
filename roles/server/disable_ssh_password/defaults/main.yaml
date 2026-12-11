@@ -1,0 +1,5 @@
+# Public keys to authorise for the login user before passwords are turned
+# off. By default, every ~/.ssh/id_*.pub on the machine running the playbook.
+ssh_lockdown_public_keys: >-
+  {{ query('ansible.builtin.file',
+           *query('ansible.builtin.fileglob', lookup('ansible.builtin.env', 'HOME') + '/.ssh/id_*.pub')) }}

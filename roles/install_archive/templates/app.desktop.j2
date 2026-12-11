@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name={{ install_archive_desktop.name }}
+Comment={{ install_archive_desktop.comment | default(install_archive_desktop.name) }}
+Exec={{ install_archive_home }}/.local/bin/{{ install_archive_command }} %F
+{% if install_archive_desktop.icon is defined %}
+Icon={{ install_archive_desktop.icon if install_archive_desktop.icon.startswith('/') else install_archive_dir ~ '/' ~ install_archive_desktop.icon }}
+{% endif %}
+Terminal=false
+Categories={{ install_archive_desktop.categories | default('Development;') }}

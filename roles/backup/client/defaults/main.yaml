@@ -1,0 +1,3 @@
+backups_host: tom-lan
+backups_user: restic
+backups_path: /data/restic

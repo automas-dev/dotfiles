@@ -1,8 +1,8 @@
 argument_specs:
   main:
     description:
-      - x86_64 only.
+      - x86_64 only. Downloads the release from GitHub, checks its SHA512 sum, and links godot into ~/.local/bin.
     options:
       godot_version:
         type: str
-        description: Godot release to download
+        description: Godot release to install, e.g. 4.5.1

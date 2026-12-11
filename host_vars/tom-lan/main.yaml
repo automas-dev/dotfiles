@@ -1,15 +1,43 @@
 # Home server
 roles_extra:
   - server/ddns
-  - server/user/github
-  - server/user/colleen
-  - server/user/minecraft
   # Destructive: needs the RAID mounted at /data
   - backup/server
-  # Destructive: make sure your SSH key works before running
+  # Destructive: turns off SSH password login. It first checks that the
+  # machine running the playbook can log in with a key.
   - server/disable_ssh_password
 
 raid_user: data
+
+# restic needs the data group to reach /data/restic on the RAID
+backup_server_groups:
+  - data
+
+# Public keys of the desktops that back up here, from each one's
+# ~/.ssh/id_rsa.pub. Keys already in restic's authorized_keys stay.
+backup_server_client_keys: []
+
+server_users:
+  - name: data
+    comment: User owning /data raid mount
+    system: true
+    shell: /usr/sbin/nologin
+  - name: github
+    comment: User owning GitHub SSH access / permissions
+    scripts:
+      - gen_github_ssh_key.sh
+  - name: colleen
+    groups:
+      - data
+  - name: minecraft
+    comment: User owning /opt/minecraft
+    system: true
+    shell: /usr/sbin/nologin
+    add_me_to_group: true
+    folders:
+      - path: /opt/minecraft
+        mode: "2770"
+        recurse: true
 
 ddclient_zone: twhps.net
 ddclient_hosts:
