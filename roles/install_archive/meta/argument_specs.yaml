@@ -1,0 +1,34 @@
+argument_specs:
+  main:
+    description:
+      - Used by other roles with include_role, not listed for machines. Extracts the archive into ~/.local/opt/<name>-<version>, links the executable into ~/.local/bin, and can add a desktop entry. A new version installs beside the old one.
+    options:
+      install_archive_name:
+        type: str
+        required: true
+        description: App name, used for the install folder and desktop file
+      install_archive_version:
+        type: str
+        required: true
+        description: Version, used in the install folder name
+      install_archive_url:
+        type: str
+        required: true
+        description: URL of the .zip or .tar.* archive
+      install_archive_checksum:
+        type: str
+        description: get_url checksum, e.g. sha256:<hash> or sha512:<url of sums file>
+      install_archive_bin:
+        type: str
+        required: true
+        description: Path of the executable inside the extracted archive
+      install_archive_command:
+        type: str
+        description: Name of the link in ~/.local/bin. Defaults to install_archive_name.
+      install_archive_links:
+        type: list
+        elements: dict
+        description: Extra links, each with src (path inside the archive) and dest (absolute path)
+      install_archive_desktop:
+        type: dict
+        description: Desktop entry with name, and optional comment, icon (absolute or inside the archive) and categories
