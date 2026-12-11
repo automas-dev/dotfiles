@@ -64,8 +64,18 @@ with Ansible Vault and committed. Plain vars point at them, so you can see
 every secret's name without decrypting anything:
 
 ```yaml
-# host_vars/tom-k-pc/main.yaml
-ansible_become_pass: "{{ vault_ansible_become_pass | default(omit) }}"
+# group_vars/all/main.yaml
+restic_password: "{{ vault_restic_password }}"
+```
+
+The sudo password is the exception. It goes in the vault file itself, because
+defining it in plain vars would stop `-K` from working on a machine that has no
+vault yet:
+
+```yaml
+# host_vars/tom-k-pc/vault.yaml (before encrypting)
+vault_ansible_become_pass: "..."
+ansible_become_pass: "{{ vault_ansible_become_pass }}"
 ```
 
 There are three vault ids, each with its own password:

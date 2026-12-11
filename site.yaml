@@ -13,6 +13,17 @@
         fail_msg: Pick the machine to set up, e.g. ./setup or ./setup tom-lan
       tags: always
 
+    # A local host is always the machine running the playbook, so running
+    # ./setup other-desktop here would apply that machine's settings to this one.
+    - name: Require local hosts to be this machine
+      ansible.builtin.assert:
+        that: inventory_hostname == ansible_facts['hostname']
+        fail_msg: >-
+          {{ inventory_hostname }} uses a local connection but this machine is
+          {{ ansible_facts['hostname'] }}. Run ./setup on {{ inventory_hostname }} itself.
+      when: ansible_connection | default('ssh') == 'local'
+      tags: always
+
   tasks:
     - name: Run roles
       ansible.builtin.include_role:

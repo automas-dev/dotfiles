@@ -25,8 +25,9 @@ if [ -n "$vault_ids" ]; then
     export ANSIBLE_VAULT_IDENTITY_LIST="$vault_ids"
 fi
 
-if ! ansible-inventory --host "$host" >/dev/null 2>&1; then
-    echo "$host is not in inventory.yaml. Add it to a group there, and give it a host_vars/$host/ folder." >&2
+if ! err="$(ansible-inventory --host "$host" 2>&1 >/dev/null)"; then
+    echo "$err" >&2
+    echo "If $host is a new machine, add it to inventory.yaml and give it a host_vars/$host/ folder." >&2
     exit 1
 fi
 

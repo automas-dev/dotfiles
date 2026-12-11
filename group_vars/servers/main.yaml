@@ -8,5 +8,6 @@ roles_server:
   - server/docker
   - bash_config
 
-# Secrets, from group_vars/servers/vault.yaml (vault id: servers)
-ansible_become_pass: "{{ vault_ansible_become_pass | default(omit) }}"
+# The sudo password is set in vault.yaml next to this file, when there is one:
+#   ansible_become_pass: "{{ vault_ansible_become_pass }}"
+# Without a vault, pass -K to ./setup.

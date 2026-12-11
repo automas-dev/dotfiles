@@ -2,9 +2,9 @@
 # Ansible vault password client that reads passwords from the system keyring
 # (KWallet or GNOME Keyring) with secret-tool, so they are never typed.
 #
-# Ansible runs it for each id in vault_identity_list (ansible.cfg) as:
+# Ansible runs it for each vault id this machine has a password for
+# (see tools/vault-ids) as:
 #   tools/vault-keyring-client --vault-id <id>
-# An id with no stored password prints a warning and is skipped.
 #
 # Store a password once on each machine that needs that id:
 #   tools/vault-keyring-client --set <id>   type in an existing password
@@ -38,7 +38,8 @@ case "$1" in
     echo "Stored a new password for '$2'"
     ;;
 *)
-    sed -n '2,15p' "$0" | sed 's/^# \{0,1\}//'
+    # Unknown or missing option: print the comment block at the top as help
+    awk 'NR > 1 && /^#/ { sub(/^# ?/, ""); print; next } NR > 1 { exit }' "$0"
     exit 1
     ;;
 esac

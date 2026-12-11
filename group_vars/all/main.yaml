@@ -2,15 +2,15 @@
 # ----------------------------
 # Each group lists its roles in its own variable (roles_desktop,
 # roles_server, roles_arch), so a machine in several groups gets all of
-# them. In host_vars/<host>/main.yaml, add roles with roles_extra and drop
+# them, in that order. In host_vars/<host>/main.yaml, add roles with roles_extra and drop
 # roles with roles_skip. ROLES.md lists every role.
 roles_extra: []
 roles_skip: []
 
 machine_roles: >-
-  {{ (roles_arch | default([])
-      + roles_desktop | default([])
+  {{ (roles_desktop | default([])
       + roles_server | default([])
+      + roles_arch | default([])
       + roles_extra)
      | unique
      | reject('in', roles_skip)
