@@ -1,4 +1,4 @@
-.PHONY: lint docs docs-check
+.PHONY: lint docs docs-check vault-check hooks
 
 lint:
 	yamllint -c yamllint.yml .
@@ -10,3 +10,11 @@ docs:
 
 docs-check:
 	python3 tools/gen_roles_md.py --check
+
+# Fail if any vault.yaml is not encrypted
+vault-check:
+	tools/check-vaults
+
+# Run the vault check before every commit
+hooks:
+	git config core.hooksPath .githooks

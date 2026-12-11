@@ -1,0 +1,24 @@
+#!/bin/bash
+# Fail if any vault.yaml is not encrypted. The repo is public, so this runs
+# in CI and as a pre-commit hook (make hooks).
+#   tools/check-vaults           check the files in the working tree
+#   tools/check-vaults --staged  check what is about to be committed
+set -e
+cd "$(dirname "$0")/.."
+
+status=0
+if [ "$1" = "--staged" ]; then
+    files=$(git diff --cached --name-only --diff-filter=ACMR | grep -E '(^|/)vault\.ya?ml$' || true)
+    read_first_line() { git show ":$1" | head -n 1; }
+else
+    files=$(git ls-files --cached --others --exclude-standard | grep -E '(^|/)vault\.ya?ml$' || true)
+    read_first_line() { head -n 1 "$1"; }
+fi
+
+for f in $files; do
+    if [[ "$(read_first_line "$f")" != '$ANSIBLE_VAULT;'* ]]; then
+        echo "Not encrypted: $f. Encrypt it with: ansible-vault encrypt --encrypt-vault-id <id> $f" >&2
+        status=1
+    fi
+done
+exit $status

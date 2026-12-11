@@ -1,0 +1,12 @@
+# Servers are set up over SSH from a desktop.
+roles_server:
+  - server/packages
+  - packages/git
+  - packages/docker
+  - packages/python
+  - packages/bash
+  - server/docker
+  - bash_config
+
+# Secrets, from group_vars/servers/vault.yaml (vault id: servers)
+ansible_become_pass: "{{ vault_ansible_become_pass | default(omit) }}"

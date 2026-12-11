@@ -1,0 +1,11 @@
+#!/bin/bash
+# ansible-vault with this machine's vault passwords from the keyring.
+#   tools/vault create --encrypt-vault-id shared group_vars/all/vault.yaml
+#   tools/vault edit host_vars/tom-k-pc/vault.yaml
+#   tools/vault view group_vars/servers/vault.yaml
+cd "$(dirname "$0")/.."
+vault_ids="$(tools/vault-ids)"
+if [ -n "$vault_ids" ]; then
+    export ANSIBLE_VAULT_IDENTITY_LIST="$vault_ids"
+fi
+exec ansible-vault "$@"

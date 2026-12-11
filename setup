@@ -1,0 +1,37 @@
+#!/bin/bash
+# Set up a machine from the inventory.
+#
+#   ./setup                     set up this machine (its short hostname)
+#   ./setup tom-lan             set up another machine over SSH
+#   ./setup tom-lan --check     any ansible-playbook options go last
+#   ./setup --roles [host]      list the roles that would run
+set -e
+cd "$(dirname "$0")"
+
+list_roles=false
+if [ "$1" = "--roles" ]; then
+    list_roles=true
+    shift
+fi
+
+host="$(hostname -s)"
+if [ $# -gt 0 ] && [[ "$1" != -* ]]; then
+    host="$1"
+    shift
+fi
+
+vault_ids="$(tools/vault-ids)"
+if [ -n "$vault_ids" ]; then
+    export ANSIBLE_VAULT_IDENTITY_LIST="$vault_ids"
+fi
+
+if ! ansible-inventory --host "$host" >/dev/null 2>&1; then
+    echo "$host is not in inventory.yaml. Add it to a group there, and give it a host_vars/$host/ folder." >&2
+    exit 1
+fi
+
+if $list_roles; then
+    exec ansible "$host" -m ansible.builtin.debug -a var=machine_roles
+fi
+
+exec ansible-playbook site.yaml --limit "$host" "$@"

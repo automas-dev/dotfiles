@@ -1,0 +1,7 @@
+# Laptop. Add roles with roles_extra, drop them with roles_skip.
+roles_extra:
+  # Opt-in: installs a backup timer that sends this machine's home folder to the server
+  - backup/client
+
+# This machine's sudo password, from host_vars/tom-k-t470p/vault.yaml (vault id: desktops)
+ansible_become_pass: "{{ vault_ansible_become_pass | default(omit) }}"

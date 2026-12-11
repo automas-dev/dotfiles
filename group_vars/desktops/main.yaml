@@ -1,0 +1,44 @@
+# Desktops and laptops. The playbook runs on the machine itself.
+ansible_connection: local
+
+# kde or gnome. Roles for one desktop check this.
+desktop_environment: kde
+
+roles_desktop:
+  # Arch only, skipped elsewhere. Run first so pacman is ready.
+  - pacman_conf
+  - update_keyring
+
+  # Base
+  - packages/base
+  - packages/git
+  - packages/yay
+
+  # System
+  - packages/docker
+  - packages/python
+  - packages/ansible
+  - packages/bash
+  - packages/pyenv
+  - packages/pipx
+  - packages/pipx_poetry
+  - packages/pipx_uv
+  - packages/qemu
+  - packages/node
+  - packages/neovim
+
+  # Desktop applications
+  - apps/google_chrome
+  - apps/inkscape
+  - apps/virtualbox
+  - apps/vscode
+  - apps/webots
+
+  # User
+  - local_bin
+  - ssh_keygen
+  - no_sudo_password
+  - bash_config
+  - dev_config
+  - project_templates
+  - gitprompt

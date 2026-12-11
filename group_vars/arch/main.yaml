@@ -1,0 +1,10 @@
+# Extra roles for Arch machines (the old install_all.yaml desktop)
+roles_arch:
+  - packages/xorg
+  - desktop/i3
+  - desktop/plasma
+  - desktop/apps
+  - desktop/fonts
+  - packages/bluetooth
+  - packages/reflector
+  - apps/alacritty

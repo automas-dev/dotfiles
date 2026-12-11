@@ -23,6 +23,10 @@ shift
 echo "Trying to apply role \"$ROLE\" to host/group \"$HOST_PATTERN\"..."
 
 export ANSIBLE_ROLES_PATH="$PWD/roles"
+vault_ids="$(tools/vault-ids)"
+if [ -n "$vault_ids" ]; then
+    export ANSIBLE_VAULT_IDENTITY_LIST="$vault_ids"
+fi
 export ANSIBLE_RETRY_FILES_ENABLED="False"
 ansible-playbook "$@" /dev/stdin <<PLAYBOOK
 ---

@@ -1,0 +1,17 @@
+#!/bin/bash
+# Print an ANSIBLE_VAULT_IDENTITY_LIST with the vault ids that this machine
+# has a password for in its keyring. Ansible stops if a listed id has no
+# password, so ids without one are left out.
+#
+# Vault ids:
+#   shared    secrets every machine needs (group_vars/all/vault.yaml)
+#   desktops  desktop secrets (host_vars/<desktop>/vault.yaml)
+#   servers   server secrets (group_vars/servers/vault.yaml, host_vars/<server>/vault.yaml)
+cd "$(dirname "$0")/.."
+ids=()
+for id in shared desktops servers; do
+    if tools/vault-keyring-client --vault-id "$id" >/dev/null 2>&1; then
+        ids+=("$id@tools/vault-keyring-client")
+    fi
+done
+(IFS=,; echo "${ids[*]}")

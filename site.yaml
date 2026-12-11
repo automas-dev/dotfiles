@@ -1,0 +1,23 @@
+#!/usr/bin/env ansible-playbook
+# Sets up the machines picked with --limit, running the roles in their
+# machine_roles list (see group_vars/all/main.yaml). Run it with ./setup.
+
+- name: Set up machine
+  hosts: all
+  pre_tasks:
+    # Desktops use a local connection, so without --limit every desktop
+    # in the inventory would be "set up" on this one machine.
+    - name: Require --limit
+      ansible.builtin.assert:
+        that: ansible_limit is defined
+        fail_msg: Pick the machine to set up, e.g. ./setup or ./setup tom-lan
+      tags: always
+
+  tasks:
+    - name: Run roles
+      ansible.builtin.include_role:
+        name: "{{ machine_role }}"
+      loop: "{{ machine_roles }}"
+      loop_control:
+        loop_var: machine_role
+      tags: always

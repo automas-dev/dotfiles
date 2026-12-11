@@ -27,19 +27,22 @@ if is_distro ubuntu; then
     echo_green "Detected Ubuntu Distro"
     sudo apt-get update
     # sudo apt-get -y upgrade
-    sudo apt-get -y install ansible
+    sudo apt-get -y install ansible libsecret-tools
 elif is_distro archlinux; then
     echo_green "Detected Archlinux Distro"
     # sudo pacman -Syu --noconfirm
-    sudo pacman -Sy --noconfirm ansible
+    sudo pacman -Sy --noconfirm ansible libsecret
 else
     echo_red "Unknown linux distro"
     echo "Exiting!"
     exit 1
 fi
 
+# Check that vaults are encrypted before every commit
+git config core.hooksPath .githooks
+
 echo
 echo Done!
 echo
-echo "Don't forget to run ./install.yaml next"
+echo "Next: store vault passwords (see README) and run ./setup"
 echo

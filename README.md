@@ -13,34 +13,106 @@ cd dotfiles
 ./post-clone.sh
 ```
 
-### Install Everything
+### Set up a machine
 
-This includes
-
-- Base packages
-- System packages
-- Desktop environments
-- User configuration
+Each machine is a host in [inventory.yaml](inventory.yaml), named by its short
+hostname, with its own settings in `host_vars/<host>/main.yaml`.
 
 ```sh
-./install.yaml --ask-become-pass -u $USER
+./setup                 # set up this machine
+./setup tom-lan         # set up the server over SSH from a desktop
+./setup --roles         # list the roles that would run on this machine
+./setup --check --diff  # any ansible-playbook options go last
 ```
 
-**NOTE:** If you want to install packages but skip user configuration, append
-`--skip-tags user_config` to the install command.
+Add `--skip-tags user_config` to install packages without touching user
+configuration such as `~/.bashrc`.
 
-Available tags, to skip or keep, are `base`, `system`, `desktop`, `user_config`,
-and `enable_backups` (skip by default). These can be used inclusive `--tags` or
-exclusive `--skip-tags`
+### Choosing roles
 
-## Server Install
+Each group lists the roles its machines get:
 
-This section is specific to `tom-lan` but could be applicable to any server
-in the hosts file.
+- `group_vars/desktops/main.yaml`: `roles_desktop`
+- `group_vars/servers/main.yaml`: `roles_server`
+- `group_vars/arch/main.yaml`: `roles_arch`, added for Arch machines
+
+A machine adds roles with `roles_extra` and drops them with `roles_skip` in
+its `host_vars/<host>/main.yaml`:
+
+```yaml
+roles_extra:
+  - backup/client
+roles_skip:
+  - packages/node
+```
+
+Roles that can destroy data or lock you out (backups, RAID, SSH lockdown) are
+never in a group list. A machine only gets them through its own
+`roles_extra`. [ROLES.md](ROLES.md) marks them as destructive.
+
+### Adding a machine
+
+1. Add the host under `desktops` or `servers` (and `arch` if it runs Arch) in
+   `inventory.yaml`.
+2. Create `host_vars/<host>/main.yaml`. Copy a similar machine's file.
+3. If it needs secrets, create its vault (below).
+
+## Secrets
+
+Secrets live in `vault.yaml` files next to the vars that use them, encrypted
+with Ansible Vault and committed. Plain vars point at them, so you can see
+every secret's name without decrypting anything:
+
+```yaml
+# host_vars/tom-k-pc/main.yaml
+ansible_become_pass: "{{ vault_ansible_become_pass | default(omit) }}"
+```
+
+There are three vault ids, each with its own password:
+
+| Vault id | Files | Needed on |
+| --- | --- | --- |
+| `shared` | `group_vars/all/vault.yaml` (restic password) | every machine |
+| `desktops` | `host_vars/<desktop>/vault.yaml` (that machine's sudo password) | desktops |
+| `servers` | `group_vars/servers/vault.yaml`, `host_vars/<server>/vault.yaml` | the desktop you set up servers from |
+
+The vault passwords are kept in the system keyring (KWallet or GNOME Keyring)
+and read by [tools/vault-keyring-client](tools/vault-keyring-client), so you
+never type them. Store each one once per machine:
 
 ```sh
-./install_server.yaml --ask-become-pass -u thomas
+tools/vault-keyring-client --new shared      # first machine: make a new password
+tools/vault-keyring-client --show shared     # print it to copy to another machine
+tools/vault-keyring-client --set shared      # other machines: paste it in
 ```
+
+Create and edit vaults with `tools/vault`, which is `ansible-vault` with the
+passwords from the keyring:
+
+```sh
+tools/vault create --encrypt-vault-id shared group_vars/all/vault.yaml
+tools/vault edit host_vars/tom-k-pc/vault.yaml
+```
+
+Every vault variable starts with `vault_`. The repo is public, so CI and a
+pre-commit hook (`make hooks`, also set by `post-clone.sh`) fail if any
+`vault.yaml` is not encrypted. Use long random vault passwords: the encrypted
+files are public, so the password is the only protection.
+
+### Moving old vaults
+
+Earlier versions kept `vault.yml` files with the `localhost` and `server` ids
+outside git. To move one:
+
+```sh
+tools/vault-keyring-client --new desktops
+ansible-vault rekey --vault-id localhost@.localhost.vaultpass \
+  --new-vault-id desktops@tools/vault-keyring-client host_vars/localhost/vault.yml
+git mv -f host_vars/localhost/vault.yml host_vars/tom-k-pc/vault.yaml  # or plain mv
+```
+
+Then delete the old `.vaultpass` file. Put the restic password in the
+`shared` vault and the server secrets in the `servers` vault.
 
 ## Roles
 
@@ -66,26 +138,11 @@ make lint
 This runs yamllint and ansible-lint (production profile). Where a rule has to be
 broken, use a `# noqa: <rule>` comment on that line with a short reason.
 
-## Using Vaults
-
-Vaults can be included with `-e@vaults/vault_name.yml --ask-vault-pass`
-
-If you are using a vault with a password file
-
-```sh
-./install_server.yaml --vault--pass-file .server.vaultpass
-```
-
 ## sudo-rs
 
-Newer versions of Ubuntu ship with `sudo-rs` which is not fully compatible with
-`sudo.ws`. Because the password prompt is different, ansible is unable to
-use the become password with a timeout. To use the `sudo.ws` executable when
-running ansible, set the following environment variable.
-
-```sh
-export ANSIBLE_BECOME_EXE=sudo.ws
-```
+Ubuntu 25.10 and later use `sudo-rs`, which Ansible can't pass a password to.
+`group_vars/all/main.yaml` makes Ansible use the original sudo (`sudo.ws`) on
+those versions, so nothing needs to be set by hand.
 
 ### Post Install
 
