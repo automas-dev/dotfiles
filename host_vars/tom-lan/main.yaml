@@ -18,4 +18,6 @@ ddclient_password: "{{ vault_ddclient_password }}"
 
 clean_backups_hosts:
   - tom-k-pc
+  - tom-k2-t470p
+  # The laptop's old hostname, kept so its older snapshots are still pruned
   - tom-k-t470p

@@ -1,11 +1,99 @@
 #!/bin/bash
 # ansible-vault with this machine's vault passwords from the keyring.
-#   tools/vault create --encrypt-vault-id shared group_vars/all/vault.yaml
+#
+# Usage:
+#   tools/vault new <vars folder>   create <folder>/vault.yaml with placeholders
+#   tools/vault <ansible-vault command> [args]
+#   tools/vault -h | --help
+#
+#   tools/vault new host_vars/tom-k-pc
 #   tools/vault edit host_vars/tom-k-pc/vault.yaml
 #   tools/vault view group_vars/servers/vault.yaml
+#
+# "new" picks the vault id from the folder (group_vars/all: shared, desktops
+# and their hosts: desktops, servers and their hosts: servers), fills in a
+# CHANGE_ME placeholder for every vault_* variable the folder's main.yaml
+# mentions, encrypts the file, then opens it in your editor to fill in.
+set -e
 cd "$(dirname "$0")/.."
+
+usage() { awk 'NR > 1 && /^#/ { sub(/^# ?/, ""); print; next } NR > 1 { exit }' "$0"; }
+fail() {
+    echo "vault: $*" >&2
+    echo "Run tools/vault --help for usage." >&2
+    exit 2
+}
+
 vault_ids="$(tools/vault-ids)"
 if [ -n "$vault_ids" ]; then
     export ANSIBLE_VAULT_IDENTITY_LIST="$vault_ids"
 fi
-exec ansible-vault "$@"
+
+# Print the vault id for a group_vars/<group> or host_vars/<host> folder
+vault_id_for() {
+    local kind name group
+    kind="$(dirname "$1")"
+    name="$(basename "$1")"
+    case "$kind" in
+    group_vars) group="$name" ;;
+    host_vars)
+        for group in desktops servers; do
+            if ansible-inventory --graph "$group" 2>/dev/null | grep -qE -- "--$name\$"; then
+                break
+            fi
+            group=""
+        done
+        ;;
+    *) fail "$1 is not a group_vars/<group> or host_vars/<host> folder" ;;
+    esac
+    case "$group" in
+    all) echo shared ;;
+    desktops | servers) echo "$group" ;;
+    *) fail "no vault id for $1. Vaults go in group_vars/all, desktops, servers, or a desktop or server's host_vars" ;;
+    esac
+}
+
+new_vault() {
+    local dir="${1%/}" id vars file tmp
+    [ -d "$dir" ] || fail "$dir is not a folder"
+    file="$dir/vault.yaml"
+    [ -e "$file" ] && fail "$file already exists. Edit it with: tools/vault edit $file"
+    id="$(vault_id_for "$dir")"
+    if ! tools/vault-keyring-client --vault-id "$id" >/dev/null 2>&1; then
+        fail "no password for vault id '$id' in the keyring. Store it with: tools/vault-keyring-client --new $id (or --set $id)"
+    fi
+
+    vars="$(grep -ohE '\bvault_[A-Za-z0-9_]+' "$dir"/main.yaml 2>/dev/null | sort -u)"
+    tmp="$(mktemp)"
+    trap 'rm -f "$tmp"' EXIT
+    {
+        echo "# Vault id: $id. Every secret here starts with vault_; plain vars point at it."
+        for v in $vars; do
+            echo "$v: CHANGE_ME"
+        done
+        if grep -qx 'vault_ansible_become_pass' <<<"$vars"; then
+            echo '# Set here, not in main.yaml, so -K still works on machines without a vault'
+            echo 'ansible_become_pass: "{{ vault_ansible_become_pass }}"'
+        fi
+        [ -z "$vars" ] && echo "# vault_example: CHANGE_ME"
+    } >"$tmp"
+
+    ansible-vault encrypt --encrypt-vault-id "$id" --output "$file" "$tmp"
+    echo "Created $file (vault id $id) with placeholders for: ${vars:-nothing yet}"
+    exec ansible-vault edit "$file"
+}
+
+case "$1" in
+"" | -h | --help)
+    usage
+    [ -n "$1" ] && exit 0
+    exit 2
+    ;;
+new)
+    [ $# -eq 2 ] || fail "new takes one folder, e.g. tools/vault new host_vars/tom-k-pc"
+    new_vault "$2"
+    ;;
+*)
+    exec ansible-vault "$@"
+    ;;
+esac

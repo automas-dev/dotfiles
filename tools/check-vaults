@@ -1,10 +1,27 @@
 #!/bin/bash
 # Fail if any vault.yaml is not encrypted. The repo is public, so this runs
 # in CI and as a pre-commit hook (make hooks).
+#
+# Usage:
 #   tools/check-vaults           check the files in the working tree
 #   tools/check-vaults --staged  check what is about to be committed
+#   tools/check-vaults -h | --help
 set -e
 cd "$(dirname "$0")/.."
+
+usage() { awk 'NR > 1 && /^#/ { sub(/^# ?/, ""); print; next } NR > 1 { exit }' "$0"; }
+case "$1" in
+"" | --staged) ;;
+-h | --help)
+    usage
+    exit 0
+    ;;
+*)
+    echo "check-vaults: unknown option '$1'" >&2
+    usage >&2
+    exit 2
+    ;;
+esac
 
 status=0
 if [ "$1" = "--staged" ]; then

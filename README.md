@@ -23,6 +23,7 @@ hostname, with its own settings in `host_vars/<host>/main.yaml`.
 ./setup tom-lan         # set up the server over SSH from a desktop
 ./setup --roles         # list the roles that would run on this machine
 ./setup --check --diff  # any ansible-playbook options go last
+./setup -K              # ask for the sudo password (machine has no vault yet)
 ```
 
 Add `--skip-tags user_config` to install packages without touching user
@@ -97,12 +98,17 @@ tools/vault-keyring-client --set shared      # other machines: paste it in
 ```
 
 Create and edit vaults with `tools/vault`, which is `ansible-vault` with the
-passwords from the keyring:
+passwords from the keyring. `tools/vault new <folder>` picks the vault id from
+the folder, adds a `CHANGE_ME` placeholder for every `vault_*` variable that
+folder's `main.yaml` mentions, encrypts it and opens it to fill in:
 
 ```sh
-tools/vault create --encrypt-vault-id shared group_vars/all/vault.yaml
+tools/vault new group_vars/all
+tools/vault new host_vars/tom-k-pc
 tools/vault edit host_vars/tom-k-pc/vault.yaml
 ```
+
+Every script here prints its usage with `-h` or `--help`.
 
 Every vault variable starts with `vault_`. The repo is public, so CI and a
 pre-commit hook (`make hooks`, also set by `post-clone.sh`) fail if any
@@ -118,7 +124,7 @@ outside git. To move one:
 tools/vault-keyring-client --new desktops
 ansible-vault rekey --vault-id localhost@.localhost.vaultpass \
   --new-vault-id desktops@tools/vault-keyring-client host_vars/localhost/vault.yml
-git mv -f host_vars/localhost/vault.yml host_vars/tom-k-pc/vault.yaml  # or plain mv
+mv host_vars/localhost/vault.yml host_vars/tom-k-pc/vault.yaml
 ```
 
 Then delete the old `.vaultpass` file. Put the restic password in the

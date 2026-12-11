@@ -6,11 +6,40 @@
 # (see tools/vault-ids) as:
 #   tools/vault-keyring-client --vault-id <id>
 #
+# Usage:
+#   tools/vault-keyring-client --set|--new|--show <id>
+#   tools/vault-keyring-client -h | --help
+#
 # Store a password once on each machine that needs that id:
 #   tools/vault-keyring-client --set <id>   type in an existing password
 #   tools/vault-keyring-client --new <id>   generate a new random password
 #   tools/vault-keyring-client --show <id>  print it, e.g. to copy to another machine
 set -e
+
+usage() { awk 'NR > 1 && /^#/ { sub(/^# ?/, ""); print; next } NR > 1 { exit }' "$0"; }
+
+case "$1" in
+-h | --help)
+    usage
+    exit 0
+    ;;
+"")
+    usage >&2
+    exit 2
+    ;;
+--vault-id | --show | --set | --new)
+    if [ -z "$2" ] || [ $# -gt 2 ]; then
+        echo "vault-keyring-client: $1 takes exactly one vault id" >&2
+        usage >&2
+        exit 2
+    fi
+    ;;
+*)
+    echo "vault-keyring-client: unknown option '$1'" >&2
+    usage >&2
+    exit 2
+    ;;
+esac
 
 attrs() { echo service ansible-vault vault-id "$1"; }
 
@@ -36,10 +65,5 @@ case "$1" in
     fi
     head -c 48 /dev/urandom | base64 | tr -d '\n' | secret-tool store --label="Ansible vault: $2" $(attrs "$2")
     echo "Stored a new password for '$2'"
-    ;;
-*)
-    # Unknown or missing option: print the comment block at the top as help
-    awk 'NR > 1 && /^#/ { sub(/^# ?/, ""); print; next } NR > 1 { exit }' "$0"
-    exit 1
     ;;
 esac

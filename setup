@@ -1,12 +1,32 @@
 #!/bin/bash
 # Set up a machine from the inventory.
 #
+# Usage:
+#   ./setup [host] [ansible-playbook options]
+#   ./setup --roles [host]
+#   ./setup -h | --help
+#
 #   ./setup                     set up this machine (its short hostname)
 #   ./setup tom-lan             set up another machine over SSH
-#   ./setup tom-lan --check     any ansible-playbook options go last
+#   ./setup tom-lan --check     ansible-playbook options go after the host
+#   ./setup -K                  ask for the sudo password (no vault yet)
 #   ./setup --roles [host]      list the roles that would run
 set -e
 cd "$(dirname "$0")"
+
+usage() { awk 'NR > 1 && /^#/ { sub(/^# ?/, ""); print; next } NR > 1 { exit }' "$0"; }
+fail() {
+    echo "setup: $*" >&2
+    echo "Run ./setup --help for usage." >&2
+    exit 2
+}
+
+case "$1" in
+-h | --help)
+    usage
+    exit 0
+    ;;
+esac
 
 list_roles=false
 if [ "$1" = "--roles" ]; then
@@ -18,6 +38,13 @@ host="$(hostname -s)"
 if [ $# -gt 0 ] && [[ "$1" != -* ]]; then
     host="$1"
     shift
+fi
+
+if $list_roles && [ $# -gt 0 ]; then
+    fail "--roles takes only a host, got: $*"
+fi
+if [ $# -gt 0 ] && [[ "$1" != -* ]]; then
+    fail "expected one host, got '$host' and '$1'"
 fi
 
 vault_ids="$(tools/vault-ids)"

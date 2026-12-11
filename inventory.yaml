@@ -6,7 +6,7 @@ all:
     desktops:
       hosts:
         tom-k-pc:
-        tom-k-t470p:
+        tom-k2-t470p:
 
     servers:
       hosts:

@@ -7,6 +7,12 @@
 #   shared    secrets every machine needs (group_vars/all/vault.yaml)
 #   desktops  desktop secrets (host_vars/<desktop>/vault.yaml)
 #   servers   server secrets (group_vars/servers/vault.yaml, host_vars/<server>/vault.yaml)
+#
+# Usage: tools/vault-ids   (used by ./setup, run_role.sh and tools/vault)
+if [ $# -gt 0 ]; then
+    awk 'NR > 1 && /^#/ { sub(/^# ?/, ""); print; next } NR > 1 { exit }' "$0"
+    case "$1" in -h | --help) exit 0 ;; *) exit 2 ;; esac
+fi
 cd "$(dirname "$0")/.."
 ids=()
 for id in shared desktops servers; do
