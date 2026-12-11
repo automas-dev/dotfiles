@@ -1,0 +1,117 @@
+# CLAUDE.md
+
+Ansible roles and playbooks that set up a Linux machine. Keep changes
+readable: plain and obvious beats clever. README.md is the user guide; this
+file is the rules for changing the repo.
+
+## Targets
+
+- **Primary:** Kubuntu 26.04+ desktops and laptops (group `desktops`). The
+  repo is cloned on the machine and the playbook runs on it with a local
+  connection.
+- **Secondary:** Ubuntu Server 24.04+ (group `servers`), set up over SSH from
+  a desktop's checkout of this repo.
+- **Kept working:** Arch Linux (group `arch`). Not used day to day, but don't
+  drop support.
+- x86_64 today. Add ARM support only when it is a simple variable mapping.
+- The neovim config lives in the separate `dotfiles-nvim` repo, which the
+  `packages/neovim` role clones. Don't merge it in.
+
+## Layout
+
+- `setup`: entry point. Runs `site.yaml` limited to one host (this machine by
+  default) with vault ids from the keyring.
+- `site.yaml`: one play that includes every role in the host's
+  `machine_roles`. Don't add roles to it directly.
+- `inventory.yaml`: hosts, named by short hostname, in `desktops`, `servers`
+  and `arch`.
+- `group_vars/<group>/main.yaml`: role lists (`roles_desktop`,
+  `roles_server`, `roles_arch`) and group settings. `group_vars/all` builds
+  `machine_roles` from them.
+- `host_vars/<host>/main.yaml`: per-machine `roles_extra`, `roles_skip` and
+  settings. Secrets go in `vault.yaml` beside a `main.yaml`.
+- `roles/`: roles, some nested by category (`packages/*`, `apps/*`,
+  `desktop/*`, `server/*`, `backup/*`). Refer to them by path, e.g.
+  `packages/neovim`.
+- `ROLES.md`: generated from each role's `meta/`. Never edit it by hand.
+- `tools/`: `vault`, `vault-ids`, `vault-keyring-client`, `check-vaults`,
+  `gen_roles_md.py`.
+- `files/scripts/`: personal scripts, kept as they are for now. Don't delete
+  them.
+- `os/`: Arch Linux base install scripts. `post-clone.sh` installs Ansible
+  and the git hooks.
+
+## Commands
+
+```sh
+pip install -r requirements-dev.txt
+make lint          # yamllint + ansible-lint (production profile)
+make docs          # regenerate ROLES.md; commit it with the role change
+make docs-check    # CI: fails if ROLES.md is stale
+make vault-check   # CI and pre-commit: fails if a vault.yaml isn't encrypted
+./setup --roles [host]           # list the roles a machine gets
+./setup [host] --check --diff    # dry run
+```
+
+Never run a playbook against a real machine to test a change. Use
+`--syntax-check`, `--check`, or a container. CI runs vault-check, lint and
+docs-check; run all three before pushing.
+
+## Adding or changing a role
+
+- Choose which machines get it by adding it to a group's role list, or to a
+  host's `roles_extra`. Don't edit `site.yaml` or comment out list entries;
+  use `roles_skip`.
+- `meta/main.yaml` needs `galaxy_info.description` (one line) and
+  `galaxy_info.platforms` (only the OSes it has been run on).
+- Add `meta/argument_specs.yaml` when the role takes inputs or needs a longer
+  description. Defaults stay in `defaults/main.yaml`, not in the spec. Then
+  run `make docs`.
+
+## Rules for tasks
+
+- Use fully qualified module names (`ansible.builtin.copy`, not `copy`).
+- Prefer builtin modules over shell, command and custom code:
+  `ansible.builtin.deb822_repository` for apt repos, `ansible.builtin.apt`
+  with `deb:` for `.deb` files, `get_url` with `checksum:`, `unarchive`,
+  `systemd_service`, `user`, `ansible.posix.authorized_key`.
+- No PPAs. If apt's version is too old, install the upstream release (see
+  `packages/neovim`) or use the vendor's own apt repo.
+- A second run must report no changes. Give every `command` or `shell` task
+  `creates:`, `removes:` or `changed_when:`.
+- Branch on `ansible_facts['distribution']` (`Ubuntu`, `Archlinux`). When a
+  role differs a lot per OS, split it into per-OS task files instead of
+  piling up `when:` blocks.
+- Use `become: true` per task or block, only where root is needed.
+- Name every task and play. Use handlers to restart services after config
+  changes.
+- Use a `# noqa: <rule>` comment only when no reasonable implementation
+  passes the lint, with a short reason on the same line. Don't add rules to
+  `skip_list` in `.ansible-lint` to silence one task.
+- YAML files use the `.yaml` extension.
+
+## Destructive roles
+
+Roles that can destroy data or lock you out (backups, RAID, SSH lockdown, disk
+changes) are never in a group role list. A host gets them only through its own
+`roles_extra`, with a comment saying why. Start the role's
+`argument_specs` description with `Destructive:` so ROLES.md flags it. Don't
+touch existing restic repositories beyond adding keys.
+
+## Secrets
+
+- Secrets go in `vault.yaml` next to the `main.yaml` that uses them, encrypted
+  and committed. Plain vars point at them
+  (`restic_password: "{{ vault_restic_password }}"`) and every vault variable
+  starts with `vault_`.
+- Vault ids are `shared` (group_vars/all), `desktops` (desktop host_vars) and
+  `servers` (servers group and host_vars). Passwords come from the system
+  keyring. Create and edit vaults with `tools/vault`.
+- The repo is public. Never commit a decrypted vault or a vault password,
+  never write secrets anywhere but a vault, and set `no_log: true` on tasks
+  that handle them.
+
+## Keep docs in sync
+
+When a change alters layout, commands, inventory or a rule above, update this
+file and README.md in the same PR. Describe what is true now, not plans.
