@@ -152,7 +152,8 @@ make lint
 ```
 
 This runs yamllint and ansible-lint (production profile). Where a rule has to be
-broken, use a `# noqa: <rule>` comment on that line with a short reason.
+broken, use a `# noqa: <rule>` comment on that line with a short reason on
+the same line or the line above.
 
 ## sudo-rs
 

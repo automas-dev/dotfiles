@@ -86,8 +86,8 @@ docs-check; run all three before pushing.
 - Name every task and play. Use handlers to restart services after config
   changes.
 - Use a `# noqa: <rule>` comment only when no reasonable implementation
-  passes the lint, with a short reason on the same line. Don't add rules to
-  `skip_list` in `.ansible-lint` to silence one task.
+  passes the lint, with a short reason on the same line or the line above.
+  Don't add rules to `skip_list` in `.ansible-lint` to silence one task.
 - YAML files use the `.yaml` extension.
 
 ## Destructive roles
