@@ -4,5 +4,5 @@
 set -e
 
 {% for host in clean_backups_hosts %}
-CLEAN_HOST={{ host }} ./clean_host_backups
+RESTIC_REPO_PATH={{ backups_path }} CLEAN_HOST={{ host }} ./clean_host_backups
 {% endfor %}

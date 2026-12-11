@@ -13,6 +13,7 @@ roles_desktop:
   - packages/base
   - packages/git
   - packages/yay
+  - update_all
 
   # System
   - packages/docker

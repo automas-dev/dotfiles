@@ -1,0 +1,7 @@
+argument_specs:
+  main:
+    description:
+      - >-
+        Does nothing on a normal run. ./setup --tags update fixes broken apt
+        packages, upgrades and autoremoves apt packages (pacman on Arch), then
+        updates flatpaks and refreshes snaps when they are installed.
