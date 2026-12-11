@@ -43,7 +43,7 @@ jobs:
     uses: automas-dev/reusable-workflows/.github/workflows/increment_version.yml@v1.1
     secrets: inherit
     with:
-      dry-run: ${{ github.ref != 'refs/heads/main' }}
+      dry-run: ${{ github.ref != 'refs/heads/main' || contains(github.event.head_commit.message, 'NO RELEASE') }}
 
     needs: [lint]
 
