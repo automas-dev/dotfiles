@@ -1,0 +1,13 @@
+# Servers are set up over SSH from a desktop.
+roles_server:
+  - server/packages
+  - packages/git
+  - packages/docker
+  - packages/python
+  - packages/bash
+  - server/docker
+  - bash_config
+
+# The sudo password is set in vault.yaml next to this file, when there is one:
+#   ansible_become_pass: "{{ vault_ansible_become_pass }}"
+# Without a vault, pass -K to ./setup.

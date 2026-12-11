@@ -1,0 +1,8 @@
+# Laptop. Add roles with roles_extra, drop them with roles_skip.
+roles_extra:
+  # Opt-in: installs a backup timer that sends this machine's home folder to the server
+  - backup/client
+
+# The sudo password is set in vault.yaml next to this file, when there is one:
+#   ansible_become_pass: "{{ vault_ansible_become_pass }}"
+# Without a vault, pass -K to ./setup.

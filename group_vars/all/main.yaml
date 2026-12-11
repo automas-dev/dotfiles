@@ -1,0 +1,28 @@
+# Which roles run on a machine
+# ----------------------------
+# Each group lists its roles in its own variable (roles_desktop,
+# roles_server, roles_arch), so a machine in several groups gets all of
+# them, in that order. In host_vars/<host>/main.yaml, add roles with roles_extra and drop
+# roles with roles_skip. ROLES.md lists every role.
+roles_extra: []
+roles_skip: []
+
+machine_roles: >-
+  {{ (roles_desktop | default([])
+      + roles_server | default([])
+      + roles_arch | default([])
+      + roles_extra)
+     | unique
+     | reject('in', roles_skip)
+     | list }}
+
+# Ubuntu 25.10+ makes sudo-rs the default sudo. Ansible can't answer its
+# password prompt, so use the original sudo, which is still installed as sudo.ws.
+ansible_become_exe: >-
+  {{ 'sudo.ws'
+     if ansible_facts['distribution'] | default('') == 'Ubuntu'
+        and ansible_facts['distribution_major_version'] | default(0) | int >= 25
+     else 'sudo' }}
+
+# Shared secrets, from group_vars/all/vault.yaml (vault id: shared)
+restic_password: "{{ vault_restic_password }}"

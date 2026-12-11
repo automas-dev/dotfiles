@@ -1,0 +1,23 @@
+# Home server
+roles_extra:
+  - server/ddns
+  - server/user/github
+  - server/user/colleen
+  - server/user/minecraft
+  # Destructive: needs the RAID mounted at /data
+  - backup/server
+  # Destructive: make sure your SSH key works before running
+  - server/disable_ssh_password
+
+raid_user: data
+
+ddclient_zone: twhps.net
+ddclient_hosts:
+  - home.twhps.net
+ddclient_password: "{{ vault_ddclient_password }}"
+
+clean_backups_hosts:
+  - tom-k-pc
+  - tom-k2-t470p
+  # The laptop's old hostname, kept so its older snapshots are still pruned
+  - tom-k-t470p

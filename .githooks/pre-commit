@@ -1,0 +1,3 @@
+#!/bin/bash
+# Installed with: make hooks
+exec tools/check-vaults --staged

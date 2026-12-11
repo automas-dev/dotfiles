@@ -87,7 +87,7 @@ Depends on: `package_cache`
 
 Install GNOME Terminal
 
-Only for GNOME desktops. KDE ships Konsole, so do not run it on Kubuntu.
+Skipped unless desktop_environment is gnome. KDE ships Konsole.
 
 Depends on: `package_cache`
 

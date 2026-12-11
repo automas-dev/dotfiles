@@ -3,3 +3,5 @@
   ansible.builtin.package:
     state: present
     name: gnome-terminal
+  # KDE ships Konsole
+  when: desktop_environment | default('gnome') == 'gnome'

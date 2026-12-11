@@ -1,0 +1,69 @@
+#!/bin/bash
+# Ansible vault password client that reads passwords from the system keyring
+# (KWallet or GNOME Keyring) with secret-tool, so they are never typed.
+#
+# Ansible runs it for each vault id this machine has a password for
+# (see tools/vault-ids) as:
+#   tools/vault-keyring-client --vault-id <id>
+#
+# Usage:
+#   tools/vault-keyring-client --set|--new|--show <id>
+#   tools/vault-keyring-client -h | --help
+#
+# Store a password once on each machine that needs that id:
+#   tools/vault-keyring-client --set <id>   type in an existing password
+#   tools/vault-keyring-client --new <id>   generate a new random password
+#   tools/vault-keyring-client --show <id>  print it, e.g. to copy to another machine
+set -e
+
+usage() { awk 'NR > 1 && /^#/ { sub(/^# ?/, ""); print; next } NR > 1 { exit }' "$0"; }
+
+case "$1" in
+-h | --help)
+    usage
+    exit 0
+    ;;
+"")
+    usage >&2
+    exit 2
+    ;;
+--vault-id | --show | --set | --new)
+    if [ -z "$2" ] || [ $# -gt 2 ]; then
+        echo "vault-keyring-client: $1 takes exactly one vault id" >&2
+        usage >&2
+        exit 2
+    fi
+    ;;
+*)
+    echo "vault-keyring-client: unknown option '$1'" >&2
+    usage >&2
+    exit 2
+    ;;
+esac
+
+attrs() { echo service ansible-vault vault-id "$1"; }
+
+if ! command -v secret-tool >/dev/null; then
+    echo "secret-tool is missing: install libsecret-tools (Ubuntu) or libsecret (Arch)" >&2
+    exit 1
+fi
+
+case "$1" in
+--vault-id | --show)
+    if ! secret-tool lookup $(attrs "$2"); then
+        echo "No vault password for '$2' in the keyring. Store it with: tools/vault-keyring-client --set $2" >&2
+        exit 1
+    fi
+    ;;
+--set)
+    secret-tool store --label="Ansible vault: $2" $(attrs "$2")
+    ;;
+--new)
+    if secret-tool lookup $(attrs "$2") >/dev/null; then
+        echo "A password for '$2' already exists. Delete it first: secret-tool clear $(attrs "$2")" >&2
+        exit 1
+    fi
+    head -c 48 /dev/urandom | base64 | tr -d '\n' | secret-tool store --label="Ansible vault: $2" $(attrs "$2")
+    echo "Stored a new password for '$2'"
+    ;;
+esac

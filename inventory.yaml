@@ -1,0 +1,22 @@
+# Machines, grouped by what they are. Each host's own settings live in
+# host_vars/<host>/. Desktops run the playbook on themselves; servers are
+# set up over SSH from a desktop. See README.md.
+all:
+  children:
+    desktops:
+      hosts:
+        tom-k-pc:
+        tom-k2-t470p:
+
+    servers:
+      hosts:
+        tom-lan:
+          ansible_host: 192.168.1.5
+
+    # Add a host here as well as to desktops or servers if it runs Arch
+    arch:
+      hosts: {}
+
+    remote:
+      hosts:
+        home.twhps.net:

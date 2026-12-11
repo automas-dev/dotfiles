@@ -27,10 +27,8 @@ jobs:
       - name: Install Dependencies
         run: pip install -r requirements-dev.txt
 
-      # ansible.cfg lists vault password files, and ansible refuses to start
-      # without them. Lint never decrypts anything, so stand-ins are fine.
-      - name: Create stand-in vault password files
-        run: for f in .localhost.vaultpass .server.vaultpass; do echo lint > $f; done
+      - name: Check vaults are encrypted
+        run: make vault-check
 
       - name: Lint
         run: make lint
