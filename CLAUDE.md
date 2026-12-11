@@ -63,7 +63,7 @@ docs-check; run all three before pushing.
   host's `roles_extra`. Don't edit `site.yaml` or comment out list entries;
   use `roles_skip`.
 - `meta/main.yaml` needs `galaxy_info.description` (one line) and
-  `galaxy_info.platforms` (only the OSes it has been run on).
+  `galaxy_info.platforms` (the OSes the role supports).
 - Add `meta/argument_specs.yaml` when the role takes inputs or needs a longer
   description. Defaults stay in `defaults/main.yaml`, not in the spec. Then
   run `make docs`.
@@ -95,7 +95,8 @@ docs-check; run all three before pushing.
 Roles that can destroy data or lock you out (backups, RAID, SSH lockdown, disk
 changes) are never in a group role list. A host gets them only through its own
 `roles_extra`, with a comment saying why. Start the role's
-`argument_specs` description with `Destructive:` so ROLES.md flags it. Don't
+`argument_specs` description with `Destructive:` so the warning shows in
+ROLES.md. Don't
 touch existing restic repositories beyond adding keys.
 
 ## Secrets
