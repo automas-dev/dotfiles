@@ -28,6 +28,8 @@ roles_desktop:
   - packages/neovim
 
   # Desktop applications
+  - apps/blender
+  - apps/godot
   - apps/google_chrome
   - apps/inkscape
   - apps/virtualbox

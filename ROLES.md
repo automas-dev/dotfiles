@@ -5,25 +5,26 @@
 | Role | Description | Platforms |
 | --- | --- | --- |
 | [apps/alacritty](#appsalacritty) | Install the Alacritty terminal and its config | ArchLinux |
-| [apps/arduino](#appsarduino) | Install Arduino IDE 2 and arduino-cli | ArchLinux |
-| [apps/blender](#appsblender) | Install Blender | ArchLinux |
+| [apps/arduino](#appsarduino) | Install Arduino IDE 2 (and arduino-cli on Arch) | Ubuntu, ArchLinux |
+| [apps/blender](#appsblender) | Install Blender (snap on Ubuntu) | Ubuntu, ArchLinux |
 | [apps/gnome_terminal](#appsgnome_terminal) | Install GNOME Terminal | Ubuntu, ArchLinux |
-| [apps/godot](#appsgodot) | Install the Godot editor into ~/.local/bin with a desktop entry | Ubuntu, ArchLinux |
+| [apps/godot](#appsgodot) | Install the Godot editor into ~/.local/opt with a desktop entry | Ubuntu, ArchLinux |
 | [apps/google_chrome](#appsgoogle_chrome) | Install Google Chrome from Google's .deb | Ubuntu |
 | [apps/inkscape](#appsinkscape) | Install Inkscape | Ubuntu, ArchLinux |
-| [apps/virtualbox](#appsvirtualbox) | Install VirtualBox from Oracle's apt repo | Ubuntu |
-| [apps/vscode](#appsvscode) | Install VS Code from Microsoft's .deb | Ubuntu |
+| [apps/virtualbox](#appsvirtualbox) | Install VirtualBox (Oracle's apt repo on Ubuntu) | Ubuntu, ArchLinux |
+| [apps/vscode](#appsvscode) | Install VS Code from Microsoft's apt repo | Ubuntu |
 | [apps/webots](#appswebots) | Install the Webots robot simulator | Ubuntu, ArchLinux |
 | [backup/client](#backupclient) | Back up the home folder to the backup server with restic on a timer | Ubuntu, ArchLinux |
 | [backup/server](#backupserver) | Set up the restic backup repository on the server | Ubuntu |
 | [backup_server_add_user_key](#backup_server_add_user_key) | Authorise a backup client's SSH key on the backup server | Ubuntu, ArchLinux |
 | [bash_config](#bash_config) | Make bash the login shell and install bashrc, aliases and inputrc | Ubuntu, ArchLinux |
-| [desktop/apps](#desktopapps) | Install desktop apps from packages, flatpak and snap | ArchLinux |
+| [desktop/apps](#desktopapps) | Install desktop apps from packages and Flathub | ArchLinux |
 | [desktop/fonts](#desktopfonts) | Install a set of fonts | ArchLinux |
 | [desktop/i3](#desktopi3) | Install the i3 window manager | ArchLinux |
 | [desktop/plasma](#desktopplasma) | Install KDE Plasma and enable SDDM | ArchLinux |
 | [dev_config](#dev_config) | Install user configs for developer tools: ~/.gdbinit and ~/.clang-format | Ubuntu, ArchLinux |
 | [gitprompt](#gitprompt) | Install the git-aware bash prompt | Ubuntu, ArchLinux |
+| [install_archive](#install_archive) | Helper that installs an app from a release archive into ~/.local/opt | Ubuntu, ArchLinux |
 | [local_bin](#local_bin) | Create ~/.local/bin | Ubuntu, ArchLinux |
 | [mail_system_report](#mail_system_report) | Send a periodic system report with apprise on a user timer | Ubuntu, ArchLinux |
 | [no_sudo_password](#no_sudo_password) | Let the current user run sudo without a password | Ubuntu, ArchLinux |
@@ -71,15 +72,19 @@ Depends on: `package_cache`
 
 ## apps/arduino
 
-Install Arduino IDE 2 and arduino-cli
+Install Arduino IDE 2 (and arduino-cli on Arch)
 
-Also adds the user to the uucp group for serial port access. Ubuntu support comes with the archive installer in the refactor.
+Also adds the user to the serial port group (uucp on Arch, dialout on Ubuntu). On Ubuntu the release zip goes into ~/.local/opt and arduino-ide is linked into ~/.local/bin.
 
 Depends on: `package_cache`
 
+| Input | Type | Required | Default | Description |
+| --- | --- | --- | --- | --- |
+| `arduino_ide_version` | str | no | `2.3.6` | Arduino IDE release to install on Ubuntu |
+
 ## apps/blender
 
-Install Blender
+Install Blender (snap on Ubuntu)
 
 Depends on: `package_cache`
 
@@ -93,15 +98,13 @@ Depends on: `package_cache`
 
 ## apps/godot
 
-Install the Godot editor into ~/.local/bin with a desktop entry
+Install the Godot editor into ~/.local/opt with a desktop entry
 
-x86_64 only.
-
-Depends on: `local_bin`
+x86_64 only. Downloads the release from GitHub, checks its SHA512 sum, and links godot into ~/.local/bin.
 
 | Input | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
-| `godot_version` | str | no | `4.5.1` | Godot release to download |
+| `godot_version` | str | no | `4.5.1` | Godot release to install, e.g. 4.5.1 |
 
 ## apps/google_chrome
 
@@ -117,7 +120,7 @@ Depends on: `package_cache`
 
 ## apps/virtualbox
 
-Install VirtualBox from Oracle's apt repo
+Install VirtualBox (Oracle's apt repo on Ubuntu)
 
 Adds the user to the vboxusers group. Fails on Arch on purpose because the Arch steps were never written.
 
@@ -125,9 +128,7 @@ Depends on: `package_cache`
 
 ## apps/vscode
 
-Install VS Code from Microsoft's .deb
-
-The package adds Microsoft's apt repo so later updates come through apt.
+Install VS Code from Microsoft's apt repo
 
 Depends on: `package_cache`
 
@@ -184,11 +185,9 @@ Depends on: `packages/bash`
 
 ## desktop/apps
 
-Install desktop apps from packages, flatpak and snap
+Install desktop apps from packages and Flathub
 
-Known issue: the package list uses Arch names (hunspell-en_us), so it fails on Ubuntu.
-
-Depends on: `package_cache`, `packages/yay`
+Depends on: `package_cache`
 
 ## desktop/fonts
 
@@ -219,6 +218,23 @@ Existing files are backed up before they are replaced. Put machine-specific gdb 
 Install the git-aware bash prompt
 
 Depends on: `packages/git`, `bash_config`, `local_bin`
+
+## install_archive
+
+Helper that installs an app from a release archive into ~/.local/opt
+
+Used by other roles with include_role, not listed for machines. Extracts the archive into ~/.local/opt/<name>-<version>, links the executable into ~/.local/bin, and can add a desktop entry. A new version installs beside the old one.
+
+| Input | Type | Required | Default | Description |
+| --- | --- | --- | --- | --- |
+| `install_archive_name` | str | yes |  | App name, used for the install folder and desktop file |
+| `install_archive_version` | str | yes |  | Version, used in the install folder name |
+| `install_archive_url` | str | yes |  | URL of the .zip or .tar.* archive |
+| `install_archive_checksum` | str | no | `` | get_url checksum, e.g. sha256:<hash> or sha512:<url of sums file> |
+| `install_archive_bin` | str | yes |  | Path of the executable inside the extracted archive |
+| `install_archive_command` | str | no | `{{ install_archive_name }}` | Name of the link in ~/.local/bin. Defaults to install_archive_name. |
+| `install_archive_links` | list | no | `[]` | Extra links, each with src (path inside the archive) and dest (absolute path) |
+| `install_archive_desktop` | dict | no | `{}` | Desktop entry with name, and optional comment, icon (absolute or inside the archive) and categories |
 
 ## local_bin
 
@@ -309,7 +325,7 @@ Depends on: `package_cache`, `packages/node`, `local_bin`
 
 Install Node.js (nvm on Ubuntu, packages on Arch)
 
-Depends on: `package_cache`
+Depends on: `package_cache`, `packages/git`
 
 | Input | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |

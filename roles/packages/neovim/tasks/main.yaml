@@ -1,81 +1,6 @@
-- name: Install neovim Archlinux
-  become: true
-  ansible.builtin.package:
-    name: neovim
-    state: present
-  when: ansible_facts["distribution"] == "Archlinux"
-
-- name: Install neovim Ubuntu
-  when: ansible_facts["distribution"] == "Ubuntu"
-  block:
-    - name: Install vim
-      become: true
-      ansible.builtin.package:
-        state: present
-        name: vim
-
-    - name: Install vim-gtk for clipboard support
-      become: true
-      ansible.builtin.package:
-        state: present
-        name: vim-gtk3
-      tags:
-        - desktop
-        - vim-clipboard
-
-    - name: Install neovim from apt
-      become: true
-      ansible.builtin.package:
-        name: neovim
-        state: present
-      when: neovim_use_apt
-
-    - name: Remove old neovim symlinks from ~/.local
-      ansible.builtin.file:
-        path: "{{ item }}"
-        state: absent
-      loop:
-        - "{{ neovim_local }}/bin/nvim"
-        - "{{ neovim_local_share }}/applications/nvim.desktop"
-        - "{{ neovim_local_share }}/icons/hicolor/128x128/apps/nvim.png"
-        - "{{ neovim_local_share }}/man/man1/nvim.1"
-      when: neovim_use_apt
-
-    - name: Install neovim from release archive
-      when: not neovim_use_apt
-      block:
-        - name: Remove apt neovim
-          become: true
-          ansible.builtin.package:
-            state: absent
-            name: neovim
-
-        - name: Create folders for neovim's desktop files
-          ansible.builtin.file:
-            path: "{{ item }}"
-            state: directory
-            mode: "0755"
-          loop:
-            - "{{ neovim_local_share }}/applications"
-            - "{{ neovim_local_share }}/icons/hicolor/128x128/apps"
-            - "{{ neovim_local_share }}/man/man1"
-
-        - name: Install neovim release
-          ansible.builtin.include_role:
-            name: install_archive
-          vars:
-            install_archive_name: nvim
-            install_archive_version: "{{ neovim_version }}"
-            install_archive_url: "{{ neovim_archive_url }}"
-            install_archive_checksum: "sha256:{{ neovim_archive_sha256 }}"
-            install_archive_bin: "{{ neovim_archive_dir }}/bin/nvim"
-            install_archive_links:
-              - src: "{{ neovim_archive_dir }}/share/applications/nvim.desktop"
-                dest: "{{ neovim_local_share }}/applications/nvim.desktop"
-              - src: "{{ neovim_archive_dir }}/share/icons/hicolor/128x128/apps/nvim.png"
-                dest: "{{ neovim_local_share }}/icons/hicolor/128x128/apps/nvim.png"
-              - src: "{{ neovim_archive_dir }}/share/man/man1/nvim.1"
-                dest: "{{ neovim_local_share }}/man/man1/nvim.1"
+- name: Install neovim for this OS
+  ansible.builtin.include_tasks: "{{ ansible_facts['distribution'] }}.yaml"
+  tags: always
 
 - name: Install Config
   ansible.builtin.git:
@@ -112,11 +37,15 @@
   tags:
     - user_config
 
-# coc.nvim's release branch ships prebuilt, so it has no node_modules of its
-# own. The global extensions are installed under ~/.config/coc/extensions.
+# Installs the extensions listed in g:coc_global_extensions in the config.
+# Plain CocUpdate only starts the install, and nvim quits before it is done.
+# On Ubuntu node comes from nvm, which is only on PATH after sourcing nvm.sh.
 - name: CoC Install
-  ansible.builtin.command: "{{ neovim_nvim_bin }} +'CocUpdateSync' +qa"
+  ansible.builtin.shell: |
+    if [ -s "$HOME/.nvm/nvm.sh" ]; then . "$HOME/.nvm/nvm.sh"; fi
+    {{ neovim_nvim_bin }} --headless +"execute 'CocInstall -sync' join(g:coc_global_extensions)" +qa
   args:
+    executable: /bin/bash
     creates: "{{ ansible_facts['env']['HOME'] }}/.config/coc/extensions/node_modules"
   tags:
     - user_config

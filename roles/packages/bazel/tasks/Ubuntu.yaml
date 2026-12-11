@@ -1,0 +1,15 @@
+- name: Add Bazel apt repo
+  become: true
+  ansible.builtin.deb822_repository:
+    name: bazel
+    uris: https://storage.googleapis.com/bazel-apt
+    suites: stable
+    components: jdk1.8
+    signed_by: https://bazel.build/bazel-release.pub.gpg
+    install_python_debian: true
+
+- name: Install Bazel
+  become: true
+  ansible.builtin.apt:
+    update_cache: true
+    name: bazel

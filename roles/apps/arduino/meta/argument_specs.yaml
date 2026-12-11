@@ -1,7 +1,10 @@
 argument_specs:
   main:
     description:
-      - Also adds the user to the serial port group (uucp on Arch, dialout on Ubuntu). On Ubuntu the release zip goes into ~/.local/opt and arduino-ide is linked into ~/.local/bin.
+      - >-
+        Also adds the user to the serial port group (uucp on Arch, dialout on
+        Ubuntu). On Ubuntu the release zip goes into ~/.local/opt and
+        arduino-ide is linked into ~/.local/bin.
     options:
       arduino_ide_version:
         type: str

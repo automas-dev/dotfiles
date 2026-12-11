@@ -1,7 +1,11 @@
 argument_specs:
   main:
     description:
-      - Used by other roles with include_role, not listed for machines. Extracts the archive into ~/.local/opt/<name>-<version>, links the executable into ~/.local/bin, and can add a desktop entry. A new version installs beside the old one.
+      - Used by other roles with include_role, not listed for machines.
+      - >-
+        Extracts the archive into ~/.local/opt/<name>-<version>, links the
+        executable into ~/.local/bin, and can add a desktop entry. A new
+        version installs beside the old one.
     options:
       install_archive_name:
         type: str

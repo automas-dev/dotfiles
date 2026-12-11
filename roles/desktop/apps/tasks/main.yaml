@@ -1,38 +1,10 @@
-- name: Install Packages
+- name: Install packages
   become: true
   ansible.builtin.package:
     state: present
-    name: "{{ packages }}"
+    name: "{{ desktop_apps_packages }}"
 
-- name: Install Flatpak
+- name: Install flatpak apps
   become: true
-  when: ansible_facts["distribution"] == "Archlinux"
-  ansible.builtin.package:
-    state: present
-    name: flatpak
-
-- name: Install Flatpak Apps
-  when: ansible_facts["distribution"] == "Archlinux"
   community.general.flatpak:
-    name: "{{ flatpak_packages }}"
-
-- name: Install Snap Apps
-  become: true
-  when: ansible_facts["distribution"] == "Ubuntu"
-  community.general.snap:
-    state: present
-    name: "{{ snap_packages }}"
-
-- name: Install Snap Classic Apps
-  become: true
-  when: ansible_facts["distribution"] == "Ubuntu"
-  community.general.snap:
-    state: present
-    classic: true
-    name: "{{ snap_classic_packages }}"
-
-- name: Install Google Chrome
-  become: true
-  ansible.builtin.package:
-    deb: "{{ google_chrome_deb }}"
-  when: ansible_facts["distribution"] == "Ubuntu"
+    name: "{{ desktop_apps_flatpaks }}"

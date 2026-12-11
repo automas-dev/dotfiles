@@ -1,0 +1,7 @@
+- name: Install docker
+  become: true
+  ansible.builtin.package:
+    state: present
+    name:
+      - docker
+      - docker-compose

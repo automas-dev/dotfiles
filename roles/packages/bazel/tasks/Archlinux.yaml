@@ -1,0 +1,5 @@
+- name: Install bazel
+  become: true
+  ansible.builtin.package:
+    state: present
+    name: bazel
