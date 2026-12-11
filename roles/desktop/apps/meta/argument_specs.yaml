@@ -1,0 +1,4 @@
+argument_specs:
+  main:
+    description:
+      - 'Known issue: the package list uses Arch names (hunspell-en_us), so it fails on Ubuntu.'

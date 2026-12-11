@@ -1,0 +1,4 @@
+argument_specs:
+  main:
+    description:
+      - Used as a dependency by roles that install packages.

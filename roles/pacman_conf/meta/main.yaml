@@ -1,0 +1,7 @@
+galaxy_info:
+  author: automas-dev
+  description: Turn on color, verbose lists, parallel downloads and multilib in pacman.conf
+  license: none
+  min_ansible_version: '2.16'
+  platforms:
+    - name: ArchLinux

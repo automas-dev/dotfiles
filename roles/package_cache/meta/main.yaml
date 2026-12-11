@@ -1,0 +1,8 @@
+galaxy_info:
+  author: automas-dev
+  description: Update the package cache
+  license: none
+  min_ansible_version: '2.16'
+  platforms:
+    - name: Ubuntu
+    - name: ArchLinux

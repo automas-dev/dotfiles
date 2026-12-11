@@ -6,12 +6,12 @@
 # uvx is installed with uv so it does not need a pipx install command
 
 - name: Generate uv bash completion
-  ansible.builtin.command: uv --generate-shell-completion bash
+  ansible.builtin.command: "{{ ansible_facts['env']['HOME'] }}/.local/bin/uv --generate-shell-completion bash"
   register: uv_completion
   changed_when: false
 
 - name: Generate uvx bash completion
-  ansible.builtin.command: uvx --generate-shell-completion bash
+  ansible.builtin.command: "{{ ansible_facts['env']['HOME'] }}/.local/bin/uvx --generate-shell-completion bash"
   register: uvx_completion
   changed_when: false
 

@@ -3,6 +3,5 @@
   become: true
   ansible.builtin.package:
     name: archlinux-keyring
-    state: latest
-  tags:
-    - skip_ansible_lint
+    # A stale keyring breaks every other pacman install, so always update it
+    state: latest # noqa: package-latest

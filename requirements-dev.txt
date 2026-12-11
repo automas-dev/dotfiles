@@ -1,0 +1,5 @@
+# Tools for linting and docs: pip install -r requirements-dev.txt
+ansible
+ansible-lint
+yamllint
+pyyaml

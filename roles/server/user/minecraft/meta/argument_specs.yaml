@@ -1,0 +1,6 @@
+argument_specs:
+  main:
+    options:
+      minecraft_user:
+        type: str
+        description: User that owns /opt/minecraft

@@ -1,2 +1,10 @@
+galaxy_info:
+  author: automas-dev
+  description: Make bash the login shell and install bashrc, aliases and inputrc
+  license: none
+  min_ansible_version: '2.16'
+  platforms:
+    - name: Ubuntu
+    - name: ArchLinux
 dependencies:
   - role: packages/bash

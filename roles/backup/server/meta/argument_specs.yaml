@@ -1,0 +1,21 @@
+argument_specs:
+  main:
+    description:
+      - 'Destructive: needs the RAID mounted at /data and owns /data/restic. Creates the restic user. Initialising the repo only runs with --tags init_restic.'
+    options:
+      restic_user:
+        type: str
+        description: User that owns the restic repository
+      raid_user:
+        type: str
+        description: Group that owns the RAID mount
+      restic_password:
+        type: str
+        required: true
+        description: Password of the restic repository. Keep it in a vault.
+      restic_public_key:
+        type: str
+        description: SSH public key of a backup client to authorise
+      clean_backups_hosts:
+        type: list
+        description: Hosts whose old snapshots the clean_backups timer prunes

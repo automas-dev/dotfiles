@@ -1,0 +1,6 @@
+argument_specs:
+  main:
+    options:
+      raid_user:
+        type: str
+        description: Group that owns the RAID mount

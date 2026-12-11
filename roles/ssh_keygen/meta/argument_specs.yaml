@@ -1,0 +1,12 @@
+argument_specs:
+  main:
+    options:
+      ssh_keygen_type:
+        type: str
+        description: Key type
+      ssh_keygen_size:
+        type: int
+        description: Key size in bits
+      ssh_keygen_path:
+        type: str
+        description: Key path relative to the home folder

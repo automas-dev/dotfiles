@@ -1,0 +1,4 @@
+argument_specs:
+  main:
+    description:
+      - Also adds the user to the uucp group for serial port access. Ubuntu support comes with the archive installer in the refactor.

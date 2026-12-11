@@ -1,0 +1,14 @@
+argument_specs:
+  main:
+    description:
+      - Ubuntu 26 and later use apt. Older Ubuntu installs the release archive into ~/.local/opt.
+    options:
+      neovim_version:
+        type: str
+        description: Release to install from the archive
+      neovim_archive_name:
+        type: str
+        description: Release asset to download
+      neovim_archive_sha256:
+        type: str
+        description: SHA256 of the release asset. Update it with neovim_version.

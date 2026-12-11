@@ -1,0 +1,19 @@
+# gdbinit sources ~/.gdbinit.local, so put machine-specific gdb settings there
+- name: Install ~/.gdbinit
+  ansible.builtin.copy:
+    src: gdbinit
+    dest: "{{ ansible_facts['env']['HOME'] }}/.gdbinit"
+    mode: "0644"
+    backup: true
+  tags:
+    - user_config
+
+# clang-format falls back to this file for projects without a .clang-format
+- name: Install ~/.clang-format
+  ansible.builtin.copy:
+    src: clang-format
+    dest: "{{ ansible_facts['env']['HOME'] }}/.clang-format"
+    mode: "0644"
+    backup: true
+  tags:
+    - user_config

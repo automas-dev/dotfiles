@@ -1,0 +1,18 @@
+argument_specs:
+  main:
+    options:
+      ddclient_zone:
+        type: str
+        required: true
+        description: DNS zone
+      ddclient_hosts:
+        type: list
+        required: true
+        description: Host names to update
+      ddclient_password:
+        type: str
+        required: true
+        description: DNS provider API password. Keep it in a vault.
+      ddclient_ipv4:
+        type: str
+        description: URL that returns this host's public IPv4 address

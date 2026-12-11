@@ -11,13 +11,13 @@
     - name: Install vim
       become: true
       ansible.builtin.package:
-        state: latest
+        state: present
         name: vim
 
     - name: Install vim-gtk for clipboard support
       become: true
       ansible.builtin.package:
-        state: latest
+        state: present
         name: vim-gtk3
       tags:
         - desktop
@@ -27,7 +27,7 @@
       become: true
       ansible.builtin.package:
         name: neovim
-        state: latest
+        state: present
       when: neovim_use_apt
 
     - name: Remove old neovim symlinks from ~/.local
@@ -97,10 +97,11 @@
   ansible.builtin.git:
     repo: "{{ neovim_config_git_url }}"
     dest: "{{ neovim_config_path }}"
+    version: main
+    # Clone once, then leave the config alone so local changes are kept
     update: false
   tags:
     - user_config
-    - skip_ansible_lint
 
 - name: Override .vim
   ansible.builtin.file:

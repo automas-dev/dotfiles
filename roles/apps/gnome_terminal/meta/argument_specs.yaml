@@ -1,0 +1,4 @@
+argument_specs:
+  main:
+    description:
+      - Only for GNOME desktops. KDE ships Konsole, so do not run it on Kubuntu.

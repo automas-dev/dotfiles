@@ -1,2 +1,9 @@
+galaxy_info:
+  author: automas-dev
+  description: Install QEMU
+  license: none
+  min_ansible_version: '2.16'
+  platforms:
+    - name: Ubuntu
 dependencies:
   - role: package_cache

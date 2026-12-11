@@ -1,0 +1,4 @@
+argument_specs:
+  main:
+    description:
+      - Tasks tagged extra install the optional tools. fastfetch is only installed on Arch and Ubuntu 25.04 or later.

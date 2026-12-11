@@ -1,0 +1,7 @@
+galaxy_info:
+  author: automas-dev
+  description: Turn off SSH password and root login
+  license: none
+  min_ansible_version: '2.16'
+  platforms:
+    - name: Ubuntu

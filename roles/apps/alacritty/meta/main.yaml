@@ -1,2 +1,9 @@
+galaxy_info:
+  author: automas-dev
+  description: Install the Alacritty terminal and its config
+  license: none
+  min_ansible_version: '2.16'
+  platforms:
+    - name: ArchLinux
 dependencies:
   - role: package_cache

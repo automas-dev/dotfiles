@@ -1,0 +1,4 @@
+argument_specs:
+  main:
+    description:
+      - Adds the user to the vboxusers group. Fails on Arch on purpose because the Arch steps were never written.

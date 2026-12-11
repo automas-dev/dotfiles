@@ -4,7 +4,7 @@
     creates: "{{ pipx_venv_dir }}/poetry"
 
 - name: Poetry auto complete
-  ansible.builtin.command: poetry completions bash
+  ansible.builtin.command: "{{ ansible_facts['env']['HOME'] }}/.local/bin/poetry completions bash"
   register: poetry_completion
   changed_when: false
 
