@@ -79,6 +79,8 @@ new_vault() {
     } >"$tmp"
 
     ansible-vault encrypt --encrypt-vault-id "$id" --output "$file" "$tmp"
+    # exec below replaces this shell, so the EXIT trap would not run
+    rm -f "$tmp"
     echo "Created $file (vault id $id) with placeholders for: ${vars:-nothing yet}"
     exec ansible-vault edit "$file"
 }

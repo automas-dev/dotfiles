@@ -34,7 +34,7 @@ fi
 
 for f in $files; do
     if [[ "$(read_first_line "$f")" != '$ANSIBLE_VAULT;'* ]]; then
-        echo "Not encrypted: $f. Encrypt it with: ansible-vault encrypt --encrypt-vault-id <id> $f" >&2
+        echo "Not encrypted: $f. Encrypt it with: tools/vault encrypt --encrypt-vault-id <id> $f" >&2
         status=1
     fi
 done
