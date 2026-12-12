@@ -1,0 +1,8 @@
+# Libraries pyenv needs to build Python, from the pyenv wiki
+pyenv_build_packages:
+  - base-devel
+  - git
+  - openssl
+  - tk
+  - xz
+  - zlib

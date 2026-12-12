@@ -3,9 +3,15 @@ argument_specs:
     description:
       - >-
         Also adds the user to the serial port group (uucp on Arch, dialout on
-        Ubuntu). On Ubuntu the release zip goes into ~/.local/opt and
-        arduino-ide is linked into ~/.local/bin.
+        Ubuntu). On Ubuntu both releases go into ~/.local/opt, replacing the
+        previous version, and are linked into ~/.local/bin.
     options:
       arduino_ide_version:
         type: str
         description: Arduino IDE release to install on Ubuntu
+      arduino_ide_sha256:
+        type: str
+        description: SHA256 of that release's Linux zip
+      arduino_cli_version:
+        type: str
+        description: arduino-cli release to install on Ubuntu

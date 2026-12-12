@@ -1,5 +1,8 @@
 #!/bin/bash
 
+# Written by Ansible (backup/client). The defaults below can be overridden
+# with environment variables.
+
 # Exit on failure with status code of failed command
 set -e
 
@@ -8,9 +11,9 @@ if [ -z "$HOSTNAME" ]; then
     exit 1
 fi
 
-[ -z "$BACKUPS_HOST" ] && BACKUPS_HOST="tom-lan"
-[ -z "$BACKUPS_USER" ] && BACKUPS_USER="restic"
-[ -z "$BACKUPS_PATH" ] && BACKUPS_PATH="/data/restic"
+[ -z "$BACKUPS_HOST" ] && BACKUPS_HOST="{{ backups_host }}"
+[ -z "$BACKUPS_USER" ] && BACKUPS_USER="{{ backups_user }}"
+[ -z "$BACKUPS_PATH" ] && BACKUPS_PATH="{{ backups_path }}"
 [ -z "$BACKUPS_EXCLUDE_PATH" ] && BACKUPS_EXCLUDE_PATH="$HOME/.restic_exclude"
 [ -z "$BACKUPS_PASSWORD_PATH" ] && BACKUPS_PASSWORD_PATH="$HOME/.restic_pass"
 [ -z "$BACKUPS_TAGS" ] && BACKUPS_TAGS="auto,home"

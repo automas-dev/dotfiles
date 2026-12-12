@@ -5,7 +5,7 @@ roles_extra:
   - backup/server
   # Destructive: turns off SSH password login. It first checks that the
   # machine running the playbook can log in with a key.
-  - server/disable_ssh_password
+  - disable_ssh_password
 
 raid_user: data
 

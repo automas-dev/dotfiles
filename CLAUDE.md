@@ -90,8 +90,18 @@ docs-check; run all three before pushing.
   When only package names differ, put them in `vars/Ubuntu.yaml` and
   `vars/Archlinux.yaml` and load them the same way with `include_vars`.
   Give these includes `tags: always` so tag filters reach the tasks inside.
-- For an upstream release archive, use `install_archive` (see
-  `apps/godot`) rather than new download and extract tasks.
+- Tasks don't run in a login shell, so `~/.bashrc` isn't read: tools
+  installed into the home folder (`~/.local/bin`, nvm's node, pyenv) aren't
+  on PATH yet, even in the run that installed them. Call such a tool by its
+  full path (as `packages/pipx_poetry` does with `~/.local/bin/poetry`), or,
+  when it needs a sourced environment, use a `shell` task that sources the
+  script first (`if [ -s "$HOME/.nvm/nvm.sh" ]; then . "$HOME/.nvm/nvm.sh"; fi`, as the
+  CoC step in `packages/neovim` does).
+- For an upstream release archive or AppImage, use `install_archive`
+  rather than new download and extract tasks. By default each version
+  installs beside the others (see `apps/godot`); set
+  `install_archive_replace: true` to replace the old version (see
+  `apps/arduino`).
 - Use `become: true` per task or block, only where root is needed.
 - Name every task and play. Use handlers to restart services after config
   changes.

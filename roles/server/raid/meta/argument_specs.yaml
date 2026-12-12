@@ -1,7 +1,11 @@
 argument_specs:
   main:
     description:
-      - 'Destructive: edits mdadm.conf and fstab. Not in the server playbook because it does not handle mounting yet.'
+      - >-
+        Destructive: with --tags raid_mount it creates /data and adds the
+        existing array to mdadm.conf and fstab (it does not mount it yet). A
+        normal run only creates the raid user, installs mdadm and adds you to
+        the raid group.
     options:
       raid_user:
         type: str

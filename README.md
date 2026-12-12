@@ -27,6 +27,11 @@ hostname, with its own settings in `host_vars/<host>/main.yaml`.
 ./setup --tags update   # update apt/pacman packages, flatpaks and snaps
 ```
 
+Two steps never run unless their tag is given, and then only that step
+runs: `./setup tom-lan --tags init_restic` creates the restic repository
+(backup/server), and `./setup tom-lan --tags raid_mount` adds the RAID array
+to mdadm.conf and fstab (server/raid).
+
 Add `--skip-tags user_config` to install packages without touching user
 configuration such as `~/.bashrc`.
 
@@ -71,10 +76,32 @@ listed:
    `host_vars/tom-lan/main.yaml`.
 3. Run `./setup tom-lan`.
 
+The backup script `~/.local/bin/backup` has the server, user and repository
+path written in as defaults. Each can be overridden with an environment
+variable (`BACKUPS_HOST`, `BACKUPS_USER`, `BACKUPS_PATH`), e.g. in `~/.bashrc`.
+The timer is a user unit, so it runs while you are logged in.
+
 The roles never create or change the restic repository apart from adding
 keys. The server's `clean_backups` timer, which prunes old snapshots, is
 installed but left off. Turn it on with
 `sudo systemctl enable --now clean_backups.timer` on the server.
+
+### SSH lockdown
+
+`disable_ssh_password` turns off SSH password and root login on the machines
+that list it in `roles_extra`. Run over SSH (the server), it first adds this
+machine's `~/.ssh/id_rsa.pub` (or every `~/.ssh/id_*.pub` if there is no
+`id_rsa.pub`) to your `authorized_keys` and stops unless a key-only login
+works. Run locally (a desktop), it only writes the config.
+
+### Apps from release downloads
+
+Godot, Blender, Arduino (on Ubuntu), Bambu Studio and neovim (on Ubuntu
+24.04) are installed from their upstream releases into `~/.local/opt` and
+linked into `~/.local/bin`, with a desktop entry. Godot and Blender keep each
+version: changing `godot_version` installs `godot-<version>` beside the
+old one, and old versions are removed by hand. The others replace the
+installed version.
 
 ### Adding a machine
 

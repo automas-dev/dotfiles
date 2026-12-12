@@ -20,34 +20,41 @@
     groups: "{{ raid_user }}"
     append: true
 
-- name: Create mount point
-  become: true
-  ansible.builtin.file:
-    path: /data
-    state: directory
-    owner: "{{ raid_user }}"
-    group: "{{ raid_user }}"
-    mode: "0770"
+# The mount and the array are only touched with --tags raid_mount, like
+# --tags init_restic in backup/server.
+- name: Set up the array and its mount
+  tags:
+    - raid_mount
+    - never
+  block:
+    - name: Create mount point
+      become: true
+      ansible.builtin.file:
+        path: /data
+        state: directory
+        owner: "{{ raid_user }}"
+        group: "{{ raid_user }}"
+        mode: "0770"
 
-- name: Examine array
-  become: true
-  ansible.builtin.command: mdadm --examine --scan
-  register: scan
-  changed_when: false
+    - name: Examine array
+      become: true
+      ansible.builtin.command: mdadm --examine --scan
+      register: scan
+      changed_when: false
 
-- name: Reassemble array
-  become: true
-  ansible.builtin.lineinfile:
-    path: /etc/mdadm/mdadm.conf
-    line: "{{ scan.stdout }}"
+    - name: Reassemble array
+      become: true
+      ansible.builtin.lineinfile:
+        path: /etc/mdadm/mdadm.conf
+        line: "{{ scan.stdout }}"
 
-- name: Add fstab entry
-  become: true
-  ansible.builtin.lineinfile:
-    path: /etc/fstab
-    line: '/dev/md127              /data   ext4            rw,relatime,nofail      0 2'
+    - name: Add fstab entry
+      become: true
+      ansible.builtin.lineinfile:
+        path: /etc/fstab
+        line: '/dev/md127              /data   ext4            rw,relatime,nofail      0 2'
 
-- name: Reload systemctl daemon
-  become: true
-  ansible.builtin.systemd:
-    daemon_reload: true
+    - name: Reload systemctl daemon
+      become: true
+      ansible.builtin.systemd:
+        daemon_reload: true

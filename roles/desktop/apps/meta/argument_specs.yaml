@@ -1,0 +1,8 @@
+argument_specs:
+  main:
+    description:
+      - gnome-tweaks is only installed when desktop_environment is gnome.
+    options:
+      desktop_environment:
+        type: str
+        description: kde or gnome (set per group)

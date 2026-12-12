@@ -8,9 +8,6 @@ StartLimitBurst=3
 [Service]
 Type=simple
 WorkingDirectory=%h
-Environment=BACKUPS_HOST={{ backups_host }}
-Environment=BACKUPS_USER={{ backups_user }}
-Environment=BACKUPS_PATH={{ backups_path }}
 ExecStartPre=/bin/sleep 60
 ExecStart=/bin/bash %h/.local/bin/backup
 Restart=on-failure

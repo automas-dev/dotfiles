@@ -5,8 +5,9 @@
 | Role | Description | Platforms |
 | --- | --- | --- |
 | [apps/alacritty](#appsalacritty) | Install the Alacritty terminal and its config | ArchLinux |
-| [apps/arduino](#appsarduino) | Install Arduino IDE 2 (and arduino-cli on Arch) | Ubuntu, ArchLinux |
-| [apps/blender](#appsblender) | Install Blender (snap on Ubuntu) | Ubuntu, ArchLinux |
+| [apps/arduino](#appsarduino) | Install Arduino IDE 2 and arduino-cli | Ubuntu, ArchLinux |
+| [apps/bambu_studio](#appsbambu_studio) | Install the Bambu Studio AppImage into ~/.local/opt with a desktop entry | Ubuntu, ArchLinux |
+| [apps/blender](#appsblender) | Install a Blender release into ~/.local/opt with a desktop entry | Ubuntu, ArchLinux |
 | [apps/gnome_terminal](#appsgnome_terminal) | Install GNOME Terminal | Ubuntu, ArchLinux |
 | [apps/godot](#appsgodot) | Install the Godot editor into ~/.local/opt with a desktop entry | Ubuntu, ArchLinux |
 | [apps/google_chrome](#appsgoogle_chrome) | Install Google Chrome from Google's .deb | Ubuntu |
@@ -22,6 +23,7 @@
 | [desktop/i3](#desktopi3) | Install the i3 window manager | ArchLinux |
 | [desktop/plasma](#desktopplasma) | Install KDE Plasma and enable SDDM | ArchLinux |
 | [dev_config](#dev_config) | Install user configs for developer tools: ~/.gdbinit and ~/.clang-format | Ubuntu, ArchLinux |
+| [disable_ssh_password](#disable_ssh_password) | Turn off SSH password and root login | Ubuntu, ArchLinux |
 | [gitprompt](#gitprompt) | Install the git-aware bash prompt | Ubuntu, ArchLinux |
 | [install_archive](#install_archive) | Helper that installs an app from a release archive into ~/.local/opt | Ubuntu, ArchLinux |
 | [local_bin](#local_bin) | Create ~/.local/bin | Ubuntu, ArchLinux |
@@ -40,7 +42,7 @@
 | [packages/pipx](#packagespipx) | Install pipx | Ubuntu, ArchLinux |
 | [packages/pipx_poetry](#packagespipx_poetry) | Install Poetry with pipx and its bash completion | Ubuntu, ArchLinux |
 | [packages/pipx_uv](#packagespipx_uv) | Install uv with pipx and its bash completion | Ubuntu, ArchLinux |
-| [packages/pyenv](#packagespyenv) | Install pyenv with the pyenv.run installer | Ubuntu, ArchLinux |
+| [packages/pyenv](#packagespyenv) | Install pyenv and its plugins from git, with the packages to build Python | Ubuntu, ArchLinux |
 | [packages/python](#packagespython) | Install Python 3, pip and venv | Ubuntu, ArchLinux |
 | [packages/qemu](#packagesqemu) | Install QEMU | Ubuntu |
 | [packages/reflector](#packagesreflector) | Install reflector and its mirror list config | ArchLinux |
@@ -51,7 +53,6 @@
 | [pacman_conf](#pacman_conf) | Turn on color, verbose lists, parallel downloads and multilib in pacman.conf | ArchLinux |
 | [project_templates](#project_templates) | Clone the project templates and install mkn | Ubuntu, ArchLinux |
 | [server/ddns](#serverddns) | Install ddclient and keep DNS records pointed at this host | Ubuntu, ArchLinux |
-| [server/disable_ssh_password](#serverdisable_ssh_password) | Turn off SSH password and root login | Ubuntu |
 | [server/docker](#serverdocker) | Move Docker's data folder with daemon.json and restart Docker | Ubuntu |
 | [server/packages](#serverpackages) | Install base server packages | Ubuntu |
 | [server/raid](#serverraid) | Mount the existing mdadm RAID array at /data | Ubuntu |
@@ -69,21 +70,41 @@ Depends on: `package_cache`
 
 ## apps/arduino
 
-Install Arduino IDE 2 (and arduino-cli on Arch)
+Install Arduino IDE 2 and arduino-cli
 
-Also adds the user to the serial port group (uucp on Arch, dialout on Ubuntu). On Ubuntu the release zip goes into ~/.local/opt and arduino-ide is linked into ~/.local/bin.
+Also adds the user to the serial port group (uucp on Arch, dialout on Ubuntu). On Ubuntu both releases go into ~/.local/opt, replacing the previous version, and are linked into ~/.local/bin.
 
 Depends on: `package_cache`
 
 | Input | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
-| `arduino_ide_version` | str | no | `2.3.6` | Arduino IDE release to install on Ubuntu |
+| `arduino_ide_version` | str | no | `2.3.11` | Arduino IDE release to install on Ubuntu |
+| `arduino_ide_sha256` | str | no | `1e009f3c720092e6fae4e71809e0b755058e8c5d59eac7548b288d4f42b5e9b1` | SHA256 of that release's Linux zip |
+| `arduino_cli_version` | str | no | `1.6.0` | arduino-cli release to install on Ubuntu |
+
+## apps/bambu_studio
+
+Install the Bambu Studio AppImage into ~/.local/opt with a desktop entry
+
+x86_64 only. Installs the Ubuntu 24.04 AppImage from GitHub, replacing the previous version, and links bambu-studio into ~/.local/bin.
+
+Depends on: `package_cache`
+
+| Input | Type | Required | Default | Description |
+| --- | --- | --- | --- | --- |
+| `bambu_studio_version` | str | no | `02.09.02.65` | Release tag without the v, e.g. 02.09.02.65 |
+| `bambu_studio_appimage` | str | no | `BambuStudio_ubuntu24.04-v02.09.02.65-20261208142859.AppImage` | File name of the AppImage in that release |
+| `bambu_studio_sha256` | str | no | `7a94fed5e851157dd6ec18877a7657dd6d6407284c592736d3144555ed5bc04c` | SHA256 of the AppImage |
 
 ## apps/blender
 
-Install Blender (snap on Ubuntu)
+Install a Blender release into ~/.local/opt with a desktop entry
 
-Depends on: `package_cache`
+x86_64 only. Downloads the release from download.blender.org, checks its SHA256 sum, and links blender-<version> into ~/.local/bin. Older versions stay installed.
+
+| Input | Type | Required | Default | Description |
+| --- | --- | --- | --- | --- |
+| `blender_version` | str | no | `5.0.1` | Blender release to install, e.g. 5.0.1 |
 
 ## apps/gnome_terminal
 
@@ -179,7 +200,13 @@ Depends on: `packages/bash`
 
 Install desktop apps from packages and Flathub
 
+gnome-tweaks is only installed when desktop_environment is gnome.
+
 Depends on: `package_cache`
+
+| Input | Type | Required | Default | Description |
+| --- | --- | --- | --- | --- |
+| `desktop_environment` | str | no |  | kde or gnome (set per group) |
 
 ## desktop/fonts
 
@@ -205,6 +232,18 @@ Install user configs for developer tools: ~/.gdbinit and ~/.clang-format
 
 Existing files are backed up before they are replaced. Put machine-specific gdb settings in ~/.gdbinit.local.
 
+## disable_ssh_password
+
+Turn off SSH password and root login
+
+Destructive: turns off SSH password and root login. Over SSH it first adds the controlling machine's public keys to the login user's authorized_keys, then stops unless a key-only login works. On a local connection it only writes the config.
+
+| Input | Type | Required | Default | Description |
+| --- | --- | --- | --- | --- |
+| `ssh_lockdown_public_keys` | list | no | `{{ query('ansible.builtin.file',
+         *(query('ansible.builtin.fileglob', lookup('ansible.builtin.env', 'HOME') + '/.ssh/id_rsa.pub')
+           or query('ansible.builtin.fileglob', lookup('ansible.builtin.env', 'HOME') + '/.ssh/id_*.pub'))) }}` | Public keys to authorise first. Defaults to ~/.ssh/id_rsa.pub on the machine running the playbook, or every ~/.ssh/id_*.pub if there is no id_rsa.pub. |
+
 ## gitprompt
 
 Install the git-aware bash prompt
@@ -215,18 +254,18 @@ Depends on: `packages/git`, `bash_config`, `local_bin`
 
 Helper that installs an app from a release archive into ~/.local/opt
 
-Used by other roles with include_role, not listed for machines. Extracts the archive into ~/.local/opt/<name>-<version>, links the executable into ~/.local/bin, and can add a desktop entry. A new version installs beside the old one.
+Used by other roles with include_role, not listed for machines. Installs into ~/.local/opt and links the executable into ~/.local/bin. By default each version gets its own folder, link and desktop entry named <name>-<version>, so versions sit side by side. With install_archive_replace they are named <name> and a new version replaces the old one. The download is deleted after it is extracted.
 
 | Input | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
-| `install_archive_name` | str | yes |  | App name, used for the install folder and desktop file |
-| `install_archive_version` | str | yes |  | Version, used in the install folder name |
-| `install_archive_url` | str | yes |  | URL of the .zip or .tar.* archive |
+| `install_archive_name` | str | yes |  | App name, used for the folder, the link in ~/.local/bin and the desktop file |
+| `install_archive_version` | str | yes |  | Version to install |
+| `install_archive_url` | str | yes |  | URL of a .zip, .tar.* or .AppImage file |
 | `install_archive_checksum` | str | no | `` | get_url checksum, e.g. sha256:<hash> or sha512:<url of sums file> |
-| `install_archive_bin` | str | yes |  | Path of the executable inside the extracted archive |
-| `install_archive_command` | str | no | `{{ install_archive_name }}` | Name of the link in ~/.local/bin. Defaults to install_archive_name. |
-| `install_archive_links` | list | no | `[]` | Extra links, each with src (path inside the archive) and dest (absolute path) |
-| `install_archive_desktop` | dict | no | `{}` | Desktop entry with name, and optional comment, icon (absolute or inside the archive) and categories |
+| `install_archive_bin` | str | no | `` | Path of the executable inside the extracted archive. Not used for AppImages. |
+| `install_archive_replace` | bool | no | `False` | Replace the installed version instead of installing beside it |
+| `install_archive_links` | list | no | `[]` | Extra links, each with src (path inside the app folder) and dest (absolute path). Their folders are created. |
+| `install_archive_desktop` | dict | no | `{}` | Desktop entry with name (the version is added unless replacing), and optional comment, icon (absolute or inside the app folder) and categories |
 
 ## local_bin
 
@@ -353,9 +392,11 @@ Depends on: `packages/pipx`
 
 ## packages/pyenv
 
-Install pyenv with the pyenv.run installer
+Install pyenv and its plugins from git, with the packages to build Python
 
-Depends on: `package_cache`
+Clones pyenv into ~/.pyenv and adds its init lines to ~/.bashrc. Adds the plugins pyenv.run used to add (doctor, update, virtualenv). Later runs leave the checkouts alone; use pyenv update.
+
+Depends on: `package_cache`, `packages/git`
 
 ## packages/python
 
@@ -426,17 +467,6 @@ Depends on: `package_cache`
 | `ddclient_password` | str | yes |  | DNS provider API password. Keep it in a vault. |
 | `ddclient_ipv4` | str | no | `ipv4.wtfismyip.com/text` | URL that returns this host's public IPv4 address |
 
-## server/disable_ssh_password
-
-Turn off SSH password and root login
-
-Destructive: turns off SSH password and root login. Run it over SSH from another machine. It first adds that machine's public keys to the login user's authorized_keys, then stops unless a key-only login works.
-
-| Input | Type | Required | Default | Description |
-| --- | --- | --- | --- | --- |
-| `ssh_lockdown_public_keys` | list | no | `{{ query('ansible.builtin.file',
-         *query('ansible.builtin.fileglob', lookup('ansible.builtin.env', 'HOME') + '/.ssh/id_*.pub')) }}` | Public keys to authorise first. Defaults to every ~/.ssh/id_*.pub on the machine running the playbook. |
-
 ## server/docker
 
 Move Docker's data folder with daemon.json and restart Docker
@@ -453,7 +483,7 @@ Depends on: `package_cache`
 
 Mount the existing mdadm RAID array at /data
 
-Destructive: edits mdadm.conf and fstab. Not in the server playbook because it does not handle mounting yet.
+Destructive: with --tags raid_mount it creates /data and adds the existing array to mdadm.conf and fstab (it does not mount it yet). A normal run only creates the raid user, installs mdadm and adds you to the raid group.
 
 Depends on: `package_cache`
 

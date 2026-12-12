@@ -1,3 +1,17 @@
-- name: Install for this OS
-  ansible.builtin.include_tasks: "{{ ansible_facts['distribution'] }}.yaml"
-  tags: always
+# The official release on every OS, so several versions can be installed and
+# none of them updates by itself.
+- name: Install Blender
+  ansible.builtin.include_role:
+    name: install_archive
+  vars:
+    install_archive_name: blender
+    install_archive_version: "{{ blender_version }}"
+    install_archive_url: "{{ blender_release_url }}/{{ blender_release }}.tar.xz"
+    # Blender publishes SHA256 sums for each release
+    install_archive_checksum: "sha256:{{ blender_release_url }}/blender-{{ blender_version }}.sha256"
+    install_archive_bin: "{{ blender_release }}/blender"
+    install_archive_desktop:
+      name: Blender
+      comment: 3D modeling, animation, rendering and post-production
+      icon: "{{ blender_release }}/blender.svg"
+      categories: Graphics;3DGraphics;

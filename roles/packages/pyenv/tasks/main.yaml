@@ -1,11 +1,45 @@
-- name: Download installer
-  ansible.builtin.get_url:
-    url: https://pyenv.run
-    dest: /tmp/pyenv.run
-    mode: "0700"
-    force: true
+- name: Load package names for this OS
+  ansible.builtin.include_vars: "{{ ansible_facts['distribution'] }}.yaml"
+  tags: always
 
-- name: Install Pyenv
-  ansible.builtin.command: /tmp/pyenv.run
-  args:
-    creates: "{{ ansible_facts['env']['HOME'] }}/.pyenv"
+- name: Install packages to build Python
+  become: true
+  ansible.builtin.package:
+    state: present
+    name: "{{ pyenv_build_packages }}"
+
+# update: false so later runs leave the checkouts alone. Update them with
+# "pyenv update".
+- name: Install pyenv
+  ansible.builtin.git:
+    repo: https://github.com/pyenv/pyenv.git
+    dest: "{{ pyenv_root }}"
+    version: master
+    update: false
+
+# The same plugins the pyenv.run installer adds
+- name: Install pyenv plugins
+  ansible.builtin.git:
+    repo: "https://github.com/pyenv/{{ item }}.git"
+    dest: "{{ pyenv_root }}/plugins/{{ item }}"
+    version: master
+    update: false
+  loop:
+    - pyenv-doctor
+    - pyenv-update
+    - pyenv-virtualenv
+
+# pyenv is only on PATH in shells that run this
+- name: Add pyenv to ~/.bashrc
+  ansible.builtin.blockinfile:
+    path: "{{ ansible_facts['env']['HOME'] }}/.bashrc"
+    marker: "# {mark} ANSIBLE PYENV BLOCK"
+    block: |
+      export PYENV_ROOT="$HOME/.pyenv"
+      [ -d "$PYENV_ROOT/bin" ] && export PATH="$PYENV_ROOT/bin:$PATH"
+      eval "$(pyenv init - bash)"
+      eval "$(pyenv virtualenv-init -)"
+    create: true
+    mode: "0644"
+  tags:
+    - user_config

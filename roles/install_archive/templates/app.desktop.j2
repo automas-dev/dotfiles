@@ -1,10 +1,14 @@
 [Desktop Entry]
 Type=Application
-Name={{ install_archive_desktop.name }}
-Comment={{ install_archive_desktop.comment | default(install_archive_desktop.name) }}
-Exec={{ install_archive_home }}/.local/bin/{{ install_archive_command }} %F
+Name={{ install_archive_desktop.name }}{{ '' if install_archive_replace else ' ' ~ install_archive_version }}
+{% if install_archive_desktop.comment is defined %}
+Comment={{ install_archive_desktop.comment }}
+{% endif %}
+Exec={{ install_archive_home }}/.local/bin/{{ install_archive_id }} %F
 {% if install_archive_desktop.icon is defined %}
 Icon={{ install_archive_desktop.icon if install_archive_desktop.icon.startswith('/') else install_archive_dir ~ '/' ~ install_archive_desktop.icon }}
 {% endif %}
 Terminal=false
-Categories={{ install_archive_desktop.categories | default('Development;') }}
+{% if install_archive_desktop.categories is defined %}
+Categories={{ install_archive_desktop.categories }}
+{% endif %}

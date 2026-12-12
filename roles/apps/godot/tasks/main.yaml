@@ -21,7 +21,7 @@
     install_archive_checksum: "sha512:{{ godot_release_url }}/SHA512-SUMS.txt"
     install_archive_bin: "{{ godot_binary }}"
     install_archive_desktop:
-      name: Godot {{ godot_version }}
+      name: Godot
       comment: Godot game engine
       icon: "{{ ansible_facts['env']['HOME'] }}/.local/share/icons/godot.png"
       categories: Development;Game;

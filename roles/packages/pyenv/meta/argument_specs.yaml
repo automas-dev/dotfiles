@@ -1,0 +1,6 @@
+argument_specs:
+  main:
+    description:
+      - >-
+        Clones pyenv into ~/.pyenv and adds its init lines to ~/.bashrc.
+        Adds the plugins pyenv.run used to add (doctor, update, virtualenv). Later runs leave the checkouts alone; use pyenv update.

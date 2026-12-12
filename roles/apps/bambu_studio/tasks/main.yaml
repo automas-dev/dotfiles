@@ -1,0 +1,23 @@
+- name: Load package names for this OS
+  ansible.builtin.include_vars: "{{ ansible_facts['distribution'] }}.yaml"
+  tags: always
+
+- name: Install libraries Bambu Studio needs
+  become: true
+  ansible.builtin.package:
+    state: present
+    name: "{{ bambu_studio_packages }}"
+
+- name: Install Bambu Studio
+  ansible.builtin.include_role:
+    name: install_archive
+  vars:
+    install_archive_name: bambu-studio
+    install_archive_version: "{{ bambu_studio_version }}"
+    install_archive_url: "https://github.com/bambulab/BambuStudio/releases/download/v{{ bambu_studio_version }}/{{ bambu_studio_appimage }}"
+    install_archive_checksum: "sha256:{{ bambu_studio_sha256 }}"
+    install_archive_replace: true
+    install_archive_desktop:
+      name: Bambu Studio
+      comment: 3D printer slicer
+      categories: Graphics;3DGraphics;Engineering;

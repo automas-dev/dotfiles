@@ -29,6 +29,7 @@ roles_desktop:
   - packages/neovim
 
   # Desktop applications
+  - apps/bambu_studio
   - apps/blender
   - apps/godot
   - apps/google_chrome

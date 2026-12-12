@@ -10,17 +10,14 @@
     state: directory
     mode: "0755"
 
-- name: Copy backup timer
+- name: Copy service files
   ansible.builtin.copy:
-    src: backup.timer
-    dest: "{{ ansible_facts['env']['HOME'] }}/.config/systemd/user/backup.timer"
+    src: "{{ item }}"
+    dest: "{{ ansible_facts['env']['HOME'] }}/.config/systemd/user/{{ item }}"
     mode: "0644"
-
-- name: Write backup service
-  ansible.builtin.template:
-    src: backup.service.j2
-    dest: "{{ ansible_facts['env']['HOME'] }}/.config/systemd/user/backup.service"
-    mode: "0644"
+  loop:
+    - backup.service
+    - backup.timer
 
 - name: Configure restic exclude
   ansible.builtin.blockinfile:
@@ -40,10 +37,10 @@
     mode: "0400"
   no_log: true
 
-- name: Copy backup script
-  ansible.builtin.copy:
-    src: backup
-    dest: "{{ ansible_facts['env']['HOME'] }}/.local/bin/"
+- name: Write backup script
+  ansible.builtin.template:
+    src: backup.j2
+    dest: "{{ ansible_facts['env']['HOME'] }}/.local/bin/backup"
     mode: "0755"
 
 - name: Enable backup timer

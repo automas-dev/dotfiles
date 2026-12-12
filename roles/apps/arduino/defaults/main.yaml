@@ -1,2 +1,6 @@
-# Arduino IDE 2 release installed on Ubuntu. Arch uses the arduino-ide package.
-arduino_ide_version: 2.3.6
+# Releases installed on Ubuntu. Arch uses the arduino-ide and arduino-cli
+# packages.
+arduino_ide_version: 2.3.11
+# The IDE release has no checksum file: update this with arduino_ide_version
+arduino_ide_sha256: 1e009f3c720092e6fae4e71809e0b755058e8c5d59eac7548b288d4f42b5e9b1
+arduino_cli_version: 1.6.0

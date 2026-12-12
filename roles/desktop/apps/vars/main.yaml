@@ -1,18 +1,37 @@
 desktop_apps_packages:
-  - gnome-tweaks
   - libreoffice
+  # Spell check dictionaries for LibreOffice and other apps
   - hunspell
   - hunspell-en_us
-  - firefox
+  # Not used
+  # - firefox
   - gimp
   - inkscape
   - kdenlive
   - darktable
   - vlc
-  - xournalpp
   - flatpak
+
+# GNOME only. KDE has its own settings app.
+desktop_apps_gnome_packages:
+  - gnome-tweaks
 
 desktop_apps_flatpaks:
   - com.discordapp.Discord
   - com.spotify.Client
   - us.zoom.Zoom
+
+# Ubuntu snaps from before the refactor. The role isn't in the Ubuntu role
+# lists, and which package manager each Ubuntu app should come from is still
+# to be decided, so these are kept here unused.
+# desktop_apps_snaps:
+#   - firefox
+#   - gimp
+#   - vlc
+#   - spotify
+#   - inkscape
+#   - kdenlive
+#   - darktable
+# desktop_apps_snaps_classic:
+#   - code
+#   - htop
