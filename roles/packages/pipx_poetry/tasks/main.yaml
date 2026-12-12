@@ -1,7 +1,9 @@
 - name: Install Poetry via PipX
   ansible.builtin.command: pipx install poetry
   args:
-    creates: "{{ pipx_venv_dir }}/poetry"
+    # pipx 1.3+ keeps venvs in ~/.local/share/pipx and older versions in
+    # ~/.local/pipx, but both link the command into ~/.local/bin
+    creates: "{{ ansible_facts['env']['HOME'] }}/.local/bin/poetry"
 
 - name: Poetry auto complete
   ansible.builtin.command: "{{ ansible_facts['env']['HOME'] }}/.local/bin/poetry completions bash"

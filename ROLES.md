@@ -377,7 +377,6 @@ Depends on: `packages/pipx`
 | Input | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
 | `bash_completion_dir` | str | no | `{{ ansible_facts['env']['HOME'] }}/.local/share/bash-completion/completions` | Folder for bash completion scripts |
-| `pipx_venv_dir` | str | no | `{{ ansible_facts['env']['HOME'] }}/.local/pipx/venvs` | Folder where pipx keeps its venvs |
 
 ## packages/pipx_uv
 
@@ -388,7 +387,6 @@ Depends on: `packages/pipx`
 | Input | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
 | `bash_completion_dir` | str | no | `{{ ansible_facts['env']['HOME'] }}/.local/share/bash-completion/completions` | Folder for bash completion scripts |
-| `pipx_venv_dir` | str | no | `{{ ansible_facts['env']['HOME'] }}/.local/pipx/venvs` | Folder where pipx keeps its venvs |
 
 ## packages/pyenv
 

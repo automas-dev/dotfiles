@@ -1,7 +1,9 @@
 - name: Install uv via PipX
   ansible.builtin.command: pipx install uv
   args:
-    creates: "{{ pipx_venv_dir }}/uv"
+    # pipx 1.3+ keeps venvs in ~/.local/share/pipx and older versions in
+    # ~/.local/pipx, but both link the command into ~/.local/bin
+    creates: "{{ ansible_facts['env']['HOME'] }}/.local/bin/uv"
 
 # uvx is installed with uv so it does not need a pipx install command
 
