@@ -392,7 +392,7 @@ Depends on: `packages/pipx`
 
 Install pyenv and its plugins from git, with the packages to build Python
 
-Clones pyenv into ~/.pyenv and adds its init lines to ~/.bashrc. Adds the plugins pyenv.run used to add (doctor, update, virtualenv). Later runs leave the checkouts alone; use pyenv update.
+Clones pyenv into ~/.pyenv with the plugins the pyenv.run installer added (doctor, update, virtualenv) and adds its init lines to ~/.bashrc. Later runs leave the checkouts alone; use pyenv update.
 
 Depends on: `package_cache`, `packages/git`
 

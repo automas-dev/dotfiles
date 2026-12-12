@@ -1,6 +1,9 @@
 # Home server
 roles_extra:
   - server/ddns
+  # Destructive only with --tags raid_mount. A normal run just creates the
+  # data user, installs mdadm and adds you to the group.
+  - server/raid
   # Destructive: needs the RAID mounted at /data
   - backup/server
   # Destructive: turns off SSH password login. It first checks that the
