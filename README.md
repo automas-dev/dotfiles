@@ -79,8 +79,7 @@ listed:
 The backup script `~/.local/bin/backup` has the server, user and repository
 path written in as defaults. Each can be overridden with an environment
 variable (`BACKUPS_HOST`, `BACKUPS_USER`, `BACKUPS_PATH`), e.g. in `~/.bashrc`.
-The timer is a system unit that runs the backup as you, so it runs whether
-or not you are logged in. Check it with `systemctl status backup.timer`.
+The timer is a user unit, so it runs while you are logged in.
 
 The roles never create or change the restic repository apart from adding
 keys. The server's `clean_backups` timer, which prunes old snapshots, is

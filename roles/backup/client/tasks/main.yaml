@@ -1,14 +1,23 @@
-- name: Set the user the backup runs as
-  ansible.builtin.set_fact:
-    backup_user: "{{ ansible_facts['user_id'] }}"
-    backup_uid: "{{ ansible_facts['user_uid'] }}"
-    backup_home: "{{ ansible_facts['env']['HOME'] }}"
-
 - name: Install Restic
   become: true
   ansible.builtin.package:
     state: present
     name: restic
+
+- name: Create user systemd folder
+  ansible.builtin.file:
+    path: "{{ ansible_facts['env']['HOME'] }}/.config/systemd/user"
+    state: directory
+    mode: "0755"
+
+- name: Copy service files
+  ansible.builtin.copy:
+    src: "{{ item }}"
+    dest: "{{ ansible_facts['env']['HOME'] }}/.config/systemd/user/{{ item }}"
+    mode: "0644"
+  loop:
+    - backup.service
+    - backup.timer
 
 - name: Configure restic exclude
   ansible.builtin.blockinfile:
@@ -34,55 +43,12 @@
     dest: "{{ ansible_facts['env']['HOME'] }}/.local/bin/backup"
     mode: "0755"
 
-# Earlier versions ran the backup as a user unit, which only ran while the
-# user was logged in. Remove it so the backup doesn't run twice.
-- name: Check for the old user backup timer
-  ansible.builtin.stat:
-    path: "{{ backup_home }}/.config/systemd/user/backup.timer"
-  register: old_user_timer
-
-- name: Turn off the old user backup timer
-  ansible.builtin.systemd_service:
-    name: backup.timer
-    enabled: false
-    state: stopped
-    scope: user
-  when: old_user_timer.stat.exists
-
-- name: Remove the old user backup units
-  ansible.builtin.file:
-    path: "{{ backup_home }}/.config/systemd/user/{{ item }}"
-    state: absent
-  loop:
-    - backup.timer
-    - backup.service
-
-# A system unit, so the backup runs whether or not anyone is logged in. It
-# runs as the user, with their SSH key and home folder.
-- name: Write the backup service units
-  become: true
-  ansible.builtin.template:
-    src: "{{ item }}.j2"
-    dest: "/etc/systemd/system/{{ item }}"
-    mode: "0644"
-  loop:
-    - backup.service
-    - backup-failed.service
-
-- name: Copy the backup timer
-  become: true
-  ansible.builtin.copy:
-    src: backup.timer
-    dest: /etc/systemd/system/backup.timer
-    mode: "0644"
-
-- name: Enable and start the backup timer
-  become: true
-  ansible.builtin.systemd_service:
+- name: Enable backup timer
+  ansible.builtin.systemd:
     name: backup.timer
     daemon_reload: true
     enabled: true
-    state: started
+    scope: user
 
 # The timer runs without a terminal, so the server must already accept this
 # machine's key. This also saves the server's host key on first contact.
