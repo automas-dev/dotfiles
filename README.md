@@ -101,7 +101,8 @@ Godot, Blender, Arduino (on Ubuntu), Bambu Studio and neovim (on Ubuntu
 linked into `~/.local/bin`, with a desktop entry. Godot and Blender keep each
 version: changing `godot_version` installs `godot-<version>` beside the
 old one, and old versions are removed by hand. The others replace the
-installed version.
+installed version. Bambu Studio installs the latest release on each run
+unless `bambu_studio_version` is set.
 
 ### Adding a machine
 

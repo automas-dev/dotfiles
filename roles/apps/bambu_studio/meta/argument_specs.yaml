@@ -2,15 +2,14 @@ argument_specs:
   main:
     description:
       - >-
-        x86_64 only. Installs the Ubuntu 24.04 AppImage from GitHub, replacing
-        the previous version, and links bambu-studio into ~/.local/bin.
+        x86_64 only. Installs the latest Ubuntu 24.04 AppImage from GitHub
+        (or the release in bambu_studio_version), replacing the previous
+        version, and links bambu-studio into ~/.local/bin. A new release is
+        picked up on the next run.
     options:
       bambu_studio_version:
         type: str
-        description: Release tag without the v, e.g. 02.09.02.65
-      bambu_studio_appimage:
+        description: Release tag without the v, e.g. 02.09.02.65. Empty for the latest.
+      bambu_studio_asset_pattern:
         type: str
-        description: File name of the AppImage in that release
-      bambu_studio_sha256:
-        type: str
-        description: SHA256 of the AppImage
+        description: Regex for the AppImage's file name in the release

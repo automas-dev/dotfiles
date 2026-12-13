@@ -86,15 +86,14 @@ Depends on: `package_cache`
 
 Install the Bambu Studio AppImage into ~/.local/opt with a desktop entry
 
-x86_64 only. Installs the Ubuntu 24.04 AppImage from GitHub, replacing the previous version, and links bambu-studio into ~/.local/bin.
+x86_64 only. Installs the latest Ubuntu 24.04 AppImage from GitHub (or the release in bambu_studio_version), replacing the previous version, and links bambu-studio into ~/.local/bin. A new release is picked up on the next run.
 
 Depends on: `package_cache`
 
 | Input | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
-| `bambu_studio_version` | str | no | `02.09.02.65` | Release tag without the v, e.g. 02.09.02.65 |
-| `bambu_studio_appimage` | str | no | `BambuStudio_ubuntu24.04-v02.09.02.65-20261208142859.AppImage` | File name of the AppImage in that release |
-| `bambu_studio_sha256` | str | no | `7a94fed5e851157dd6ec18877a7657dd6d6407284c592736d3144555ed5bc04c` | SHA256 of the AppImage |
+| `bambu_studio_version` | str | no | `` | Release tag without the v, e.g. 02.09.02.65. Empty for the latest. |
+| `bambu_studio_asset_pattern` | str | no | `ubuntu24\.04.*\.AppImage$` | Regex for the AppImage's file name in the release |
 
 ## apps/blender
 
@@ -371,6 +370,8 @@ Depends on: `package_cache`
 ## packages/pipx_poetry
 
 Install Poetry with pipx and its bash completion
+
+First removes poetry installed other ways: the system package and the official installer's copy in ~/.local/share/pypoetry.
 
 Depends on: `packages/pipx`
 
