@@ -160,9 +160,9 @@ Depends on: `package_cache`
 
 Back up the home folder to the backup server with restic on a timer
 
-Installs restic, a user systemd timer and the backup script, and writes the restic password to ~/.restic_pass. Then checks that the server accepts this machine's SSH key, and says how to add it if not.
+Installs restic, the backup script and a system systemd timer that runs it as you every day, logged in or not, and writes the restic password to ~/.restic_pass. Removes the user timer older versions installed. Then checks that the server accepts this machine's SSH key, and says how to add it if not.
 
-Depends on: `local_bin`, `package_cache`, `systemd_notify_failure`, `ssh_keygen`
+Depends on: `local_bin`, `package_cache`, `ssh_keygen`
 
 | Input | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |

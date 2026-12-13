@@ -30,7 +30,8 @@ echo -e "${CYAN}:: ${WHITE}Backing up" \
     "${YELLOW}$HOSTNAME${WHITE}:${GREEN}$HOME${WHITE}" \
     "to ${YELLOW}$BACKUPS_USER${WHITE}@${YELLOW}$BACKUPS_HOST${WHITE}:${GREEN}$BACKUPS_PATH${RESET}"
 
-notify-send -u low -t 30000 "Backup has started..."
+# notify-send fails when nobody is logged in, which must not stop the backup
+notify-send -u low -t 30000 "Backup has started..." || true
 
 restic -v \
     -p "$BACKUPS_PASSWORD_PATH" \
@@ -42,4 +43,4 @@ restic -v \
 
 echo -e "${CYAN}:: ${WHITE}Finished in $((SECONDS - START_SECONDS))s!${RESET}"
 
-notify-send -u low "Backup has finished!"
+notify-send -u low "Backup has finished!" || true

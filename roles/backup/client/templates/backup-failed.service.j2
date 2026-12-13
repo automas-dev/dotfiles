@@ -1,0 +1,12 @@
+# Written by Ansible (backup/client)
+[Unit]
+Description=Tell {{ backup_user }} the backup failed
+
+[Service]
+Type=oneshot
+User={{ backup_user }}
+Environment=DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/{{ backup_uid }}/bus
+# The leading - ignores the error when nobody is logged in
+ExecStart=-/usr/bin/notify-send -u critical -t 30000 "backup has failed!"
+
+# vi: ft=systemd
