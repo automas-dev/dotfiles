@@ -5,6 +5,10 @@ neovim_local_share: "{{ neovim_local }}/share"
 # Top folder inside the release archive
 neovim_archive_dir: "{{ neovim_archive_name | regex_replace('\\.tar\\.gz$', '') }}"
 neovim_use_apt: "{{ ansible_facts['distribution'] == 'Ubuntu' and ansible_facts['distribution_major_version'] | int >= 26 }}"
-neovim_nvim_bin: "{{ '/usr/bin/nvim' if neovim_use_apt else neovim_local + '/bin/nvim' }}"
+# Arch and newer Ubuntu install the package; older Ubuntu the release archive
+neovim_nvim_bin: >-
+  {{ '/usr/bin/nvim'
+     if neovim_use_apt or ansible_facts['distribution'] == 'Archlinux'
+     else neovim_local + '/bin/nvim' }}
 neovim_config_git_url: https://github.com/automas-dev/dotfiles-nvim.git
 neovim_config_path: "{{ ansible_facts['env']['HOME'] }}/.config/nvim"

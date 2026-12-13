@@ -1,6 +1,9 @@
-- name: Install
+- name: Load package names for this OS
+  ansible.builtin.include_vars: "{{ ansible_facts['distribution'] }}.yaml"
+  tags: always
+
+- name: Install QEMU
   become: true
   ansible.builtin.package:
     state: present
-    name:
-      - qemu-system
+    name: "{{ qemu_package }}"

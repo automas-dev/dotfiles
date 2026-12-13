@@ -1,13 +1,17 @@
-- name: Install alacritty
+- name: Install reflector
   become: true
   ansible.builtin.package:
     state: present
     name: reflector
   when: ansible_facts["distribution"] == "Archlinux"
 
+# The file reflector.service reads its options from
 - name: Copy config
+  become: true
   ansible.builtin.copy:
     src: reflector.conf
-    dest: /etc/xdg/reflector
+    dest: /etc/xdg/reflector/reflector.conf
+    owner: root
+    group: root
     mode: "0644"
   when: ansible_facts["distribution"] == "Archlinux"

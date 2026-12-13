@@ -1,0 +1,25 @@
+driver:
+  name: docker
+platforms:
+  - name: arch
+    image: archlinux:latest
+    groups: [desktops, arch]
+    dockerfile: ../shared/Dockerfile.j2
+    privileged: true
+    cgroupns_mode: host
+    volumes:
+      - /sys/fs/cgroup:/sys/fs/cgroup:rw
+    override_command: false
+provisioner:
+  name: ansible
+  env:
+    ANSIBLE_ROLES_PATH: ${MOLECULE_PROJECT_DIRECTORY}/roles
+  playbooks:
+    converge: ../shared/converge.yml
+    verify: ../shared/verify.yml
+  inventory:
+    links:
+      group_vars: ../shared/group_vars
+      host_vars: ../shared/host_vars
+verifier:
+  name: ansible

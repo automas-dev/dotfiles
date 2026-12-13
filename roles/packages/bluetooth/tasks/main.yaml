@@ -5,14 +5,28 @@
       become: true
       ansible.builtin.package:
         state: present
+        # No pulseaudio-bluetooth: Plasma uses PipeWire, which conflicts
+        # with PulseAudio and handles Bluetooth audio itself.
         name:
           - bluez
           - bluez-utils
-          - pulseaudio-bluetooth
+
+    # bluetooth.service only starts when there is an adapter, so without one
+    # starting it would report a change on every run
+    - name: Check for a Bluetooth adapter
+      ansible.builtin.stat:
+        path: /sys/class/bluetooth
+      register: bluetooth_adapter
+
+    - name: Enable Bluetooth Service
+      become: true
+      ansible.builtin.systemd_service:
+        name: bluetooth.service
+        enabled: true
 
     - name: Start Bluetooth Service
       become: true
-      ansible.builtin.systemd:
+      ansible.builtin.systemd_service:
         name: bluetooth.service
         state: started
-        enabled: true
+      when: bluetooth_adapter.stat.exists

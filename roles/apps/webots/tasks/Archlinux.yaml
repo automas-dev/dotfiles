@@ -1,5 +1,12 @@
-- name: Install webots
-  become: true
-  ansible.builtin.package:
-    state: present
-    name: webots-bin
+# webots-bin is in the AUR, which pacman can't install from, so use yay.
+# Like the yay build, this needs sudo without a password prompt.
+- name: Check for webots
+  ansible.builtin.command: pacman -Q webots-bin
+  register: webots_installed
+  failed_when: false
+  changed_when: false
+
+- name: Install webots from the AUR
+  ansible.builtin.command: yay -S --noconfirm --needed webots-bin
+  when: webots_installed.rc != 0
+  changed_when: true

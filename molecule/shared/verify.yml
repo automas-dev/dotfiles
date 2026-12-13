@@ -1,0 +1,23 @@
+# Check that the main command of some roles runs, for the roles this machine
+# got. bash -i reads ~/.bashrc, like a terminal would, so tools set up there
+# (pyenv, ~/.local/bin) are found.
+- name: Verify
+  hosts: all
+  vars:
+    role_commands:
+      packages/git: git --version
+      packages/docker: docker --version
+      packages/python: python3 --version
+      packages/pyenv: pyenv --version
+      packages/pipx: pipx --version
+      packages/pipx_poetry: poetry --version
+      packages/pipx_uv: uv --version
+      packages/node: node --version
+      packages/neovim: nvim --version
+      apps/vscode: code --version
+      apps/inkscape: inkscape --version
+  tasks:
+    - name: Run commands
+      ansible.builtin.command: bash -ic {{ role_commands[item] | quote }}
+      loop: "{{ machine_roles | select('in', role_commands) | list }}"
+      changed_when: false

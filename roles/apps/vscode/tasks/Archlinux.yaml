@@ -1,0 +1,6 @@
+# Arch packages the open source build, Code - OSS. Its command is also code.
+- name: Install VS Code
+  become: true
+  ansible.builtin.package:
+    name: code
+    state: present

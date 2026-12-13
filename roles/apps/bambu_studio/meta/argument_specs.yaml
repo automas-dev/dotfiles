@@ -13,3 +13,9 @@ argument_specs:
       bambu_studio_asset_pattern:
         type: str
         description: Regex for the AppImage's file name in the release
+      bambu_studio_github_token:
+        type: str
+        description: >-
+          GitHub token for the release lookup, which raises the limit of 60
+          lookups an hour. Defaults to the GITHUB_TOKEN environment variable.
+          Never put a token in a vars file.

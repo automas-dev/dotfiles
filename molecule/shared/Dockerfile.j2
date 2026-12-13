@@ -1,0 +1,15 @@
+# Test image: the base image plus Python, sudo and systemd, and a user
+# "tester" with passwordless sudo, since the roles set up the user running them.
+FROM {{ item.image }}
+{% if item.image.startswith('archlinux') %}
+RUN pacman -Syu --noconfirm python sudo
+{% else %}
+ENV DEBIAN_FRONTEND=noninteractive
+RUN apt-get update \
+    && apt-get install -y python3 sudo systemd systemd-sysv dbus dbus-user-session \
+    && (userdel -r ubuntu || true)
+{% endif %}
+RUN (id tester || useradd -m -s /bin/bash tester) \
+    && echo 'tester ALL=(ALL) NOPASSWD: ALL' > /etc/sudoers.d/tester
+ENV container=docker
+CMD ["/sbin/init"]
