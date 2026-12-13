@@ -1,0 +1,5 @@
+- name: Install pyenv
+  become: true
+  ansible.builtin.package:
+    name: pyenv
+    state: present

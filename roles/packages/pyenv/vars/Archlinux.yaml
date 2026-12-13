@@ -6,3 +6,9 @@ pyenv_build_packages:
   - tk
   - xz
   - zlib
+
+# These plugins are not in the Arch repos. pyenv-update is left out because
+# pacman updates pyenv.
+pyenv_plugins:
+  - pyenv-doctor
+  - pyenv-virtualenv

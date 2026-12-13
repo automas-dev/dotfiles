@@ -40,9 +40,9 @@
 | [packages/neovim](#packagesneovim) | Install neovim and clone the dotfiles-nvim config | Ubuntu, ArchLinux |
 | [packages/node](#packagesnode) | Install Node.js (nvm on Ubuntu, packages on Arch) | Ubuntu, ArchLinux |
 | [packages/pipx](#packagespipx) | Install pipx | Ubuntu, ArchLinux |
-| [packages/pipx_poetry](#packagespipx_poetry) | Install Poetry with pipx and its bash completion | Ubuntu, ArchLinux |
-| [packages/pipx_uv](#packagespipx_uv) | Install uv with pipx and its bash completion | Ubuntu, ArchLinux |
-| [packages/pyenv](#packagespyenv) | Install pyenv and its plugins from git, with the packages to build Python | Ubuntu, ArchLinux |
+| [packages/pipx_poetry](#packagespipx_poetry) | Install Poetry (pipx on Ubuntu, pacman on Arch) and its bash completion | Ubuntu, ArchLinux |
+| [packages/pipx_uv](#packagespipx_uv) | Install uv (pipx on Ubuntu, pacman on Arch) and its bash completion | Ubuntu, ArchLinux |
+| [packages/pyenv](#packagespyenv) | Install pyenv (git on Ubuntu, pacman on Arch), its plugins and the packages to build Python | Ubuntu, ArchLinux |
 | [packages/python](#packagespython) | Install Python 3, pip and venv | Ubuntu, ArchLinux |
 | [packages/qemu](#packagesqemu) | Install QEMU | Ubuntu |
 | [packages/reflector](#packagesreflector) | Install reflector and its mirror list config | ArchLinux |
@@ -369,9 +369,9 @@ Depends on: `package_cache`
 
 ## packages/pipx_poetry
 
-Install Poetry with pipx and its bash completion
+Install Poetry (pipx on Ubuntu, pacman on Arch) and its bash completion
 
-First removes poetry installed other ways: the system package and the official installer's copy in ~/.local/share/pypoetry.
+Removes poetry installed other ways first: the official installer's copy in ~/.local/share/pypoetry, and on Ubuntu the python3-poetry package or on Arch the pipx copy.
 
 Depends on: `packages/pipx`
 
@@ -381,7 +381,9 @@ Depends on: `packages/pipx`
 
 ## packages/pipx_uv
 
-Install uv with pipx and its bash completion
+Install uv (pipx on Ubuntu, pacman on Arch) and its bash completion
+
+On Arch, also removes a copy of uv installed with pipx so only the pacman one is on PATH.
 
 Depends on: `packages/pipx`
 
@@ -391,9 +393,9 @@ Depends on: `packages/pipx`
 
 ## packages/pyenv
 
-Install pyenv and its plugins from git, with the packages to build Python
+Install pyenv (git on Ubuntu, pacman on Arch), its plugins and the packages to build Python
 
-Clones pyenv into ~/.pyenv with the plugins the pyenv.run installer added (doctor, update, virtualenv) and adds its init lines to ~/.bashrc. Later runs leave the checkouts alone; use pyenv update.
+On Ubuntu, clones pyenv into ~/.pyenv with the plugins the pyenv.run installer adds (doctor, update, virtualenv). On Arch, installs the pyenv package and clones the doctor and virtualenv plugins, which are not packaged. Adds the init lines to ~/.bashrc. Later runs leave the checkouts alone; on Ubuntu use pyenv update.
 
 Depends on: `package_cache`, `packages/git`
 

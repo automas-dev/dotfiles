@@ -8,35 +8,32 @@
     state: present
     name: "{{ pyenv_build_packages }}"
 
-# update: false so later runs leave the checkouts alone. Update them with
-# "pyenv update".
-- name: Install pyenv
-  ansible.builtin.git:
-    repo: https://github.com/pyenv/pyenv.git
-    dest: "{{ pyenv_root }}"
-    version: master
-    update: false
+# Ubuntu: pyenv from git. Arch: pyenv from pacman.
+- name: Install pyenv for this OS
+  ansible.builtin.include_tasks: "{{ ansible_facts['distribution'] }}.yaml"
+  tags: always
 
-# The same plugins the pyenv.run installer adds
+# pyenv finds plugins in ~/.pyenv/plugins, whichever way pyenv was installed.
+# update: false so later runs leave the checkouts alone.
 - name: Install pyenv plugins
   ansible.builtin.git:
     repo: "https://github.com/pyenv/{{ item }}.git"
     dest: "{{ pyenv_root }}/plugins/{{ item }}"
     version: master
     update: false
-  loop:
-    - pyenv-doctor
-    - pyenv-update
-    - pyenv-virtualenv
+  loop: "{{ pyenv_plugins }}"
 
-# pyenv is only on PATH in shells that run this
+# pyenv is only set up in shells that run this. The PATH line is only for the
+# git checkout: on Arch it would put an old checkout ahead of /usr/bin/pyenv.
 - name: Add pyenv to ~/.bashrc
   ansible.builtin.blockinfile:
     path: "{{ ansible_facts['env']['HOME'] }}/.bashrc"
     marker: "# {mark} ANSIBLE PYENV BLOCK"
     block: |
       export PYENV_ROOT="$HOME/.pyenv"
+      {% if ansible_facts['distribution'] != 'Archlinux' %}
       [ -d "$PYENV_ROOT/bin" ] && export PATH="$PYENV_ROOT/bin:$PATH"
+      {% endif %}
       eval "$(pyenv init - bash)"
       eval "$(pyenv virtualenv-init -)"
     create: true

@@ -2,8 +2,9 @@ argument_specs:
   main:
     description:
       - >-
-        First removes poetry installed other ways: the system package and the
-        official installer's copy in ~/.local/share/pypoetry.
+        Removes poetry installed other ways first: the official installer's
+        copy in ~/.local/share/pypoetry, and on Ubuntu the python3-poetry
+        package or on Arch the pipx copy.
     options:
       bash_completion_dir:
         type: str

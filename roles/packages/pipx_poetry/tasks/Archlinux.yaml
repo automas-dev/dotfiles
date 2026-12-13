@@ -1,0 +1,20 @@
+- name: Install poetry
+  become: true
+  ansible.builtin.package:
+    name: python-poetry
+    state: present
+
+# Only the pacman copy should be on PATH
+- name: List pipx packages
+  ansible.builtin.command: pipx list --short
+  register: pipx_list
+  changed_when: false
+
+- name: Remove poetry installed with pipx
+  ansible.builtin.command: pipx uninstall poetry
+  when: pipx_list.stdout_lines | select('match', 'poetry ') | list | length > 0
+  changed_when: true
+
+- name: Set the poetry command
+  ansible.builtin.set_fact:
+    poetry_bin: /usr/bin/poetry

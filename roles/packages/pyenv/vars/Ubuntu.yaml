@@ -15,3 +15,9 @@ pyenv_build_packages:
   - tk-dev
   - xz-utils
   - zlib1g-dev
+
+# The same plugins the pyenv.run installer adds
+pyenv_plugins:
+  - pyenv-doctor
+  - pyenv-update
+  - pyenv-virtualenv
