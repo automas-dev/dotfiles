@@ -102,7 +102,9 @@ linked into `~/.local/bin`, with a desktop entry. Godot and Blender keep each
 version: changing `godot_version` installs `godot-<version>` beside the
 old one, and old versions are removed by hand. The others replace the
 installed version. Bambu Studio installs the latest release on each run
-unless `bambu_studio_version` is set.
+unless `bambu_studio_version` is set. It looks the release up on GitHub,
+which allows 60 lookups an hour; set `GITHUB_TOKEN` in the environment to
+raise that.
 
 ### Adding a machine
 

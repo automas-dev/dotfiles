@@ -54,4 +54,6 @@ jobs:
         run: molecule test -s ${{ matrix.scenario }}
         env:
           ANSIBLE_FORCE_COLOR: "1"
+          # GitHub's API limits lookups without a token, and runners share IPs
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PY_COLORS: "1"

@@ -94,6 +94,7 @@ Depends on: `package_cache`
 | --- | --- | --- | --- | --- |
 | `bambu_studio_version` | str | no | `` | Release tag without the v, e.g. 02.09.02.65. Empty for the latest. |
 | `bambu_studio_asset_pattern` | str | no | `ubuntu24\.04.*\.AppImage$` | Regex for the AppImage's file name in the release |
+| `bambu_studio_github_token` | str | no | `{{ lookup('ansible.builtin.env', 'GITHUB_TOKEN') }}` | GitHub token for the release lookup, which raises the limit of 60 lookups an hour. Defaults to the GITHUB_TOKEN environment variable. Never put a token in a vars file. |
 
 ## apps/blender
 
