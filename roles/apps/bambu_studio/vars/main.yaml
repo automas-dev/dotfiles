@@ -1,0 +1,3 @@
+bambu_studio_api: https://api.github.com/repos/bambulab/BambuStudio/releases
+bambu_studio_release_url: >-
+  {{ bambu_studio_api ~ ('/latest' if bambu_studio_version | length == 0 else '/tags/v' ~ bambu_studio_version) }}

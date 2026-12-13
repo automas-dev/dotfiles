@@ -1,9 +1,8 @@
 galaxy_info:
   author: automas-dev
-  description: Install Blender
+  description: Install a Blender release into ~/.local/opt with a desktop entry
   license: none
   min_ansible_version: '2.16'
   platforms:
+    - name: Ubuntu
     - name: ArchLinux
-dependencies:
-  - role: package_cache

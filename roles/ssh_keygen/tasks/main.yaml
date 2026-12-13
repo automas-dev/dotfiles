@@ -1,15 +1,11 @@
-- name: Install openssh
-  when: ansible_facts["distribution"] == "Archlinux"
-  become: true
-  ansible.builtin.package:
-    name: openssh
-    state: present
+- name: Load package names for this OS
+  ansible.builtin.include_vars: "{{ ansible_facts['distribution'] }}.yaml"
+  tags: always
 
 - name: Install openssh
-  when: ansible_facts["distribution"] == "Ubuntu"
   become: true
   ansible.builtin.package:
-    name: openssh-client
+    name: "{{ ssh_keygen_package }}"
     state: present
 
 - name: Generate SSH Key

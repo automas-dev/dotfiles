@@ -1,2 +1,12 @@
 restic_user: restic
-raid_user: raid
+backups_path: /data/restic
+
+# Extra groups for the restic user, e.g. the group that owns the folder
+# above backups_path so restic can reach it.
+backup_server_groups: []
+
+# SSH public keys of the backup clients. Each one may log in as restic_user.
+backup_server_client_keys: []
+
+# Hosts whose old snapshots the clean_backups script prunes
+clean_backups_hosts: []

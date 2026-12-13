@@ -1,0 +1,20 @@
+- name: Install uv
+  become: true
+  ansible.builtin.package:
+    name: uv
+    state: present
+
+# Only the pacman copy should be on PATH
+- name: List pipx packages
+  ansible.builtin.command: pipx list --short
+  register: pipx_list
+  changed_when: false
+
+- name: Remove uv installed with pipx
+  ansible.builtin.command: pipx uninstall uv
+  when: pipx_list.stdout_lines | select('match', 'uv ') | list | length > 0
+  changed_when: true
+
+- name: Set the uv folder
+  ansible.builtin.set_fact:
+    uv_bin_dir: /usr/bin

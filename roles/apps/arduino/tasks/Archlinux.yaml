@@ -1,0 +1,9 @@
+- name: Install Arduino IDE 2 and arduino-cli
+  become: true
+  ansible.builtin.package:
+    state: present
+    name:
+      # The "arduino" package is the legacy 1.8 IDE. IDE 2 installs board
+      # cores itself, so arduino-avr-core is not needed.
+      - arduino-ide
+      - arduino-cli

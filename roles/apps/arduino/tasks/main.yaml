@@ -1,19 +1,10 @@
-- name: Install Arduino
-  become: true
-  ansible.builtin.package:
-    state: present
-    name:
-      # IDE 2.x. The "arduino" package is the legacy 1.8 IDE.
-      # IDE 2 installs board cores itself, so arduino-avr-core is not needed.
-      - arduino-ide
-      - arduino-cli
-  when: ansible_facts["distribution"] == "Archlinux"
+- name: Install for this OS
+  ansible.builtin.include_tasks: "{{ ansible_facts['distribution'] }}.yaml"
+  tags: always
 
-- name: Add user to serial groups
+- name: Add user to serial port group
   become: true
   ansible.builtin.user:
     name: "{{ ansible_facts['user_id'] }}"
     append: true
-    groups:
-      - uucp
-  when: ansible_facts["distribution"] == "Archlinux"
+    groups: "{{ 'uucp' if ansible_facts['distribution'] == 'Archlinux' else 'dialout' }}"

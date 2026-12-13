@@ -1,0 +1,5 @@
+install_archive_replace: false
+install_archive_checksum: ""
+install_archive_bin: ""
+install_archive_links: []
+install_archive_desktop: {}

@@ -1,0 +1,5 @@
+# Empty installs the latest release. Set a release tag without the v, e.g.
+# 02.09.02.65, to stay on that version.
+bambu_studio_version: ""
+# Which AppImage in the release to install
+bambu_studio_asset_pattern: 'ubuntu24\.04.*\.AppImage$'

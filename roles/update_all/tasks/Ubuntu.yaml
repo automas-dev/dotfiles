@@ -1,0 +1,29 @@
+- name: Fix broken packages
+  become: true
+  # noqa: command-instead-of-module - the apt module has no --fix-broken option
+  ansible.builtin.command: apt-get install --fix-broken --yes
+  register: apt_fix
+  changed_when: "'0 upgraded, 0 newly installed, 0 to remove' not in apt_fix.stdout"
+  tags: [update, never]
+
+- name: Upgrade apt packages and remove unused ones
+  become: true
+  ansible.builtin.apt:
+    update_cache: true
+    upgrade: "yes"
+    autoremove: true
+  tags: [update, never]
+
+- name: Check for snapd
+  ansible.builtin.stat:
+    path: /usr/bin/snap
+  register: snap_bin
+  tags: [update, never]
+
+- name: Refresh snaps
+  become: true
+  ansible.builtin.command: snap refresh
+  when: snap_bin.stat.exists
+  register: snap_refresh
+  changed_when: "'All snaps up to date' not in snap_refresh.stdout + snap_refresh.stderr"
+  tags: [update, never]

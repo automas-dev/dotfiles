@@ -1,0 +1,7 @@
+- name: Install VirtualBox
+  become: true
+  ansible.builtin.package:
+    state: present
+    name:
+      - virtualbox
+      - virtualbox-host-modules-arch

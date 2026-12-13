@@ -1,0 +1,3 @@
+blender_series: "{{ blender_version.split('.')[:2] | join('.') }}"
+blender_release_url: "https://download.blender.org/release/Blender{{ blender_series }}"
+blender_release: "blender-{{ blender_version }}-linux-x64"

@@ -1,0 +1,5 @@
+- name: Install webots
+  become: true
+  ansible.builtin.package:
+    state: present
+    name: webots-bin

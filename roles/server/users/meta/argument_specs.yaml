@@ -1,0 +1,43 @@
+argument_specs:
+  main:
+    description:
+      - >-
+        Users get a locked password, so they log in with SSH keys or through
+        sudo -u. Users are never removed: delete one from the list and remove
+        it by hand.
+    options:
+      server_users:
+        type: list
+        elements: dict
+        description: Users to create
+        options:
+          name:
+            type: str
+            required: true
+            description: User name
+          comment:
+            type: str
+            description: Full name or what the user is for
+          system:
+            type: bool
+            description: Create a system user (default false)
+          shell:
+            type: str
+            description: Login shell (default /bin/bash). Use /usr/sbin/nologin for service users.
+          groups:
+            type: list
+            elements: str
+            description: Extra groups the user joins. The groups must exist.
+          add_me_to_group:
+            type: bool
+            description: Add the user running the playbook to this user's group
+          folders:
+            type: list
+            elements: dict
+            description: >-
+              Folders owned by the user, each with path, mode (default 0755) and
+              recurse (also give the user everything inside, keeping file modes)
+          scripts:
+            type: list
+            elements: str
+            description: Scripts from the role's files folder to copy into the user's home folder

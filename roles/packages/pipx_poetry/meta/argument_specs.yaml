@@ -1,9 +1,11 @@
 argument_specs:
   main:
+    description:
+      - >-
+        Removes poetry installed other ways first: the official installer's
+        copy in ~/.local/share/pypoetry, and on Ubuntu the python3-poetry
+        package or on Arch the pipx copy.
     options:
       bash_completion_dir:
         type: str
         description: Folder for bash completion scripts
-      pipx_venv_dir:
-        type: str
-        description: Folder where pipx keeps its venvs

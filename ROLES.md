@@ -5,25 +5,27 @@
 | Role | Description | Platforms |
 | --- | --- | --- |
 | [apps/alacritty](#appsalacritty) | Install the Alacritty terminal and its config | ArchLinux |
-| [apps/arduino](#appsarduino) | Install Arduino IDE 2 and arduino-cli | ArchLinux |
-| [apps/blender](#appsblender) | Install Blender | ArchLinux |
+| [apps/arduino](#appsarduino) | Install Arduino IDE 2 and arduino-cli | Ubuntu, ArchLinux |
+| [apps/bambu_studio](#appsbambu_studio) | Install the Bambu Studio AppImage into ~/.local/opt with a desktop entry | Ubuntu, ArchLinux |
+| [apps/blender](#appsblender) | Install a Blender release into ~/.local/opt with a desktop entry | Ubuntu, ArchLinux |
 | [apps/gnome_terminal](#appsgnome_terminal) | Install GNOME Terminal | Ubuntu, ArchLinux |
-| [apps/godot](#appsgodot) | Install the Godot editor into ~/.local/bin with a desktop entry | Ubuntu, ArchLinux |
+| [apps/godot](#appsgodot) | Install the Godot editor into ~/.local/opt with a desktop entry | Ubuntu, ArchLinux |
 | [apps/google_chrome](#appsgoogle_chrome) | Install Google Chrome from Google's .deb | Ubuntu |
 | [apps/inkscape](#appsinkscape) | Install Inkscape | Ubuntu, ArchLinux |
-| [apps/virtualbox](#appsvirtualbox) | Install VirtualBox from Oracle's apt repo | Ubuntu |
-| [apps/vscode](#appsvscode) | Install VS Code from Microsoft's .deb | Ubuntu |
+| [apps/virtualbox](#appsvirtualbox) | Install VirtualBox (Oracle's apt repo on Ubuntu) | Ubuntu, ArchLinux |
+| [apps/vscode](#appsvscode) | Install VS Code from Microsoft's apt repo | Ubuntu |
 | [apps/webots](#appswebots) | Install the Webots robot simulator | Ubuntu, ArchLinux |
 | [backup/client](#backupclient) | Back up the home folder to the backup server with restic on a timer | Ubuntu, ArchLinux |
 | [backup/server](#backupserver) | Set up the restic backup repository on the server | Ubuntu |
-| [backup_server_add_user_key](#backup_server_add_user_key) | Authorise a backup client's SSH key on the backup server | Ubuntu, ArchLinux |
 | [bash_config](#bash_config) | Make bash the login shell and install bashrc, aliases and inputrc | Ubuntu, ArchLinux |
-| [desktop/apps](#desktopapps) | Install desktop apps from packages, flatpak and snap | ArchLinux |
+| [desktop/apps](#desktopapps) | Install desktop apps from packages and Flathub | ArchLinux |
 | [desktop/fonts](#desktopfonts) | Install a set of fonts | ArchLinux |
 | [desktop/i3](#desktopi3) | Install the i3 window manager | ArchLinux |
 | [desktop/plasma](#desktopplasma) | Install KDE Plasma and enable SDDM | ArchLinux |
 | [dev_config](#dev_config) | Install user configs for developer tools: ~/.gdbinit and ~/.clang-format | Ubuntu, ArchLinux |
+| [disable_ssh_password](#disable_ssh_password) | Turn off SSH password and root login | Ubuntu, ArchLinux |
 | [gitprompt](#gitprompt) | Install the git-aware bash prompt | Ubuntu, ArchLinux |
+| [install_archive](#install_archive) | Helper that installs an app from a release archive into ~/.local/opt | Ubuntu, ArchLinux |
 | [local_bin](#local_bin) | Create ~/.local/bin | Ubuntu, ArchLinux |
 | [mail_system_report](#mail_system_report) | Send a periodic system report with apprise on a user timer | Ubuntu, ArchLinux |
 | [no_sudo_password](#no_sudo_password) | Let the current user run sudo without a password | Ubuntu, ArchLinux |
@@ -38,9 +40,9 @@
 | [packages/neovim](#packagesneovim) | Install neovim and clone the dotfiles-nvim config | Ubuntu, ArchLinux |
 | [packages/node](#packagesnode) | Install Node.js (nvm on Ubuntu, packages on Arch) | Ubuntu, ArchLinux |
 | [packages/pipx](#packagespipx) | Install pipx | Ubuntu, ArchLinux |
-| [packages/pipx_poetry](#packagespipx_poetry) | Install Poetry with pipx and its bash completion | Ubuntu, ArchLinux |
-| [packages/pipx_uv](#packagespipx_uv) | Install uv with pipx and its bash completion | Ubuntu, ArchLinux |
-| [packages/pyenv](#packagespyenv) | Install pyenv with the pyenv.run installer | Ubuntu, ArchLinux |
+| [packages/pipx_poetry](#packagespipx_poetry) | Install Poetry (pipx on Ubuntu, pacman on Arch) and its bash completion | Ubuntu, ArchLinux |
+| [packages/pipx_uv](#packagespipx_uv) | Install uv (pipx on Ubuntu, pacman on Arch) and its bash completion | Ubuntu, ArchLinux |
+| [packages/pyenv](#packagespyenv) | Install pyenv (git on Ubuntu, pacman on Arch), its plugins and the packages to build Python | Ubuntu, ArchLinux |
 | [packages/python](#packagespython) | Install Python 3, pip and venv | Ubuntu, ArchLinux |
 | [packages/qemu](#packagesqemu) | Install QEMU | Ubuntu |
 | [packages/reflector](#packagesreflector) | Install reflector and its mirror list config | ArchLinux |
@@ -51,16 +53,13 @@
 | [pacman_conf](#pacman_conf) | Turn on color, verbose lists, parallel downloads and multilib in pacman.conf | ArchLinux |
 | [project_templates](#project_templates) | Clone the project templates and install mkn | Ubuntu, ArchLinux |
 | [server/ddns](#serverddns) | Install ddclient and keep DNS records pointed at this host | Ubuntu, ArchLinux |
-| [server/disable_ssh_password](#serverdisable_ssh_password) | Turn off SSH password and root login | Ubuntu |
 | [server/docker](#serverdocker) | Move Docker's data folder with daemon.json and restart Docker | Ubuntu |
 | [server/packages](#serverpackages) | Install base server packages | Ubuntu |
 | [server/raid](#serverraid) | Mount the existing mdadm RAID array at /data | Ubuntu |
-| [server/user/colleen](#serverusercolleen) | Create the colleen user with access to the RAID | Ubuntu |
-| [server/user/github](#serverusergithub) | Create the github user that owns GitHub SSH access | Ubuntu |
-| [server/user/minecraft](#serveruserminecraft) | Create the minecraft system user and /opt/minecraft | Ubuntu |
-| [server/user/raid](#serveruserraid) | Create the raid system user that owns /data | Ubuntu |
+| [server/users](#serverusers) | Create the server's service and login users from a list | Ubuntu |
 | [ssh_keygen](#ssh_keygen) | Install the OpenSSH client and generate an SSH key | Ubuntu, ArchLinux |
 | [systemd_notify_failure](#systemd_notify_failure) | Install a user systemd unit that sends a desktop notification when a unit fails | Ubuntu, ArchLinux |
+| [update_all](#update_all) | Update all packages, flatpaks and snaps, only with --tags update | Ubuntu, ArchLinux |
 | [update_keyring](#update_keyring) | Update archlinux-keyring | ArchLinux |
 
 ## apps/alacritty
@@ -73,15 +72,38 @@ Depends on: `package_cache`
 
 Install Arduino IDE 2 and arduino-cli
 
-Also adds the user to the uucp group for serial port access. Ubuntu support comes with the archive installer in the refactor.
+Also adds the user to the serial port group (uucp on Arch, dialout on Ubuntu). On Ubuntu both releases go into ~/.local/opt, replacing the previous version, and are linked into ~/.local/bin.
 
 Depends on: `package_cache`
+
+| Input | Type | Required | Default | Description |
+| --- | --- | --- | --- | --- |
+| `arduino_ide_version` | str | no | `2.3.11` | Arduino IDE release to install on Ubuntu |
+| `arduino_ide_sha256` | str | no | `1e009f3c720092e6fae4e71809e0b755058e8c5d59eac7548b288d4f42b5e9b1` | SHA256 of that release's Linux zip |
+| `arduino_cli_version` | str | no | `1.6.0` | arduino-cli release to install on Ubuntu |
+
+## apps/bambu_studio
+
+Install the Bambu Studio AppImage into ~/.local/opt with a desktop entry
+
+x86_64 only. Installs the latest Ubuntu 24.04 AppImage from GitHub (or the release in bambu_studio_version), replacing the previous version, and links bambu-studio into ~/.local/bin. A new release is picked up on the next run.
+
+Depends on: `package_cache`
+
+| Input | Type | Required | Default | Description |
+| --- | --- | --- | --- | --- |
+| `bambu_studio_version` | str | no | `` | Release tag without the v, e.g. 02.09.02.65. Empty for the latest. |
+| `bambu_studio_asset_pattern` | str | no | `ubuntu24\.04.*\.AppImage$` | Regex for the AppImage's file name in the release |
 
 ## apps/blender
 
-Install Blender
+Install a Blender release into ~/.local/opt with a desktop entry
 
-Depends on: `package_cache`
+x86_64 only. Downloads the release from download.blender.org, checks its SHA256 sum, and links blender-<version> into ~/.local/bin. Older versions stay installed.
+
+| Input | Type | Required | Default | Description |
+| --- | --- | --- | --- | --- |
+| `blender_version` | str | no | `5.0.1` | Blender release to install, e.g. 5.0.1 |
 
 ## apps/gnome_terminal
 
@@ -93,15 +115,13 @@ Depends on: `package_cache`
 
 ## apps/godot
 
-Install the Godot editor into ~/.local/bin with a desktop entry
+Install the Godot editor into ~/.local/opt with a desktop entry
 
-x86_64 only.
-
-Depends on: `local_bin`
+x86_64 only. Downloads the release from GitHub, checks its SHA512 sum, and links godot into ~/.local/bin.
 
 | Input | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
-| `godot_version` | str | no | `4.5.1` | Godot release to download |
+| `godot_version` | str | no | `4.5.1` | Godot release to install, e.g. 4.5.1 |
 
 ## apps/google_chrome
 
@@ -117,7 +137,7 @@ Depends on: `package_cache`
 
 ## apps/virtualbox
 
-Install VirtualBox from Oracle's apt repo
+Install VirtualBox (Oracle's apt repo on Ubuntu)
 
 Adds the user to the vboxusers group. Fails on Arch on purpose because the Arch steps were never written.
 
@@ -125,9 +145,7 @@ Depends on: `package_cache`
 
 ## apps/vscode
 
-Install VS Code from Microsoft's .deb
-
-The package adds Microsoft's apt repo so later updates come through apt.
+Install VS Code from Microsoft's apt repo
 
 Depends on: `package_cache`
 
@@ -141,38 +159,33 @@ Depends on: `package_cache`
 
 Back up the home folder to the backup server with restic on a timer
 
-Installs restic, a user systemd timer and the backup script, and writes the restic password to ~/.restic_pass.
+Installs restic, a user systemd timer and the backup script, and writes the restic password to ~/.restic_pass. Then checks that the server accepts this machine's SSH key, and says how to add it if not.
 
-Depends on: `local_bin`, `package_cache`, `systemd_notify_failure`
+Depends on: `local_bin`, `package_cache`, `systemd_notify_failure`, `ssh_keygen`
 
 | Input | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
+| `backups_host` | str | no | `tom-lan` | Backup server |
+| `backups_user` | str | no | `restic` | User on the backup server that owns the repository |
+| `backups_path` | str | no | `/data/restic` | Folder of the restic repository on the backup server |
 | `restic_password` | str | yes |  | Password of the restic repository on the server. Keep it in a vault. |
 
 ## backup/server
 
 Set up the restic backup repository on the server
 
-Destructive: needs the RAID mounted at /data and owns /data/restic. Creates the restic user. Initialising the repo only runs with --tags init_restic.
+Destructive: owns backups_path and creates the restic user. It never creates or changes the restic repository itself, apart from client keys. Creating a new repo only runs with --tags init_restic. The clean_backups timer is installed but left off.
 
-Depends on: `package_cache`, `server/user/raid`
+Depends on: `package_cache`
 
 | Input | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
 | `restic_user` | str | no | `restic` | User that owns the restic repository |
-| `raid_user` | str | no | `raid` | Group that owns the RAID mount |
+| `backups_path` | str | no | `/data/restic` | Folder of the restic repository. The folder above it must exist. |
+| `backup_server_groups` | list | no | `[]` | Extra groups for the restic user, e.g. the group that owns the RAID mount |
+| `backup_server_client_keys` | list | no | `[]` | SSH public keys of the backup clients, allowed to log in as the restic user |
 | `restic_password` | str | yes |  | Password of the restic repository. Keep it in a vault. |
-| `restic_public_key` | str | no |  | SSH public key of a backup client to authorise |
-| `clean_backups_hosts` | list | no |  | Hosts whose old snapshots the clean_backups timer prunes |
-
-## backup_server_add_user_key
-
-Authorise a backup client's SSH key on the backup server
-
-| Input | Type | Required | Default | Description |
-| --- | --- | --- | --- | --- |
-| `restic_user` | str | no | `restic` | User that owns the restic repository |
-| `restic_public_key` | str | yes |  | SSH public key of the backup client |
+| `clean_backups_hosts` | list | no | `[]` | Hosts whose old snapshots the clean_backups timer prunes |
 
 ## bash_config
 
@@ -184,11 +197,15 @@ Depends on: `packages/bash`
 
 ## desktop/apps
 
-Install desktop apps from packages, flatpak and snap
+Install desktop apps from packages and Flathub
 
-Known issue: the package list uses Arch names (hunspell-en_us), so it fails on Ubuntu.
+gnome-tweaks is only installed when desktop_environment is gnome.
 
-Depends on: `package_cache`, `packages/yay`
+Depends on: `package_cache`
+
+| Input | Type | Required | Default | Description |
+| --- | --- | --- | --- | --- |
+| `desktop_environment` | str | no |  | kde or gnome (set per group) |
 
 ## desktop/fonts
 
@@ -214,11 +231,40 @@ Install user configs for developer tools: ~/.gdbinit and ~/.clang-format
 
 Existing files are backed up before they are replaced. Put machine-specific gdb settings in ~/.gdbinit.local.
 
+## disable_ssh_password
+
+Turn off SSH password and root login
+
+Destructive: turns off SSH password and root login. Over SSH it first adds the controlling machine's public keys to the login user's authorized_keys, then stops unless a key-only login works. On a local connection it only writes the config.
+
+| Input | Type | Required | Default | Description |
+| --- | --- | --- | --- | --- |
+| `ssh_lockdown_public_keys` | list | no | `{{ query('ansible.builtin.file',
+         *(query('ansible.builtin.fileglob', lookup('ansible.builtin.env', 'HOME') + '/.ssh/id_rsa.pub')
+           or query('ansible.builtin.fileglob', lookup('ansible.builtin.env', 'HOME') + '/.ssh/id_*.pub'))) }}` | Public keys to authorise first. Defaults to ~/.ssh/id_rsa.pub on the machine running the playbook, or every ~/.ssh/id_*.pub if there is no id_rsa.pub. |
+
 ## gitprompt
 
 Install the git-aware bash prompt
 
 Depends on: `packages/git`, `bash_config`, `local_bin`
+
+## install_archive
+
+Helper that installs an app from a release archive into ~/.local/opt
+
+Used by other roles with include_role, not listed for machines. Installs into ~/.local/opt and links the executable into ~/.local/bin. By default each version gets its own folder, link and desktop entry named <name>-<version>, so versions sit side by side. With install_archive_replace they are named <name> and a new version replaces the old one. The download is deleted after it is extracted.
+
+| Input | Type | Required | Default | Description |
+| --- | --- | --- | --- | --- |
+| `install_archive_name` | str | yes |  | App name, used for the folder, the link in ~/.local/bin and the desktop file |
+| `install_archive_version` | str | yes |  | Version to install |
+| `install_archive_url` | str | yes |  | URL of a .zip, .tar.* or .AppImage file |
+| `install_archive_checksum` | str | no | `` | get_url checksum, e.g. sha256:<hash> or sha512:<url of sums file> |
+| `install_archive_bin` | str | no | `` | Path of the executable inside the extracted archive. Not used for AppImages. |
+| `install_archive_replace` | bool | no | `False` | Replace the installed version instead of installing beside it |
+| `install_archive_links` | list | no | `[]` | Extra links, each with src (path inside the app folder) and dest (absolute path). Their folders are created. |
+| `install_archive_desktop` | dict | no | `{}` | Desktop entry with name (the version is added unless replacing), and optional comment, icon (absolute or inside the app folder) and categories |
 
 ## local_bin
 
@@ -309,7 +355,7 @@ Depends on: `package_cache`, `packages/node`, `local_bin`
 
 Install Node.js (nvm on Ubuntu, packages on Arch)
 
-Depends on: `package_cache`
+Depends on: `package_cache`, `packages/git`
 
 | Input | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -323,31 +369,35 @@ Depends on: `package_cache`
 
 ## packages/pipx_poetry
 
-Install Poetry with pipx and its bash completion
+Install Poetry (pipx on Ubuntu, pacman on Arch) and its bash completion
+
+Removes poetry installed other ways first: the official installer's copy in ~/.local/share/pypoetry, and on Ubuntu the python3-poetry package or on Arch the pipx copy.
 
 Depends on: `packages/pipx`
 
 | Input | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
 | `bash_completion_dir` | str | no | `{{ ansible_facts['env']['HOME'] }}/.local/share/bash-completion/completions` | Folder for bash completion scripts |
-| `pipx_venv_dir` | str | no | `{{ ansible_facts['env']['HOME'] }}/.local/pipx/venvs` | Folder where pipx keeps its venvs |
 
 ## packages/pipx_uv
 
-Install uv with pipx and its bash completion
+Install uv (pipx on Ubuntu, pacman on Arch) and its bash completion
+
+On Arch, also removes a copy of uv installed with pipx so only the pacman one is on PATH.
 
 Depends on: `packages/pipx`
 
 | Input | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
 | `bash_completion_dir` | str | no | `{{ ansible_facts['env']['HOME'] }}/.local/share/bash-completion/completions` | Folder for bash completion scripts |
-| `pipx_venv_dir` | str | no | `{{ ansible_facts['env']['HOME'] }}/.local/pipx/venvs` | Folder where pipx keeps its venvs |
 
 ## packages/pyenv
 
-Install pyenv with the pyenv.run installer
+Install pyenv (git on Ubuntu, pacman on Arch), its plugins and the packages to build Python
 
-Depends on: `package_cache`
+On Ubuntu, clones pyenv into ~/.pyenv with the plugins the pyenv.run installer adds (doctor, update, virtualenv). On Arch, installs the pyenv package and clones the doctor and virtualenv plugins, which are not packaged. Adds the init lines to ~/.bashrc. Later runs leave the checkouts alone; on Ubuntu use pyenv update.
+
+Depends on: `package_cache`, `packages/git`
 
 ## packages/python
 
@@ -418,12 +468,6 @@ Depends on: `package_cache`
 | `ddclient_password` | str | yes |  | DNS provider API password. Keep it in a vault. |
 | `ddclient_ipv4` | str | no | `ipv4.wtfismyip.com/text` | URL that returns this host's public IPv4 address |
 
-## server/disable_ssh_password
-
-Turn off SSH password and root login
-
-Destructive: make sure your SSH key works first.
-
 ## server/docker
 
 Move Docker's data folder with daemon.json and restart Docker
@@ -440,43 +484,23 @@ Depends on: `package_cache`
 
 Mount the existing mdadm RAID array at /data
 
-Destructive: edits mdadm.conf and fstab. Not in the server playbook because it does not handle mounting yet.
+Destructive: with --tags raid_mount it creates /data and adds the existing array to mdadm.conf and fstab (it does not mount it yet). A normal run only creates the raid user, installs mdadm and adds you to the raid group.
 
-Depends on: `package_cache`, `server/user/raid`
-
-| Input | Type | Required | Default | Description |
-| --- | --- | --- | --- | --- |
-| `raid_user` | str | no | `raid` | Group that owns the RAID mount |
-
-## server/user/colleen
-
-Create the colleen user with access to the RAID
-
-Depends on: `server/user/raid`
+Depends on: `package_cache`
 
 | Input | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
 | `raid_user` | str | no | `raid` | Group that owns the RAID mount |
 
-## server/user/github
+## server/users
 
-Create the github user that owns GitHub SSH access
+Create the server's service and login users from a list
 
-## server/user/minecraft
-
-Create the minecraft system user and /opt/minecraft
+Users get a locked password, so they log in with SSH keys or through sudo -u. Users are never removed: delete one from the list and remove it by hand.
 
 | Input | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
-| `minecraft_user` | str | no | `minecraft` | User that owns /opt/minecraft |
-
-## server/user/raid
-
-Create the raid system user that owns /data
-
-| Input | Type | Required | Default | Description |
-| --- | --- | --- | --- | --- |
-| `raid_user` | str | no | `raid` | Name of the user |
+| `server_users` | list | no | `[]` | Users to create |
 
 ## ssh_keygen
 
@@ -493,6 +517,12 @@ Depends on: `package_cache`
 ## systemd_notify_failure
 
 Install a user systemd unit that sends a desktop notification when a unit fails
+
+## update_all
+
+Update all packages, flatpaks and snaps, only with --tags update
+
+Does nothing on a normal run. ./setup --tags update fixes broken apt packages, upgrades and autoremoves apt packages (pacman on Arch), then updates flatpaks and refreshes snaps when they are installed.
 
 ## update_keyring
 

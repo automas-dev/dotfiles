@@ -2,8 +2,8 @@ neovim_release_url: "https://github.com/neovim/neovim/releases/download/{{ neovi
 neovim_archive_url: "{{ neovim_release_url }}/{{ neovim_archive_name }}"
 neovim_local: "{{ ansible_facts['env']['HOME'] }}/.local"
 neovim_local_share: "{{ neovim_local }}/share"
-neovim_opt_path: "{{ neovim_local }}/opt"
-neovim_install_path: "{{ neovim_opt_path }}/nvim-{{ neovim_version }}"
+# Top folder inside the release archive
+neovim_archive_dir: "{{ neovim_archive_name | regex_replace('\\.tar\\.gz$', '') }}"
 neovim_use_apt: "{{ ansible_facts['distribution'] == 'Ubuntu' and ansible_facts['distribution_major_version'] | int >= 26 }}"
 neovim_nvim_bin: "{{ '/usr/bin/nvim' if neovim_use_apt else neovim_local + '/bin/nvim' }}"
 neovim_config_git_url: https://github.com/automas-dev/dotfiles-nvim.git

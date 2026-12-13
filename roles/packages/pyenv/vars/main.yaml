@@ -1,0 +1,1 @@
+pyenv_root: "{{ ansible_facts['env']['HOME'] }}/.pyenv"

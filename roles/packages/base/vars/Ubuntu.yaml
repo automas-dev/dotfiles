@@ -1,0 +1,14 @@
+base_os_packages:
+  - apt-transport-https
+  - build-essential
+  - gnupg-agent
+  - gnupg2
+  - libopencv-dev
+  - software-properties-common
+  - tmuxinator
+
+# Replaces neofetch, which is unmaintained and was dropped from Ubuntu.
+# Ubuntu only packages fastfetch from 25.04 on.
+base_os_extra_packages: >-
+  {{ ['cbonsai']
+     + (['fastfetch'] if ansible_facts['distribution_major_version'] | int >= 25 else []) }}

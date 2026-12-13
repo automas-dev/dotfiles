@@ -24,7 +24,13 @@ hostname, with its own settings in `host_vars/<host>/main.yaml`.
 ./setup --roles         # list the roles that would run on this machine
 ./setup --check --diff  # any ansible-playbook options go last
 ./setup -K              # ask for the sudo password (machine has no vault yet)
+./setup --tags update   # update apt/pacman packages, flatpaks and snaps
 ```
+
+Two steps never run unless their tag is given, and then only that step
+runs: `./setup tom-lan --tags init_restic` creates the restic repository
+(backup/server), and `./setup tom-lan --tags raid_mount` adds the RAID array
+to mdadm.conf and fstab (server/raid).
 
 Add `--skip-tags user_config` to install packages without touching user
 configuration such as `~/.bashrc`.
@@ -50,6 +56,53 @@ roles_skip:
 Roles that can destroy data or lock you out (backups, RAID, SSH lockdown) are
 never in a group list. A machine only gets them through its own
 `roles_extra`. [ROLES.md](ROLES.md) marks them as destructive.
+
+### Server users
+
+The server's users are listed in `server_users` in its host vars. Each entry
+names a user and can add a comment, groups, a shell, folders it owns and
+scripts to copy into its home folder. See `server/users` in
+[ROLES.md](ROLES.md). Users removed from the list are not deleted.
+
+### Backups
+
+Desktops with `backup/client` back up their home folder to the server with
+restic every day. The server only accepts the desktop's SSH key once it is
+listed:
+
+1. Run `./setup` on the desktop. If the server doesn't accept its key yet, the
+   run ends with a message saying so.
+2. Add the desktop's `~/.ssh/id_rsa.pub` to `backup_server_client_keys` in
+   `host_vars/tom-lan/main.yaml`.
+3. Run `./setup tom-lan`.
+
+The backup script `~/.local/bin/backup` has the server, user and repository
+path written in as defaults. Each can be overridden with an environment
+variable (`BACKUPS_HOST`, `BACKUPS_USER`, `BACKUPS_PATH`), e.g. in `~/.bashrc`.
+The timer is a user unit, so it runs while you are logged in.
+
+The roles never create or change the restic repository apart from adding
+keys. The server's `clean_backups` timer, which prunes old snapshots, is
+installed but left off. Turn it on with
+`sudo systemctl enable --now clean_backups.timer` on the server.
+
+### SSH lockdown
+
+`disable_ssh_password` turns off SSH password and root login on the machines
+that list it in `roles_extra`. Run over SSH (the server), it first adds this
+machine's `~/.ssh/id_rsa.pub` (or every `~/.ssh/id_*.pub` if there is no
+`id_rsa.pub`) to your `authorized_keys` and stops unless a key-only login
+works. Run locally (a desktop), it only writes the config.
+
+### Apps from release downloads
+
+Godot, Blender, Arduino (on Ubuntu), Bambu Studio and neovim (on Ubuntu
+24.04) are installed from their upstream releases into `~/.local/opt` and
+linked into `~/.local/bin`, with a desktop entry. Godot and Blender keep each
+version: changing `godot_version` installs `godot-<version>` beside the
+old one, and old versions are removed by hand. The others replace the
+installed version. Bambu Studio installs the latest release on each run
+unless `bambu_studio_version` is set.
 
 ### Adding a machine
 
@@ -161,16 +214,6 @@ Ubuntu 25.10 and later use `sudo-rs`, which Ansible can't pass a password to.
 `group_vars/all/main.yaml` makes Ansible use the original sudo (`sudo.ws`) on
 those versions, so nothing needs to be set by hand.
 
-### Post Install
-
-#### Enable Clean Backups
-
-Replace `hostname` with the hostname of the backup.
-
-```sh
-systemctl --user enable clean_backup@hostname.time
-```
-
 ## OS Install
 
 The `./os` directory includes scripts for installing the base Archlinux OS.
@@ -229,11 +272,9 @@ To install the os without encrypting the hard drive, run `install.sh` in place o
       - Lilly
       - Lux core
 - Terminal for i3
-- backup_client restic password
 - Move dotfiles to role
   - most to user config?
 - Wallpaper in desktop config
-- Use handlers in roles (eg. to restart service if changes to config)
 
 ### Tom Lan
 

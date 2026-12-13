@@ -7,4 +7,3 @@ galaxy_info:
     - name: Ubuntu
 dependencies:
   - role: package_cache
-  - role: server/user/raid

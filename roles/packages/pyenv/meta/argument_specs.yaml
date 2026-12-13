@@ -1,0 +1,9 @@
+argument_specs:
+  main:
+    description:
+      - >-
+        On Ubuntu, clones pyenv into ~/.pyenv with the plugins the pyenv.run
+        installer adds (doctor, update, virtualenv). On Arch, installs the
+        pyenv package and clones the doctor and virtualenv plugins, which
+        are not packaged. Adds the init lines to ~/.bashrc. Later runs leave
+        the checkouts alone; on Ubuntu use pyenv update.

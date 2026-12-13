@@ -1,0 +1,20 @@
+# Every task here is tagged never, so normal runs skip this role.
+# Run ./setup --tags update to update the machine.
+- name: Update system packages
+  ansible.builtin.include_tasks: "{{ ansible_facts['distribution'] }}.yaml"
+  tags: always
+
+- name: Check for flatpak
+  ansible.builtin.stat:
+    path: /usr/bin/flatpak
+  register: flatpak_bin
+  tags: [update, never]
+
+# System-wide, like the flatpaks the desktop roles install
+- name: Update flatpaks
+  become: true
+  ansible.builtin.command: flatpak update --noninteractive
+  when: flatpak_bin.stat.exists
+  register: flatpak_update
+  changed_when: "'Nothing to do' not in flatpak_update.stdout"
+  tags: [update, never]

@@ -1,0 +1,27 @@
+# Ubuntu has no packages for IDE 2 or arduino-cli, so install the releases.
+# Both replace the previous version when the version changes.
+- name: Install Arduino IDE 2
+  ansible.builtin.include_role:
+    name: install_archive
+  vars:
+    install_archive_name: arduino-ide
+    install_archive_version: "{{ arduino_ide_version }}"
+    install_archive_url: "{{ arduino_ide_url }}"
+    install_archive_checksum: "sha256:{{ arduino_ide_sha256 }}"
+    install_archive_bin: "{{ arduino_ide_release }}/arduino-ide"
+    install_archive_replace: true
+    install_archive_desktop:
+      name: Arduino IDE
+      icon: "{{ arduino_ide_release }}/resources/app/resources/icons/512x512.png"
+      categories: Development;Electronics;
+
+- name: Install arduino-cli
+  ansible.builtin.include_role:
+    name: install_archive
+  vars:
+    install_archive_name: arduino-cli
+    install_archive_version: "{{ arduino_cli_version }}"
+    install_archive_url: "{{ arduino_cli_url }}"
+    install_archive_checksum: "sha256:{{ arduino_cli_checksums_url }}"
+    install_archive_bin: arduino-cli
+    install_archive_replace: true

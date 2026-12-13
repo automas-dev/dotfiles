@@ -1,0 +1,16 @@
+argument_specs:
+  main:
+    description:
+      - >-
+        Destructive: turns off SSH password and root login. Over SSH it first
+        adds the controlling machine's public keys to the login user's
+        authorized_keys, then stops unless a key-only login works. On a local
+        connection it only writes the config.
+    options:
+      ssh_lockdown_public_keys:
+        type: list
+        elements: str
+        description: >-
+          Public keys to authorise first. Defaults to ~/.ssh/id_rsa.pub on the
+          machine running the playbook, or every ~/.ssh/id_*.pub if there is
+          no id_rsa.pub.

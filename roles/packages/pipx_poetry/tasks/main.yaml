@@ -1,10 +1,26 @@
-- name: Install Poetry via PipX
-  ansible.builtin.command: pipx install poetry
-  args:
-    creates: "{{ pipx_venv_dir }}/poetry"
+# The official installer (install.python-poetry.org) keeps poetry in
+# ~/.local/share/pypoetry and links it into ~/.local/bin. Remove it first so
+# only the copy installed here is used.
+- name: Check for poetry from the official installer
+  ansible.builtin.stat:
+    path: "{{ ansible_facts['env']['HOME'] }}/.local/share/pypoetry"
+  register: poetry_installer_dir
+
+- name: Remove poetry from the official installer
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: absent
+  loop:
+    - "{{ ansible_facts['env']['HOME'] }}/.local/share/pypoetry"
+    - "{{ ansible_facts['env']['HOME'] }}/.local/bin/poetry"
+  when: poetry_installer_dir.stat.exists
+
+- name: Install poetry for this OS
+  ansible.builtin.include_tasks: "{{ ansible_facts['distribution'] }}.yaml"
+  tags: always
 
 - name: Poetry auto complete
-  ansible.builtin.command: "{{ ansible_facts['env']['HOME'] }}/.local/bin/poetry completions bash"
+  ansible.builtin.command: "{{ poetry_bin }} completions bash"
   register: poetry_completion
   changed_when: false
 

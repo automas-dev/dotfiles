@@ -24,22 +24,23 @@
     path: "{{ ansible_facts['env']['HOME'] }}/.restic_exclude"
     block: "{{ lookup('file', 'restic_exclude') }}"
     create: true
-    owner: "{{ ansible_env.USER }}"
-    group: "{{ ansible_env.USER }}"
+    owner: "{{ ansible_facts['user_id'] }}"
+    group: "{{ ansible_facts['user_id'] }}"
     mode: "0644"
 
 - name: Write restic password to file
   ansible.builtin.copy:
     dest: "{{ ansible_facts['env']['HOME'] }}/.restic_pass"
     content: "{{ restic_password | mandatory }}"
-    owner: "{{ ansible_env.USER }}"
-    group: "{{ ansible_env.USER }}"
+    owner: "{{ ansible_facts['user_id'] }}"
+    group: "{{ ansible_facts['user_id'] }}"
     mode: "0400"
+  no_log: true
 
-- name: Copy backup script
-  ansible.builtin.copy:
-    src: backup
-    dest: "{{ ansible_facts['env']['HOME'] }}/.local/bin/"
+- name: Write backup script
+  ansible.builtin.template:
+    src: backup.j2
+    dest: "{{ ansible_facts['env']['HOME'] }}/.local/bin/backup"
     mode: "0755"
 
 - name: Enable backup timer
@@ -48,3 +49,30 @@
     daemon_reload: true
     enabled: true
     scope: user
+
+# The timer runs without a terminal, so the server must already accept this
+# machine's key. This also saves the server's host key on first contact.
+- name: Check the backup server accepts this machine's SSH key
+  ansible.builtin.command:
+    argv:
+      - ssh
+      - -o
+      - BatchMode=yes
+      - -o
+      - StrictHostKeyChecking=accept-new
+      - -o
+      - ConnectTimeout=10
+      - "{{ backups_user }}@{{ backups_host }}"
+      - "true"
+  register: backup_ssh_check
+  changed_when: false
+  failed_when: false
+
+- name: Explain how to authorise this machine on the backup server
+  ansible.builtin.debug:
+    msg: >-
+      {{ backups_user }}@{{ backups_host }} did not accept this machine's SSH
+      key, so backups will fail. Add the key from ~/.ssh/id_rsa.pub to
+      backup_server_client_keys in host_vars/{{ backups_host }}/main.yaml and
+      run ./setup {{ backups_host }}.
+  when: backup_ssh_check.rc != 0

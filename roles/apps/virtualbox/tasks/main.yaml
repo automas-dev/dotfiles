@@ -1,29 +1,6 @@
-- name: Install Virtualbox Archlinux
-  when: ansible_facts["distribution"] == "Archlinux"
-  block:
-    - name: Install virtualbox
-      become: true
-      ansible.builtin.fail:
-        msg: You haven't added the Archlinux steps for Virtualbox
-
-- name: Install Virtualbox Ubuntu
-  when: ansible_facts["distribution"] == "Ubuntu"
-  block:
-    - name: Add VirtualBox apt repo
-      become: true
-      ansible.builtin.deb822_repository:
-        name: virtualbox
-        uris: https://download.virtualbox.org/virtualbox/debian
-        suites: "{{ ansible_facts['distribution_release'] }}"
-        components: contrib
-        signed_by: https://www.virtualbox.org/download/oracle_vbox_2016.asc
-        install_python_debian: true
-
-    - name: Install Virtualbox
-      become: true
-      ansible.builtin.apt:
-        update_cache: true
-        name: virtualbox-7.0
+- name: Install for this OS
+  ansible.builtin.include_tasks: "{{ ansible_facts['distribution'] }}.yaml"
+  tags: always
 
 - name: Add user to vboxuser group
   become: true

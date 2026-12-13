@@ -1,16 +1,12 @@
-- name: Install PipX Ubuntu / Debian
-  become: true
-  ansible.builtin.package:
-    state: present
-    name: pipx
-  when: ansible_facts["distribution"] == "Ubuntu" or ansible_distribution == "Debian"
+- name: Load package names for this OS
+  ansible.builtin.include_vars: "{{ ansible_facts['distribution'] }}.yaml"
+  tags: always
 
-- name: Install PipX Archlinux
+- name: Install pipx
   become: true
   ansible.builtin.package:
     state: present
-    name: python-pipx
-  when: ansible_facts["distribution"] == "Archlinux"
+    name: "{{ pipx_package }}"
 
 - name: Ensure Path
   ansible.builtin.command: pipx ensurepath

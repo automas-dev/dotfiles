@@ -1,14 +1,26 @@
-- name: Install VSCode
+# Tell the package not to write its own copy of the repo below, which would
+# fight with this one.
+- name: Stop the VS Code package from adding its own apt repo
   become: true
-  ansible.builtin.package:
-    deb: "{{ vscode_deb }}"
-  when: ansible_facts["distribution"] == "Ubuntu"
-
-- name: Debconf VSCode
-  become: true
-  when: ansible_facts["distribution"] == "Ubuntu"
   ansible.builtin.debconf:
     name: code
     question: code/add-microsoft-repo
-    value: "true"
+    value: "false"
     vtype: boolean
+
+- name: Add Microsoft's VS Code apt repo
+  become: true
+  ansible.builtin.deb822_repository:
+    name: vscode
+    uris: https://packages.microsoft.com/repos/code
+    suites: stable
+    components: main
+    architectures: amd64
+    signed_by: https://packages.microsoft.com/keys/microsoft.asc
+    install_python_debian: true
+
+- name: Install VS Code
+  become: true
+  ansible.builtin.apt:
+    update_cache: true
+    name: code

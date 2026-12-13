@@ -1,0 +1,1 @@
+sshd_service: "{{ 'sshd' if ansible_facts['distribution'] == 'Archlinux' else 'ssh' }}"

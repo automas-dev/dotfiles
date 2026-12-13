@@ -1,9 +1,10 @@
 argument_specs:
   main:
+    description:
+      - >-
+        On Arch, also removes a copy of uv installed with pipx so only the
+        pacman one is on PATH.
     options:
       bash_completion_dir:
         type: str
         description: Folder for bash completion scripts
-      pipx_venv_dir:
-        type: str
-        description: Folder where pipx keeps its venvs

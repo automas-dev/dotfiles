@@ -1,0 +1,11 @@
+argument_specs:
+  main:
+    description:
+      - >-
+        x86_64 only. Downloads the release from download.blender.org, checks
+        its SHA256 sum, and links blender-<version> into ~/.local/bin. Older
+        versions stay installed.
+    options:
+      blender_version:
+        type: str
+        description: Blender release to install, e.g. 5.0.1

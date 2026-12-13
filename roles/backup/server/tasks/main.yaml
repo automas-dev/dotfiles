@@ -1,12 +1,14 @@
-- name: Stat raid mount
+- name: Check the folder above the backups exists
   ansible.builtin.stat:
-    path: /data
-  register: st
+    path: "{{ backups_path | dirname }}"
+  register: backups_parent
 
-- name: Fail if the /data dir does not exist
+# On the home server this is the RAID mount. Without it the backups would
+# fill the system disk.
+- name: Fail if the folder above the backups is missing
   ansible.builtin.fail:
-    msg: "RAID mount must first be created at /data"
-  when: not st.stat.exists
+    msg: "{{ backups_path | dirname }} must exist (mount the RAID first)"
+  when: not backups_parent.stat.exists
 
 - name: Install Restic
   become: true
@@ -14,19 +16,12 @@
     state: present
     name: restic
 
-- name: Install fuse Arch
-  become: true
-  ansible.builtin.package:
-    state: present
-    name: fuse2
-  when: ansible_facts["distribution"] == "Archlinux"
-
-- name: Install fuse Ubuntu
+# Lets restic mount snapshots
+- name: Install fuse
   become: true
   ansible.builtin.package:
     state: present
     name: libfuse2
-  when: ansible_facts["distribution"] == "Ubuntu"
 
 - name: Create Restic User
   become: true
@@ -37,12 +32,13 @@
     shell: /bin/sh
   register: ru
 
-- name: Add restic user to raid group
+- name: Add restic user to extra groups
   become: true
   ansible.builtin.user:
     name: "{{ restic_user }}"
-    groups: "{{ raid_user }}"
+    groups: "{{ backup_server_groups }}"
     append: true
+  when: backup_server_groups | length > 0
 
 - name: Add user to restic group
   become: true
@@ -59,11 +55,12 @@
     owner: "{{ restic_user }}"
     group: "{{ restic_user }}"
     mode: "0400"
+  no_log: true
 
 - name: Create backups dir
   become: true
   ansible.builtin.file:
-    path: /data/restic
+    path: "{{ backups_path }}"
     state: directory
     owner: "{{ restic_user }}"
     group: "{{ restic_user }}"
@@ -74,10 +71,10 @@
   ansible.builtin.command: >
     restic -v
       --password-file {{ ru.home }}/.restic_pass
-      --repo /data/restic
+      --repo {{ backups_path }}
       init
   args:
-    creates: /data/restic/config
+    creates: "{{ backups_path }}/config"
   tags:
     - init_restic
     - never
@@ -85,28 +82,30 @@
 - name: Chown backups dir to restic user
   become: true
   ansible.builtin.file:
-    path: /data/restic
+    path: "{{ backups_path }}"
     state: directory
     recurse: true
     owner: "{{ restic_user }}"
     group: "{{ restic_user }}"
 
 - name: Setup clean backups
-  when: clean_backups_hosts is defined
+  when: clean_backups_hosts | length > 0
   block:
-    - name: Copy timer files
+    - name: Copy clean_backups timer
       become: true
       ansible.builtin.copy:
         src: clean_backups.timer
         dest: /usr/lib/systemd/system/clean_backups.timer
         mode: "0644"
+      notify: Reload systemd
 
-    - name: Copy service files
+    - name: Copy clean_backups service
       become: true
       ansible.builtin.template:
         src: clean_backups.service.j2
         dest: /usr/lib/systemd/system/clean_backups.service
         mode: "0644"
+      notify: Reload systemd
 
     - name: Copy clean_backups script
       become: true
@@ -117,7 +116,7 @@
         group: "{{ restic_user }}"
         mode: "0755"
 
-    - name: Copy service files
+    - name: Write clean_backups script
       become: true
       ansible.builtin.template:
         src: clean_backups.j2
@@ -126,19 +125,10 @@
         group: "{{ restic_user }}"
         mode: "0755"
 
-    - name: Enable clean_backups timer
-      become: true
-      ansible.builtin.systemd:
-        name: clean_backups.timer
-        daemon_reload: true
-        enabled: false
-
-- name: Add backup client to restic account
+- name: Allow the backup clients to log in as the restic user
   become: true
-  when: restic_public_key is defined
   ansible.posix.authorized_key:
     user: "{{ restic_user }}"
     state: present
-    key: "{{ restic_public_key | mandatory }}"
-  tags:
-    - user_config
+    key: "{{ item }}"
+  loop: "{{ backup_server_client_keys }}"

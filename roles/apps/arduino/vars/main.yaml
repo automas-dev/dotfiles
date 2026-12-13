@@ -1,0 +1,5 @@
+arduino_ide_release: "arduino-ide_{{ arduino_ide_version }}_Linux_64bit"
+arduino_ide_url: "https://github.com/arduino/arduino-ide/releases/download/{{ arduino_ide_version }}/{{ arduino_ide_release }}.zip"
+arduino_cli_release_url: "https://github.com/arduino/arduino-cli/releases/download/v{{ arduino_cli_version }}"
+arduino_cli_url: "{{ arduino_cli_release_url }}/arduino-cli_{{ arduino_cli_version }}_Linux_64bit.tar.gz"
+arduino_cli_checksums_url: "{{ arduino_cli_release_url }}/{{ arduino_cli_version }}-checksums.txt"

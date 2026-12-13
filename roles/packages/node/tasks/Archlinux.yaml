@@ -1,0 +1,8 @@
+- name: Install NodeJS
+  become: true
+  ansible.builtin.package:
+    state: present
+    name:
+      - nodejs
+      - npm
+      - yarn

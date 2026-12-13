@@ -1,3 +1,2 @@
-godot_url: "https://downloads.godotengine.org/?version={{ godot_version }}&flavor=stable&slug=linux.x86_64.zip&platform=linux.64"
-godot_exec: "godot-{{ godot_version }}"
-godot_build_path: "{{ ansible_facts['env']['HOME'] }}/.cache/dotfiles/build/godot"
+godot_release_url: "https://github.com/godotengine/godot/releases/download/{{ godot_version }}-stable"
+godot_binary: "Godot_v{{ godot_version }}-stable_linux.x86_64"

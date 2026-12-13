@@ -1,6 +1,8 @@
 # Servers are set up over SSH from a desktop.
 roles_server:
   - server/packages
+  - server/users
+  - update_all
   - packages/git
   - packages/docker
   - packages/python

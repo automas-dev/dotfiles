@@ -1,0 +1,128 @@
+# Installs an app from a release archive (.tar.*, .zip) or an AppImage into
+# ~/.local/opt and links its executable into ~/.local/bin.
+#
+# By default every version gets its own folder, link and desktop entry
+# (godot-4.5.1), so versions sit side by side. With install_archive_replace
+# the names have no version (godot) and a new version replaces the old one.
+
+- name: Set install paths for {{ install_archive_name }}
+  ansible.builtin.set_fact:
+    install_archive_home: "{{ ansible_facts['env']['HOME'] }}"
+    install_archive_id: "{{ install_archive_name if install_archive_replace else install_archive_name ~ '-' ~ install_archive_version }}"
+    install_archive_file: "{{ ansible_facts['env']['HOME'] }}/.cache/dotfiles/{{ install_archive_url | urlsplit('path') | basename }}"
+    install_archive_appimage: "{{ install_archive_url is search('\\.AppImage$') }}"
+
+- name: Set app folder for {{ install_archive_name }}
+  ansible.builtin.set_fact:
+    install_archive_dir: "{{ install_archive_home }}/.local/opt/{{ install_archive_id }}"
+    # Empty file that records which version is in the folder
+    install_archive_marker: "{{ install_archive_home }}/.local/opt/{{ install_archive_id }}/.installed-{{ install_archive_version }}"
+    install_archive_exe: "{{ install_archive_name ~ '.AppImage' if install_archive_appimage else install_archive_bin }}"
+
+- name: Check which version is installed for {{ install_archive_name }}
+  ansible.builtin.stat:
+    path: "{{ install_archive_marker }}"
+  register: install_archive_installed
+
+# Only in replace mode: the folder holds another version, so start clean
+- name: Remove the old version of {{ install_archive_name }}
+  ansible.builtin.file:
+    path: "{{ install_archive_dir }}"
+    state: absent
+  when: install_archive_replace and not install_archive_installed.stat.exists
+
+- name: Create folders for {{ install_archive_name }}
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+    mode: "0755"
+  loop: >-
+    {{ [install_archive_file | dirname, install_archive_dir, install_archive_home ~ '/.local/bin']
+       + (install_archive_links | map(attribute='dest') | map('dirname') | list)
+       + ([install_archive_home ~ '/.local/share/applications'] if install_archive_desktop | length > 0 else [])
+       | unique }}
+
+- name: Install unzip for .zip archives
+  become: true
+  ansible.builtin.package:
+    name: unzip
+    state: present
+  when: install_archive_url is search('\\.zip$')
+
+- name: Install xz for .tar.xz archives
+  become: true
+  ansible.builtin.package:
+    name: "{{ 'xz' if ansible_facts['distribution'] == 'Archlinux' else 'xz-utils' }}"
+    state: present
+  when: install_archive_url is search('\\.tar\\.xz$')
+
+# AppImages need FUSE 2 to run
+- name: Install FUSE 2 for AppImages
+  become: true
+  ansible.builtin.package:
+    name: >-
+      {{ 'fuse2' if ansible_facts['distribution'] == 'Archlinux'
+         else ('libfuse2t64' if ansible_facts['distribution_major_version'] | int >= 24 else 'libfuse2') }}
+    state: present
+  when: install_archive_appimage
+
+- name: Download and extract {{ install_archive_name ~ ' ' ~ install_archive_version }}
+  when: not install_archive_installed.stat.exists
+  block:
+    # unarchive can download a URL itself but can't check a checksum, so
+    # download first. The archive is deleted once it is extracted.
+    - name: Download {{ install_archive_name ~ ' ' ~ install_archive_version }}
+      ansible.builtin.get_url:
+        url: "{{ install_archive_url }}"
+        dest: "{{ install_archive_file }}"
+        checksum: "{{ install_archive_checksum }}"
+        mode: "0644"
+
+    - name: Extract {{ install_archive_name ~ ' ' ~ install_archive_version }}
+      ansible.builtin.unarchive:
+        src: "{{ install_archive_file }}"
+        dest: "{{ install_archive_dir }}"
+        remote_src: true
+      when: not install_archive_appimage
+
+    - name: Copy the AppImage into place for {{ install_archive_name }}
+      ansible.builtin.copy:
+        src: "{{ install_archive_file }}"
+        dest: "{{ install_archive_dir }}/{{ install_archive_exe }}"
+        remote_src: true
+        mode: "0755"
+      when: install_archive_appimage
+
+    - name: Record the installed version of {{ install_archive_name }}
+      ansible.builtin.copy:
+        content: ""
+        dest: "{{ install_archive_marker }}"
+        mode: "0644"
+
+- name: Delete the downloaded file for {{ install_archive_name }}
+  ansible.builtin.file:
+    path: "{{ install_archive_file }}"
+    state: absent
+
+# force replaces a file left at the same path by an older install
+- name: Link the command into ~/.local/bin as {{ install_archive_id }}
+  ansible.builtin.file:
+    src: "{{ install_archive_dir }}/{{ install_archive_exe }}"
+    dest: "{{ install_archive_home }}/.local/bin/{{ install_archive_id }}"
+    state: link
+    force: true
+
+- name: Link other files for {{ install_archive_name }}
+  ansible.builtin.file:
+    src: "{{ install_archive_dir }}/{{ item.src }}"
+    dest: "{{ item.dest }}"
+    state: link
+    force: true
+  loop: "{{ install_archive_links }}"
+
+- name: Write the desktop entry for {{ install_archive_id }}
+  ansible.builtin.template:
+    src: app.desktop.j2
+    dest: "{{ install_archive_home }}/.local/share/applications/{{ install_archive_id }}.desktop"
+    mode: "0644"
+  when: install_archive_desktop | length > 0

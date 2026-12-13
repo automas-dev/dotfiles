@@ -1,38 +1,37 @@
-packages:
-  - gnome-tweaks
+desktop_apps_packages:
   - libreoffice
+  # Spell check dictionaries for LibreOffice and other apps
   - hunspell
   - hunspell-en_us
-  - firefox
+  # Not used
+  # - firefox
   - gimp
   - inkscape
   - kdenlive
   - darktable
   - vlc
-  - xournalpp
   - flatpak
 
-flatpak_packages:
+# GNOME only. KDE has its own settings app.
+desktop_apps_gnome_packages:
+  - gnome-tweaks
+
+desktop_apps_flatpaks:
   - com.discordapp.Discord
   - com.spotify.Client
   - us.zoom.Zoom
-  - com.spotify.Client
 
-snapd_aur_url: https://aur.archlinux.org/snapd.git
-
-snapd_build_path: "{{ ansible_facts['env']['HOME'] }}/.cache/snap_aur"
-
-snap_packages:
-  - firefox
-  - gimp
-  - vlc
-  - spotify
-  - inkscape
-  - kdenlive
-  - darktable
-
-snap_classic_packages:
-  - code
-  - htop
-
-google_chrome_deb: https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb
+# Ubuntu snaps from before the refactor. The role isn't in the Ubuntu role
+# lists, and which package manager each Ubuntu app should come from is still
+# to be decided, so these are kept here unused.
+# desktop_apps_snaps:
+#   - firefox
+#   - gimp
+#   - vlc
+#   - spotify
+#   - inkscape
+#   - kdenlive
+#   - darktable
+# desktop_apps_snaps_classic:
+#   - code
+#   - htop

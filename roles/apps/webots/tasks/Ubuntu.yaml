@@ -1,0 +1,15 @@
+# Flat repo: the suite is a path and there are no components
+- name: Add Cyberbotics apt repo
+  become: true
+  ansible.builtin.deb822_repository:
+    name: cyberbotics
+    uris: https://cyberbotics.com/debian
+    suites: binary-amd64/
+    signed_by: https://cyberbotics.com/Cyberbotics.asc
+    install_python_debian: true
+
+- name: Install webots
+  become: true
+  ansible.builtin.apt:
+    update_cache: true
+    name: webots

@@ -1,43 +1,6 @@
-- name: Remove old docker-compose
-  become: true
-  ansible.builtin.package:
-    state: absent
-    name: docker-compose
-  changed_when: false
-
-- name: Install Docker Archlinux
-  when: ansible_facts["distribution"] == "Archlinux"
-  block:
-    - name: Install docker
-      become: true
-      ansible.builtin.package:
-        state: present
-        name:
-          - docker
-          - docker-compose
-
-- name: Install Docker Ubuntu
-  when: ansible_facts["distribution"] == "Ubuntu"
-  block:
-    - name: Add Docker apt repo
-      become: true
-      ansible.builtin.deb822_repository:
-        name: docker
-        uris: https://download.docker.com/linux/ubuntu
-        suites: "{{ ansible_facts['distribution_release'] }}"
-        components: stable
-        signed_by: https://download.docker.com/linux/ubuntu/gpg
-        install_python_debian: true
-
-    - name: Install Docker
-      become: true
-      ansible.builtin.apt:
-        update_cache: true
-        name:
-          - docker-ce
-          - docker-ce-cli
-          - containerd.io
-          - docker-compose-plugin
+- name: Install for this OS
+  ansible.builtin.include_tasks: "{{ ansible_facts['distribution'] }}.yaml"
+  tags: always
 
 - name: Add user to docker group
   become: true

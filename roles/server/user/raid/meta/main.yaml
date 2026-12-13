@@ -1,7 +1,0 @@
-galaxy_info:
-  author: automas-dev
-  description: Create the raid system user that owns /data
-  license: none
-  min_ansible_version: '2.16'
-  platforms:
-    - name: Ubuntu

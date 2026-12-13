@@ -1,0 +1,15 @@
+- name: Add VirtualBox apt repo
+  become: true
+  ansible.builtin.deb822_repository:
+    name: virtualbox
+    uris: https://download.virtualbox.org/virtualbox/debian
+    suites: "{{ ansible_facts['distribution_release'] }}"
+    components: contrib
+    signed_by: https://www.virtualbox.org/download/oracle_vbox_2016.asc
+    install_python_debian: true
+
+- name: Install Virtualbox
+  become: true
+  ansible.builtin.apt:
+    update_cache: true
+    name: virtualbox-7.0

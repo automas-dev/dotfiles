@@ -1,0 +1,8 @@
+# update: false so later runs leave the checkout alone. Update it with
+# "pyenv update".
+- name: Install pyenv
+  ansible.builtin.git:
+    repo: https://github.com/pyenv/pyenv.git
+    dest: "{{ pyenv_root }}"
+    version: master
+    update: false

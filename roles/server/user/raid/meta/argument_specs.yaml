@@ -1,6 +1,0 @@
-argument_specs:
-  main:
-    options:
-      raid_user:
-        type: str
-        description: Name of the user

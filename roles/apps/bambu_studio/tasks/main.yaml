@@ -1,0 +1,44 @@
+- name: Load package names for this OS
+  ansible.builtin.include_vars: "{{ ansible_facts['distribution'] }}.yaml"
+  tags: always
+
+- name: Install libraries Bambu Studio needs
+  become: true
+  ansible.builtin.package:
+    state: present
+    name: "{{ bambu_studio_packages }}"
+
+# The AppImage name has a build timestamp, so read it from the release
+- name: Look up the Bambu Studio release
+  ansible.builtin.uri:
+    url: "{{ bambu_studio_release_url }}"
+    headers:
+      Accept: application/vnd.github+json
+    return_content: true
+  register: bambu_studio_lookup
+
+- name: Read the release
+  ansible.builtin.set_fact:
+    bambu_studio_release: "{{ bambu_studio_lookup.content | from_json }}"
+
+- name: Pick the AppImage from the release
+  ansible.builtin.set_fact:
+    bambu_studio_asset: >-
+      {{ bambu_studio_release.assets
+         | selectattr('name', 'search', bambu_studio_asset_pattern)
+         | first }}
+
+- name: Install Bambu Studio
+  ansible.builtin.include_role:
+    name: install_archive
+  vars:
+    install_archive_name: bambu-studio
+    install_archive_version: "{{ bambu_studio_release.tag_name | regex_replace('^v', '') }}"
+    install_archive_url: "{{ bambu_studio_asset.browser_download_url }}"
+    # GitHub gives each release file a sha256 digest
+    install_archive_checksum: "{{ bambu_studio_asset.digest | default('') }}"
+    install_archive_replace: true
+    install_archive_desktop:
+      name: Bambu Studio
+      comment: 3D printer slicer
+      categories: Graphics;3DGraphics;Engineering;

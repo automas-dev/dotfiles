@@ -1,0 +1,59 @@
+- name: Create users
+  become: true
+  ansible.builtin.user:
+    name: "{{ item.name }}"
+    comment: "{{ item.comment | default(omit) }}"
+    system: "{{ item.system | default(false) }}"
+    shell: "{{ item.shell | default('/bin/bash') }}"
+    groups: "{{ item.groups | default([]) }}"
+    append: true
+    password_lock: true
+  loop: "{{ server_users }}"
+  loop_control:
+    label: "{{ item.name }}"
+
+- name: Add me to the groups of users that ask for it
+  become: true
+  ansible.builtin.user:
+    name: "{{ ansible_facts['user_id'] }}"
+    groups: "{{ server_users | selectattr('add_me_to_group', 'defined') | selectattr('add_me_to_group') | map(attribute='name') | list }}"
+    append: true
+  when: server_users | selectattr('add_me_to_group', 'defined') | selectattr('add_me_to_group') | list | length > 0
+
+- name: Create folders owned by the users
+  become: true
+  ansible.builtin.file:
+    path: "{{ item.1.path }}"
+    state: directory
+    owner: "{{ item.0.name }}"
+    group: "{{ item.0.name }}"
+    mode: "{{ item.1.mode | default('0755') }}"
+  loop: "{{ server_users | subelements('folders', skip_missing=True) }}"
+  loop_control:
+    label: "{{ item.1.path }}"
+
+# Only owner and group, so the files inside keep their own modes
+- name: Give the users everything inside folders marked recurse
+  become: true
+  ansible.builtin.file:
+    path: "{{ item.1.path }}"
+    state: directory
+    owner: "{{ item.0.name }}"
+    group: "{{ item.0.name }}"
+    recurse: true
+  loop: "{{ server_users | subelements('folders', skip_missing=True) }}"
+  loop_control:
+    label: "{{ item.1.path }}"
+  when: item.1.recurse | default(false)
+
+- name: Copy scripts into the users' home folders
+  become: true
+  ansible.builtin.copy:
+    src: "{{ item.1 }}"
+    dest: "{{ item.0.home | default('/home/' + item.0.name) }}/{{ item.1 }}"
+    owner: "{{ item.0.name }}"
+    group: "{{ item.0.name }}"
+    mode: "0755"
+  loop: "{{ server_users | subelements('scripts', skip_missing=True) }}"
+  loop_control:
+    label: "{{ item.0.name }}: {{ item.1 }}"

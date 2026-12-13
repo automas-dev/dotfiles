@@ -1,8 +1,20 @@
 argument_specs:
   main:
     description:
-      - Installs restic, a user systemd timer and the backup script, and writes the restic password to ~/.restic_pass.
+      - >-
+        Installs restic, a user systemd timer and the backup script, and
+        writes the restic password to ~/.restic_pass. Then checks that the
+        server accepts this machine's SSH key, and says how to add it if not.
     options:
+      backups_host:
+        type: str
+        description: Backup server
+      backups_user:
+        type: str
+        description: User on the backup server that owns the repository
+      backups_path:
+        type: str
+        description: Folder of the restic repository on the backup server
       restic_password:
         type: str
         required: true

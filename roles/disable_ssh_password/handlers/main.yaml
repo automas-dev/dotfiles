@@ -1,0 +1,16 @@
+# Only restart a running SSH server. Restarting would also start a stopped
+# one, which a desktop may not want.
+- name: Check the SSH server state
+  ansible.builtin.service_facts:
+  listen: Restart sshd
+  when: sshd_bin.stat.exists
+
+- name: Restart the SSH server
+  become: true
+  ansible.builtin.systemd_service:
+    name: "{{ sshd_service }}"
+    state: restarted
+  listen: Restart sshd
+  when:
+    - sshd_bin.stat.exists
+    - ansible_facts['services'][sshd_service ~ '.service']['state'] | default('') == 'running'

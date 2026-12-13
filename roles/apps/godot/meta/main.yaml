@@ -1,10 +1,8 @@
 galaxy_info:
   author: automas-dev
-  description: Install the Godot editor into ~/.local/bin with a desktop entry
+  description: Install the Godot editor into ~/.local/opt with a desktop entry
   license: none
   min_ansible_version: '2.16'
   platforms:
     - name: Ubuntu
     - name: ArchLinux
-dependencies:
-  - role: local_bin

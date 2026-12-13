@@ -1,8 +1,0 @@
-galaxy_info:
-  author: automas-dev
-  description: Authorise a backup client's SSH key on the backup server
-  license: none
-  min_ansible_version: '2.16'
-  platforms:
-    - name: Ubuntu
-    - name: ArchLinux
