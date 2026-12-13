@@ -6,10 +6,4 @@
     owner: root
     group: root
     mode: "0644"
-
-- name: Restart docker service
-  become: true
-  ansible.builtin.systemd:
-    state: restarted
-    name: docker
-    daemon_reload: true
+  notify: Restart docker service

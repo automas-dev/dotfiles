@@ -53,7 +53,7 @@
 | [pacman_conf](#pacman_conf) | Turn on color, verbose lists, parallel downloads and multilib in pacman.conf | ArchLinux |
 | [project_templates](#project_templates) | Clone the project templates and install mkn | Ubuntu, ArchLinux |
 | [server/ddns](#serverddns) | Install ddclient and keep DNS records pointed at this host | Ubuntu, ArchLinux |
-| [server/docker](#serverdocker) | Move Docker's data folder with daemon.json and restart Docker | Ubuntu |
+| [server/docker](#serverdocker) | Move Docker's data folder with daemon.json, restarting Docker when it changes | Ubuntu |
 | [server/packages](#serverpackages) | Install base server packages | Ubuntu |
 | [server/raid](#serverraid) | Mount the existing mdadm RAID array at /data | Ubuntu |
 | [server/users](#serverusers) | Create the server's service and login users from a list | Ubuntu |
@@ -470,7 +470,7 @@ Depends on: `package_cache`
 
 ## server/docker
 
-Move Docker's data folder with daemon.json and restart Docker
+Move Docker's data folder with daemon.json, restarting Docker when it changes
 
 Depends on: `packages/docker`
 

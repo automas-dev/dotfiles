@@ -8,8 +8,10 @@
     signed_by: https://www.virtualbox.org/download/oracle_vbox_2016.asc
     install_python_debian: true
 
+# Oracle's repo has no 7.0 package for Ubuntu 26.04. Installing 7.2 replaces
+# an installed 7.0.
 - name: Install Virtualbox
   become: true
   ansible.builtin.apt:
     update_cache: true
-    name: virtualbox-7.0
+    name: virtualbox-7.2
