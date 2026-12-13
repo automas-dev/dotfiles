@@ -13,7 +13,7 @@
 | [apps/google_chrome](#appsgoogle_chrome) | Install Google Chrome from Google's .deb | Ubuntu |
 | [apps/inkscape](#appsinkscape) | Install Inkscape | Ubuntu, ArchLinux |
 | [apps/virtualbox](#appsvirtualbox) | Install VirtualBox (Oracle's apt repo on Ubuntu) | Ubuntu, ArchLinux |
-| [apps/vscode](#appsvscode) | Install VS Code from Microsoft's apt repo | Ubuntu |
+| [apps/vscode](#appsvscode) | Install VS Code (Microsoft's apt repo on Ubuntu, Code - OSS on Arch) | Ubuntu, ArchLinux |
 | [apps/webots](#appswebots) | Install the Webots robot simulator | Ubuntu, ArchLinux |
 | [backup/client](#backupclient) | Back up the home folder to the backup server with restic on a timer | Ubuntu, ArchLinux |
 | [backup/server](#backupserver) | Set up the restic backup repository on the server | Ubuntu |
@@ -44,7 +44,7 @@
 | [packages/pipx_uv](#packagespipx_uv) | Install uv (pipx on Ubuntu, pacman on Arch) and its bash completion | Ubuntu, ArchLinux |
 | [packages/pyenv](#packagespyenv) | Install pyenv (git on Ubuntu, pacman on Arch), its plugins and the packages to build Python | Ubuntu, ArchLinux |
 | [packages/python](#packagespython) | Install Python 3, pip and venv | Ubuntu, ArchLinux |
-| [packages/qemu](#packagesqemu) | Install QEMU | Ubuntu |
+| [packages/qemu](#packagesqemu) | Install QEMU | Ubuntu, ArchLinux |
 | [packages/reflector](#packagesreflector) | Install reflector and its mirror list config | ArchLinux |
 | [packages/rust](#packagesrust) | Install rustup with the stable and beta toolchains | Ubuntu, ArchLinux |
 | [packages/wine](#packageswine) | Install wine and winetricks | ArchLinux |
@@ -145,7 +145,7 @@ Depends on: `package_cache`
 
 ## apps/vscode
 
-Install VS Code from Microsoft's apt repo
+Install VS Code (Microsoft's apt repo on Ubuntu, Code - OSS on Arch)
 
 Depends on: `package_cache`
 
