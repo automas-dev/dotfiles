@@ -153,7 +153,7 @@ Depends on: `package_cache`
 
 Install the Webots robot simulator
 
-Depends on: `package_cache`
+Depends on: `package_cache`, `packages/yay`
 
 ## backup/client
 
