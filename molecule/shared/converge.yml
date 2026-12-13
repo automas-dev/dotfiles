@@ -1,0 +1,10 @@
+# The same roles site.yaml runs, without its --limit checks
+- name: Converge
+  hosts: all
+  tasks:
+    - name: Run roles
+      ansible.builtin.include_role:
+        name: "{{ machine_role }}"
+      loop: "{{ machine_roles }}"
+      loop_control:
+        loop_var: machine_role

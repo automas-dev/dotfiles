@@ -208,6 +208,29 @@ This runs yamllint and ansible-lint (production profile). Where a rule has to be
 broken, use a `# noqa: <rule>` comment on that line with a short reason on
 the same line or the line above.
 
+## Testing
+
+The roles are tested in containers with [Molecule](https://ansible.readthedocs.io/projects/molecule/).
+Each scenario runs the roles a machine in its groups gets, runs them again to
+check nothing changes, then checks some commands work:
+
+| Scenario  | Container                | Groups              |
+|-----------|--------------------------|---------------------|
+| `desktop` | Ubuntu 26.04             | `desktops`          |
+| `server`  | Ubuntu 24.04 and 26.04   | `servers`           |
+| `arch`    | Arch Linux               | `desktops`, `arch`  |
+
+```sh
+pip install -r requirements-dev.txt
+molecule test -s desktop
+```
+
+The containers run systemd, so they need Docker with cgroup v2 (any recent
+Linux). Roles a host adds with `roles_extra` aren't tested, and the tests never
+read a vault. GitHub Actions runs all three on every PR and push to main, and
+every Monday so that upstream changes (renamed packages, moved downloads, new
+releases) show up even when nothing here changed.
+
 ## sudo-rs
 
 Ubuntu 25.10 and later use `sudo-rs`, which Ansible can't pass a password to.

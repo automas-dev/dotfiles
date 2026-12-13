@@ -1,0 +1,57 @@
+name: molecule
+
+# Runs every role a machine gets in a container, twice, to check the roles
+# work and a second run changes nothing. The weekly run catches upstream
+# changes (package names, download links, new releases) with no commit here.
+
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+    types:
+      - opened
+      - reopened
+      - synchronize
+
+  schedule:
+    # Mondays at 06:00 UTC
+    - cron: "0 6 * * 1"
+
+  workflow_dispatch:
+
+jobs:
+  molecule:
+    name: Molecule ${{ matrix.scenario }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+
+    strategy:
+      fail-fast: false
+      matrix:
+        scenario:
+          - desktop
+          - server
+          - arch
+
+    steps:
+      - uses: actions/checkout@v6
+
+      # The desktop roles install several GB of apps
+      - name: Free disk space
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+
+      - name: Install Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+
+      - name: Install Dependencies
+        run: pip install -r requirements-dev.txt
+
+      - name: Test
+        run: molecule test -s ${{ matrix.scenario }}
+        env:
+          ANSIBLE_FORCE_COLOR: "1"
+          PY_COLORS: "1"
