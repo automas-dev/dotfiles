@@ -5,10 +5,11 @@
       become: true
       ansible.builtin.package:
         state: present
+        # No pulseaudio-bluetooth: Plasma uses PipeWire, which conflicts
+        # with PulseAudio and handles Bluetooth audio itself.
         name:
           - bluez
           - bluez-utils
-          - pulseaudio-bluetooth
 
     - name: Start Bluetooth Service
       become: true
