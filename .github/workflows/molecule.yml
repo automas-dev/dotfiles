@@ -5,15 +5,8 @@ name: molecule
 # changes (package names, download links, new releases) with no commit here.
 
 on:
-  push:
-    branches:
-      - main
-
-  pull_request:
-    types:
-      - opened
-      - reopened
-      - synchronize
+  # ci.yml calls this on every PR and push to main
+  workflow_call:
 
   schedule:
     # Mondays at 06:00 UTC
@@ -54,6 +47,9 @@ jobs:
         run: molecule test -s ${{ matrix.scenario }}
         env:
           ANSIBLE_FORCE_COLOR: "1"
+          # Docker can take over a minute (the default limit, in seconds) to
+          # delete a container this big
+          DOCKER_TIMEOUT: "600"
           # GitHub's API limits lookups without a token, and runners share IPs
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PY_COLORS: "1"
