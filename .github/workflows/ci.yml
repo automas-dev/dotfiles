@@ -36,6 +36,10 @@ jobs:
       - name: Check ROLES.md is up to date
         run: make docs-check
 
+  molecule:
+    name: Molecule
+    uses: ./.github/workflows/molecule.yml
+
   increment_version:
     name: Increment Version
     uses: automas-dev/reusable-workflows/.github/workflows/increment_version.yml@v1.1
@@ -43,7 +47,21 @@ jobs:
     with:
       dry-run: ${{ github.ref != 'refs/heads/main' || contains(github.event.head_commit.message, 'NO RELEASE') }}
 
-    needs: [lint]
+    needs: [lint, molecule]
 
     permissions:
       contents: write
+
+  # The one job the branch ruleset requires
+  check:
+    runs-on: ubuntu-latest
+    if: always()
+
+    needs: [lint, molecule, increment_version]
+
+    timeout-minutes: 1
+
+    steps:
+      - uses: re-actors/alls-green@release/v1
+        with:
+          jobs: ${{ toJSON(needs) }}
