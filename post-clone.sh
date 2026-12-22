@@ -28,6 +28,12 @@ if is_distro ubuntu; then
     sudo apt-get update
     # sudo apt-get -y upgrade
     sudo apt-get -y install ansible libsecret-tools
+elif is_distro wsl; then
+    echo_green "Detected WSL Ubuntu Distro"
+    sudo apt-get update
+    # sudo apt-get -y upgrade
+    # WSL has no desktop to provide a keyring, so install one for secret-tool
+    sudo apt-get -y install ansible libsecret-tools gnome-keyring dbus-user-session
 elif is_distro archlinux; then
     echo_green "Detected Archlinux Distro"
     # sudo pacman -Syu --noconfirm

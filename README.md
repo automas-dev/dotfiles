@@ -152,6 +152,17 @@ tools/vault-keyring-client --show shared     # print it to copy to another machi
 tools/vault-keyring-client --set shared      # other machines: paste it in
 ```
 
+WSL has no desktop keyring, so `post-clone.sh` installs GNOME Keyring there.
+Run `wsl --shutdown` from Windows once afterwards so the D-Bus session starts.
+The keyring asks for its password in a window. If no window can open, unlock it
+in the terminal after each WSL start, before running `./setup` (the first time,
+this sets the keyring's password):
+
+```sh
+read -rsp 'Keyring password: ' p && printf %s "$p" |
+  gnome-keyring-daemon --replace --unlock --components=secrets; unset p
+```
+
 Create and edit vaults with `tools/vault`, which is `ansible-vault` with the
 passwords from the keyring. `tools/vault new <folder>` picks the vault id from
 the folder, adds a `CHANGE_ME` placeholder for every `vault_*` variable that

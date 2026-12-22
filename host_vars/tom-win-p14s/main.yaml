@@ -1,0 +1,22 @@
+# Desktop. Add roles with roles_extra, drop them with roles_skip.
+roles_extra: []
+
+desktop_environment: windows
+
+# Example: uncomment to drop roles that the desktops group adds.
+roles_skip:
+  - packages/docker
+  - packages/qemu
+  - apps/bambu_studio
+  - apps/blender
+  - apps/godot
+  - apps/google_chrome
+  - apps/inkscape
+  - apps/virtualbox
+  - apps/vscode
+  - apps/webots
+  - project_templates
+
+# The sudo password is set in vault.yaml next to this file, when there is one:
+#   ansible_become_pass: "{{ vault_ansible_become_pass }}"
+# Without a vault, pass -K to ./setup.
