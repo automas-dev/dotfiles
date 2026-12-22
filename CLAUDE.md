@@ -64,9 +64,12 @@ molecule test -s desktop         # container test: desktop, server or arch
 ```
 
 Never run a playbook against a real machine to test a change. Use
-`--syntax-check`, `--check`, or a container. CI runs vault-check, lint and
-docs-check; run all three before pushing. The molecule workflow runs the three
-scenarios on every PR and push to main, and weekly to catch upstream changes.
+`--syntax-check`, `--check`, or a container. The `ci` workflow runs on every PR
+and push to main. Its `lint` job runs vault-check, lint and docs-check; run all
+three before pushing. Its `molecule` job calls the `molecule` workflow, which
+runs the three scenarios and also runs on its own weekly to catch upstream
+changes. Its `check` job is the one the branch ruleset requires: it passes only
+when `increment_version` (which needs `lint`) and `molecule` both succeeded.
 A role must pass in a container: a second run reports no changes. When a role
 adds a main command, add it to `role_commands` in `molecule/shared/verify.yml`.
 

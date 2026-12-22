@@ -36,6 +36,10 @@ jobs:
       - name: Check ROLES.md is up to date
         run: make docs-check
 
+  molecule:
+    name: Molecule
+    uses: ./.github/workflows/molecule.yml
+
   increment_version:
     name: Increment Version
     uses: automas-dev/reusable-workflows/.github/workflows/increment_version.yml@v1.1
@@ -47,3 +51,21 @@ jobs:
 
     permissions:
       contents: write
+
+  # The one job the branch ruleset requires. GitHub counts a skipped required
+  # check as passed, so this always runs and fails unless every job succeeded.
+  check:
+    name: Check
+    runs-on: ubuntu-latest
+    if: always()
+    needs: [increment_version, molecule]
+
+    steps:
+      - name: Check every job succeeded
+        run: |
+          echo "increment_version: $INCREMENT_VERSION"
+          echo "molecule: $MOLECULE"
+          [ "$INCREMENT_VERSION" = success ] && [ "$MOLECULE" = success ]
+        env:
+          INCREMENT_VERSION: ${{ needs.increment_version.result }}
+          MOLECULE: ${{ needs.molecule.result }}

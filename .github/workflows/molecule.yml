@@ -5,15 +5,8 @@ name: molecule
 # changes (package names, download links, new releases) with no commit here.
 
 on:
-  push:
-    branches:
-      - main
-
-  pull_request:
-    types:
-      - opened
-      - reopened
-      - synchronize
+  # ci.yml calls this on every PR and push to main
+  workflow_call:
 
   schedule:
     # Mondays at 06:00 UTC
