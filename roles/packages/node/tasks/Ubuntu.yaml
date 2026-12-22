@@ -5,6 +5,10 @@
     mode: "0700"
     owner: "{{ ansible_facts['user_id'] }}"
     group: "{{ ansible_facts['user_id'] }}"
+  register: nvm_installer_download
+  until: nvm_installer_download is succeeded
+  retries: 3
+  delay: 30
 
 - name: Install NVM
   ansible.builtin.shell: "{{ nvm_installer_script }}"

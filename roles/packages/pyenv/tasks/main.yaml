@@ -21,6 +21,10 @@
     dest: "{{ pyenv_root }}/plugins/{{ item }}"
     version: master
     update: false
+  register: pyenv_plugins_clone
+  until: pyenv_plugins_clone is succeeded
+  retries: 3
+  delay: 30
   loop: "{{ pyenv_plugins }}"
 
 # pyenv is only set up in shells that run this. The PATH line is only for the

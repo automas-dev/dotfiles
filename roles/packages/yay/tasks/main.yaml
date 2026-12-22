@@ -13,6 +13,10 @@
         repo: "{{ yay_aur_url }}"
         dest: "{{ yay_build_path }}"
         version: master
+      register: yay_clone
+      until: yay_clone is succeeded
+      retries: 3
+      delay: 30
 
     - name: Build Yay AUR
       ansible.builtin.command: makepkg -si --noconfirm

@@ -7,6 +7,10 @@
     components: contrib
     signed_by: https://www.virtualbox.org/download/oracle_vbox_2016.asc
     install_python_debian: true
+  register: virtualbox_repo
+  until: virtualbox_repo is succeeded
+  retries: 3
+  delay: 30
 
 # Oracle's repo has no 7.0 package for Ubuntu 26.04. Installing 7.2 replaces
 # an installed 7.0.
