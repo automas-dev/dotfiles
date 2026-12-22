@@ -9,6 +9,10 @@
     version: main
     # Clone once, then leave the config alone so local changes are kept
     update: false
+  register: neovim_config_clone
+  until: neovim_config_clone is succeeded
+  retries: 3
+  delay: 30
   tags:
     - user_config
 

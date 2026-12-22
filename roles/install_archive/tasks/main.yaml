@@ -77,6 +77,10 @@
         dest: "{{ install_archive_file }}"
         checksum: "{{ install_archive_checksum }}"
         mode: "0644"
+      register: install_archive_download
+      until: install_archive_download is succeeded
+      retries: 3
+      delay: 30
 
     - name: Extract {{ install_archive_name ~ ' ' ~ install_archive_version }}
       ansible.builtin.unarchive:

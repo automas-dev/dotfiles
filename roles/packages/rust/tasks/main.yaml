@@ -4,6 +4,10 @@
     dest: /tmp/sh.rustup.rs
     mode: "0755"
     force: true
+  register: rust_installer_download
+  until: rust_installer_download is succeeded
+  retries: 3
+  delay: 30
 
 - name: Install rustup
   ansible.builtin.command: /tmp/sh.rustup.rs -y

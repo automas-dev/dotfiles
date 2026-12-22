@@ -3,6 +3,10 @@
     repo: "{{ project_templates_git_url }}"
     dest: "{{ ansible_facts['env']['HOME'] }}/.templates"
     version: main
+  register: project_templates_clone
+  until: project_templates_clone is succeeded
+  retries: 3
+  delay: 30
 
 - name: Install mkn
   ansible.builtin.copy:
