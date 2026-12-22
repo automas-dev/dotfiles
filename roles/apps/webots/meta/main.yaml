@@ -8,3 +8,4 @@ galaxy_info:
     - name: ArchLinux
 dependencies:
   - role: package_cache
+  - role: packages/yay

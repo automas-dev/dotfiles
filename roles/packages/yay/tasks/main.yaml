@@ -1,6 +1,13 @@
 - name: Install Yay
   when: ansible_facts["distribution"] == "Archlinux"
   block:
+    # makepkg needs fakeroot, debugedit and a compiler, all in base-devel
+    - name: Install build tools
+      become: true
+      ansible.builtin.package:
+        name: base-devel
+        state: present
+
     - name: Clone Yay AUR
       ansible.builtin.git:
         repo: "{{ yay_aur_url }}"

@@ -1,7 +1,10 @@
+# The DKMS modules build for whichever kernel is installed. The prebuilt
+# virtualbox-host-modules-arch package is not always in the main repos.
 - name: Install VirtualBox
   become: true
   ansible.builtin.package:
     state: present
     name:
       - virtualbox
-      - virtualbox-host-modules-arch
+      - virtualbox-host-dkms
+      - linux-headers

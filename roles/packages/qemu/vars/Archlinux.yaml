@@ -1,0 +1,2 @@
+# QEMU with the emulators and UI a desktop needs
+qemu_package: qemu-desktop

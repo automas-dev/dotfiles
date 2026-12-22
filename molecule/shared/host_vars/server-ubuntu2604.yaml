@@ -1,0 +1,2 @@
+# The roles set up the user running them, so run as a normal user
+ansible_user: tester

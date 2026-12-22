@@ -1,5 +1,8 @@
-# Tools for linting and docs: pip install -r requirements-dev.txt
+# Tools for linting, docs and tests: pip install -r requirements-dev.txt
 ansible
 ansible-lint
 yamllint
 pyyaml
+# Container tests: molecule test -s <scenario>
+molecule
+molecule-plugins[docker]

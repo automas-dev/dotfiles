@@ -13,7 +13,7 @@
 | [apps/google_chrome](#appsgoogle_chrome) | Install Google Chrome from Google's .deb | Ubuntu |
 | [apps/inkscape](#appsinkscape) | Install Inkscape | Ubuntu, ArchLinux |
 | [apps/virtualbox](#appsvirtualbox) | Install VirtualBox (Oracle's apt repo on Ubuntu) | Ubuntu, ArchLinux |
-| [apps/vscode](#appsvscode) | Install VS Code from Microsoft's apt repo | Ubuntu |
+| [apps/vscode](#appsvscode) | Install VS Code (Microsoft's apt repo on Ubuntu, Code - OSS on Arch) | Ubuntu, ArchLinux |
 | [apps/webots](#appswebots) | Install the Webots robot simulator | Ubuntu, ArchLinux |
 | [backup/client](#backupclient) | Back up the home folder to the backup server with restic on a timer | Ubuntu, ArchLinux |
 | [backup/server](#backupserver) | Set up the restic backup repository on the server | Ubuntu |
@@ -44,7 +44,7 @@
 | [packages/pipx_uv](#packagespipx_uv) | Install uv (pipx on Ubuntu, pacman on Arch) and its bash completion | Ubuntu, ArchLinux |
 | [packages/pyenv](#packagespyenv) | Install pyenv (git on Ubuntu, pacman on Arch), its plugins and the packages to build Python | Ubuntu, ArchLinux |
 | [packages/python](#packagespython) | Install Python 3, pip and venv | Ubuntu, ArchLinux |
-| [packages/qemu](#packagesqemu) | Install QEMU | Ubuntu |
+| [packages/qemu](#packagesqemu) | Install QEMU | Ubuntu, ArchLinux |
 | [packages/reflector](#packagesreflector) | Install reflector and its mirror list config | ArchLinux |
 | [packages/rust](#packagesrust) | Install rustup with the stable and beta toolchains | Ubuntu, ArchLinux |
 | [packages/wine](#packageswine) | Install wine and winetricks | ArchLinux |
@@ -53,7 +53,7 @@
 | [pacman_conf](#pacman_conf) | Turn on color, verbose lists, parallel downloads and multilib in pacman.conf | ArchLinux |
 | [project_templates](#project_templates) | Clone the project templates and install mkn | Ubuntu, ArchLinux |
 | [server/ddns](#serverddns) | Install ddclient and keep DNS records pointed at this host | Ubuntu, ArchLinux |
-| [server/docker](#serverdocker) | Move Docker's data folder with daemon.json and restart Docker | Ubuntu |
+| [server/docker](#serverdocker) | Move Docker's data folder with daemon.json, restarting Docker when it changes | Ubuntu |
 | [server/packages](#serverpackages) | Install base server packages | Ubuntu |
 | [server/raid](#serverraid) | Mount the existing mdadm RAID array at /data | Ubuntu |
 | [server/users](#serverusers) | Create the server's service and login users from a list | Ubuntu |
@@ -94,6 +94,7 @@ Depends on: `package_cache`
 | --- | --- | --- | --- | --- |
 | `bambu_studio_version` | str | no | `` | Release tag without the v, e.g. 02.09.02.65. Empty for the latest. |
 | `bambu_studio_asset_pattern` | str | no | `ubuntu24\.04.*\.AppImage$` | Regex for the AppImage's file name in the release |
+| `bambu_studio_github_token` | str | no | `{{ lookup('ansible.builtin.env', 'GITHUB_TOKEN') }}` | GitHub token for the release lookup, which raises the limit of 60 lookups an hour. Defaults to the GITHUB_TOKEN environment variable. Never put a token in a vars file. |
 
 ## apps/blender
 
@@ -145,7 +146,7 @@ Depends on: `package_cache`
 
 ## apps/vscode
 
-Install VS Code from Microsoft's apt repo
+Install VS Code (Microsoft's apt repo on Ubuntu, Code - OSS on Arch)
 
 Depends on: `package_cache`
 
@@ -153,7 +154,7 @@ Depends on: `package_cache`
 
 Install the Webots robot simulator
 
-Depends on: `package_cache`
+Depends on: `package_cache`, `packages/yay`
 
 ## backup/client
 
@@ -470,7 +471,7 @@ Depends on: `package_cache`
 
 ## server/docker
 
-Move Docker's data folder with daemon.json and restart Docker
+Move Docker's data folder with daemon.json, restarting Docker when it changes
 
 Depends on: `packages/docker`
 

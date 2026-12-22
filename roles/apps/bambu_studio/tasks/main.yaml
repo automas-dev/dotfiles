@@ -8,14 +8,19 @@
     state: present
     name: "{{ bambu_studio_packages }}"
 
-# The AppImage name has a build timestamp, so read it from the release
+# The AppImage name has a build timestamp, so read it from the release.
+# A token raises GitHub's limit of 60 lookups an hour; no_log keeps it out
+# of the output.
 - name: Look up the Bambu Studio release
   ansible.builtin.uri:
     url: "{{ bambu_studio_release_url }}"
-    headers:
-      Accept: application/vnd.github+json
+    headers: >-
+      {{ {'Accept': 'application/vnd.github+json'}
+         | combine({'Authorization': 'Bearer ' ~ bambu_studio_github_token}
+                   if bambu_studio_github_token else {}) }}
     return_content: true
   register: bambu_studio_lookup
+  no_log: "{{ bambu_studio_github_token | length > 0 }}"
 
 - name: Read the release
   ansible.builtin.set_fact:

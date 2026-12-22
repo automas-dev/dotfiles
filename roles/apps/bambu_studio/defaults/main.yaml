@@ -3,3 +3,6 @@
 bambu_studio_version: ""
 # Which AppImage in the release to install
 bambu_studio_asset_pattern: 'ubuntu24\.04.*\.AppImage$'
+# GitHub token for the release lookup, from the GITHUB_TOKEN environment
+# variable on the machine running Ansible. Optional.
+bambu_studio_github_token: "{{ lookup('ansible.builtin.env', 'GITHUB_TOKEN') }}"

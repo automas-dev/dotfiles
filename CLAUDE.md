@@ -41,6 +41,11 @@ file is the rules for changing the repo.
   `gen_roles_md.py`.
 - `files/scripts/`: personal scripts, kept as they are for now. Don't delete
   them.
+- `molecule/`: container tests. Scenarios `desktop` (Ubuntu 26.04),
+  `server` (Ubuntu 24.04 and 26.04) and `arch` run each group's
+  `machine_roles` twice and check a few commands. `molecule/shared/` holds
+  the shared playbooks, the image and links to each group's `main.yaml`
+  (never a vault).
 - `os/`: Arch Linux base install scripts. `post-clone.sh` installs Ansible
   and the git hooks.
 
@@ -52,6 +57,7 @@ make lint          # yamllint + ansible-lint (production profile)
 make docs          # regenerate ROLES.md; commit it with the role change
 make docs-check    # CI: fails if ROLES.md is stale
 make vault-check   # CI and pre-commit: fails if a vault.yaml isn't encrypted
+molecule test -s desktop         # container test: desktop, server or arch
 ./setup --roles [host]           # list the roles a machine gets
 ./setup [host] --check --diff    # dry run
 ./setup --tags update            # update packages, flatpaks and snaps
@@ -59,7 +65,10 @@ make vault-check   # CI and pre-commit: fails if a vault.yaml isn't encrypted
 
 Never run a playbook against a real machine to test a change. Use
 `--syntax-check`, `--check`, or a container. CI runs vault-check, lint and
-docs-check; run all three before pushing.
+docs-check; run all three before pushing. The molecule workflow runs the three
+scenarios on every PR and push to main, and weekly to catch upstream changes.
+A role must pass in a container: a second run reports no changes. When a role
+adds a main command, add it to `role_commands` in `molecule/shared/verify.yml`.
 
 ## Adding or changing a role
 

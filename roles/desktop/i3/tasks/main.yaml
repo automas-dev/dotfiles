@@ -1,16 +1,10 @@
-- name: Remove i3-wm
-  become: true
-  ansible.builtin.package:
-    name: i3-wm
-    state: absent
-  changed_when: false
-
 - name: Install Desktop
   become: true
   ansible.builtin.package:
     state: present
     name:
-      - i3-gaps
+      # i3-wm has had gaps built in since 4.22, which replaced i3-gaps
+      - i3-wm
       - i3blocks
       - i3lock
       - i3status
