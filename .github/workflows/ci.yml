@@ -52,20 +52,16 @@ jobs:
     permissions:
       contents: write
 
-  # The one job the branch ruleset requires. GitHub counts a skipped required
-  # check as passed, so this always runs and fails unless every job succeeded.
+  # The one job the branch ruleset requires
   check:
-    name: Check
     runs-on: ubuntu-latest
     if: always()
-    needs: [increment_version, molecule]
+
+    needs: [lint, molecule, increment_version]
+
+    timeout-minutes: 1
 
     steps:
-      - name: Check every job succeeded
-        run: |
-          echo "increment_version: $INCREMENT_VERSION"
-          echo "molecule: $MOLECULE"
-          [ "$INCREMENT_VERSION" = success ] && [ "$MOLECULE" = success ]
-        env:
-          INCREMENT_VERSION: ${{ needs.increment_version.result }}
-          MOLECULE: ${{ needs.molecule.result }}
+      - uses: re-actors/alls-green@release/v1
+        with:
+          jobs: ${{ toJSON(needs) }}
