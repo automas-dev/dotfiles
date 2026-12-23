@@ -9,6 +9,7 @@ roles_skip:
   - packages/qemu
   - apps/bambu_studio
   - apps/blender
+  - apps/claude_desktop
   - apps/godot
   - apps/google_chrome
   - apps/inkscape

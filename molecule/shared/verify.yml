@@ -15,6 +15,7 @@
       packages/pipx_uv: uv --version
       packages/node: node --version
       packages/neovim: nvim --version
+      packages/claude_code: claude --version
       apps/vscode: code --version
       apps/inkscape: inkscape --version
   tasks:
