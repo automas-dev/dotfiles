@@ -27,10 +27,12 @@ roles_desktop:
   - packages/qemu
   - packages/node
   - packages/neovim
+  - packages/claude_code
 
   # Desktop applications
   - apps/bambu_studio
   - apps/blender
+  - apps/claude_desktop
   - apps/godot
   - apps/google_chrome
   - apps/inkscape

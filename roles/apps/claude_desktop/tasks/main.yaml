@@ -1,0 +1,29 @@
+- name: Install Claude Desktop
+  become: true
+  when: ansible_facts["distribution"] == "Ubuntu"
+  block:
+    # Tell the package not to write its own copy of the repo below, which
+    # would conflict with this one.
+    - name: Stop the Claude Desktop package from adding its own apt repo
+      ansible.builtin.copy:
+        content: |
+          CLAUDE_DESKTOP_ADD_REPO="false"
+        dest: /etc/default/claude-desktop
+        owner: root
+        group: root
+        mode: "0644"
+
+    - name: Add Claude Desktop apt repo
+      ansible.builtin.deb822_repository:
+        name: claude-desktop
+        uris: https://downloads.claude.ai/claude-desktop/apt/stable
+        suites: stable
+        components: main
+        architectures: amd64
+        signed_by: https://downloads.claude.ai/claude-desktop/key.asc
+        install_python_debian: true
+
+    - name: Install Claude Desktop
+      ansible.builtin.apt:
+        update_cache: true
+        name: claude-desktop

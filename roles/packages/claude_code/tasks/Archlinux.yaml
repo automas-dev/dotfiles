@@ -1,0 +1,13 @@
+# There is no official Arch package, so use Anthropic's installer. It puts
+# claude in ~/.local/bin, and claude then updates itself.
+- name: Download installer
+  ansible.builtin.get_url:
+    url: https://claude.ai/install.sh
+    dest: /tmp/claude-install.sh
+    mode: "0755"
+    force: true
+
+- name: Install Claude Code
+  ansible.builtin.command: /tmp/claude-install.sh stable
+  args:
+    creates: "{{ ansible_facts['env']['HOME'] }}/.local/bin/claude"
