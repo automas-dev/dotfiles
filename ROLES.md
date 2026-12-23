@@ -37,6 +37,7 @@
 | [packages/bluetooth](#packagesbluetooth) | Install bluez and enable bluetooth | ArchLinux |
 | [packages/docker](#packagesdocker) | Install Docker and add the user to the docker group | Ubuntu, ArchLinux |
 | [packages/git](#packagesgit) | Install git and git-lfs and write ~/.gitconfig | Ubuntu, ArchLinux |
+| [packages/github_cli](#packagesgithub_cli) | Install the GitHub CLI (gh) | Ubuntu, ArchLinux |
 | [packages/neovim](#packagesneovim) | Install neovim and clone the dotfiles-nvim config | Ubuntu, ArchLinux |
 | [packages/node](#packagesnode) | Install Node.js (nvm on Ubuntu, packages on Arch) | Ubuntu, ArchLinux |
 | [packages/pipx](#packagespipx) | Install pipx | Ubuntu, ArchLinux |
@@ -337,6 +338,14 @@ Depends on: `package_cache`
 | --- | --- | --- | --- | --- |
 | `git_user_name` | str | no | `Thomas Harrison` | user.name in ~/.gitconfig |
 | `git_user_email` | str | no | `theharrisoncrafter@gmail.com` | user.email in ~/.gitconfig |
+
+## packages/github_cli
+
+Install the GitHub CLI (gh)
+
+Uses GitHub's apt repo on Ubuntu, so new versions come with system updates. Doesn't sign in; run gh auth login once afterwards.
+
+Depends on: `package_cache`
 
 ## packages/neovim
 

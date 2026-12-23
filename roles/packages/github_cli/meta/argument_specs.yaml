@@ -1,0 +1,6 @@
+argument_specs:
+  main:
+    description:
+      - >-
+        Uses GitHub's apt repo on Ubuntu, so new versions come with system
+        updates. Doesn't sign in; run gh auth login once afterwards.
