@@ -1,3 +1,11 @@
+# GitHub's manual install steps create this file. It lists the same repo with
+# another key path, and apt refuses to run when both exist.
+- name: Remove apt repo file from a manual install
+  become: true
+  ansible.builtin.file:
+    path: /etc/apt/sources.list.d/github-cli.list
+    state: absent
+
 - name: Add GitHub CLI apt repo
   become: true
   ansible.builtin.deb822_repository:
