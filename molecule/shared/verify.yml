@@ -6,6 +6,7 @@
   vars:
     role_commands:
       packages/git: git --version
+      packages/github_cli: gh --version
       packages/docker: docker --version
       packages/python: python3 --version
       packages/pyenv: pyenv --version

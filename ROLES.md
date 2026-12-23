@@ -39,6 +39,7 @@
 | [packages/claude_code](#packagesclaude_code) | Install the Claude Code CLI | Ubuntu, ArchLinux |
 | [packages/docker](#packagesdocker) | Install Docker and add the user to the docker group | Ubuntu, ArchLinux |
 | [packages/git](#packagesgit) | Install git and git-lfs and write ~/.config/git/config | Ubuntu, ArchLinux |
+| [packages/github_cli](#packagesgithub_cli) | Install the GitHub CLI (gh) | Ubuntu, ArchLinux |
 | [packages/neovim](#packagesneovim) | Install neovim and clone the dotfiles-nvim config | Ubuntu, ArchLinux |
 | [packages/node](#packagesnode) | Install Node.js (nvm on Ubuntu, packages on Arch) | Ubuntu, ArchLinux |
 | [packages/pipx](#packagespipx) | Install pipx | Ubuntu, ArchLinux |
@@ -355,6 +356,14 @@ Depends on: `package_cache`
 | --- | --- | --- | --- | --- |
 | `git_user_name` | str | no | `Thomas Harrison` | user.name in ~/.config/git/config |
 | `git_user_email` | str | no | `theharrisoncrafter@gmail.com` | user.email in ~/.config/git/config |
+
+## packages/github_cli
+
+Install the GitHub CLI (gh)
+
+Uses GitHub's apt repo on Ubuntu, so new versions come with system updates. Doesn't sign in; run gh auth login once afterwards. The git config from packages/git then uses that sign-in for GitHub over HTTPS.
+
+Depends on: `package_cache`
 
 ## packages/neovim
 
