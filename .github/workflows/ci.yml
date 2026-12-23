@@ -46,6 +46,9 @@ jobs:
     name: Molecule
     uses: ./.github/workflows/molecule.yml
 
+    # Don't hold the Molecule queue for a commit that fails lint
+    needs: lint
+
   increment_version:
     name: Increment Version
     uses: automas-dev/reusable-workflows/.github/workflows/increment_version.yml@v1.1
