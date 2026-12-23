@@ -1,0 +1,15 @@
+- name: Add Claude Code apt repo
+  become: true
+  ansible.builtin.deb822_repository:
+    name: claude-code
+    uris: https://downloads.claude.ai/claude-code/apt/stable
+    suites: stable
+    components: main
+    signed_by: https://downloads.claude.ai/keys/claude-code.asc
+    install_python_debian: true
+
+- name: Install Claude Code
+  become: true
+  ansible.builtin.apt:
+    update_cache: true
+    name: claude-code

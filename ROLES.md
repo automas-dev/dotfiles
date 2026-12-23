@@ -8,6 +8,7 @@
 | [apps/arduino](#appsarduino) | Install Arduino IDE 2 and arduino-cli | Ubuntu, ArchLinux |
 | [apps/bambu_studio](#appsbambu_studio) | Install the Bambu Studio AppImage into ~/.local/opt with a desktop entry | Ubuntu, ArchLinux |
 | [apps/blender](#appsblender) | Install a Blender release into ~/.local/opt with a desktop entry | Ubuntu, ArchLinux |
+| [apps/claude_desktop](#appsclaude_desktop) | Install the Claude Desktop app (beta) from Anthropic's apt repo | Ubuntu |
 | [apps/gnome_terminal](#appsgnome_terminal) | Install GNOME Terminal | Ubuntu, ArchLinux |
 | [apps/godot](#appsgodot) | Install the Godot editor into ~/.local/opt with a desktop entry | Ubuntu, ArchLinux |
 | [apps/google_chrome](#appsgoogle_chrome) | Install Google Chrome from Google's .deb | Ubuntu |
@@ -35,6 +36,7 @@
 | [packages/bash](#packagesbash) | Install bash and bash-completion | Ubuntu, ArchLinux |
 | [packages/bazel](#packagesbazel) | Install Bazel | Ubuntu, ArchLinux |
 | [packages/bluetooth](#packagesbluetooth) | Install bluez and enable bluetooth | ArchLinux |
+| [packages/claude_code](#packagesclaude_code) | Install the Claude Code CLI | Ubuntu, ArchLinux |
 | [packages/docker](#packagesdocker) | Install Docker and add the user to the docker group | Ubuntu, ArchLinux |
 | [packages/git](#packagesgit) | Install git and git-lfs and write ~/.gitconfig | Ubuntu, ArchLinux |
 | [packages/neovim](#packagesneovim) | Install neovim and clone the dotfiles-nvim config | Ubuntu, ArchLinux |
@@ -105,6 +107,12 @@ x86_64 only. Downloads the release from download.blender.org, checks its SHA256 
 | Input | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
 | `blender_version` | str | no | `5.0.1` | Blender release to install, e.g. 5.0.1 |
+
+## apps/claude_desktop
+
+Install the Claude Desktop app (beta) from Anthropic's apt repo
+
+Depends on: `package_cache`
 
 ## apps/gnome_terminal
 
@@ -316,6 +324,14 @@ Depends on: `package_cache`
 ## packages/bluetooth
 
 Install bluez and enable bluetooth
+
+Depends on: `package_cache`
+
+## packages/claude_code
+
+Install the Claude Code CLI
+
+Follows the stable release channel, about a week behind the latest. Uses Anthropic's apt repo on Ubuntu, so new versions come with system updates. Uses Anthropic's installer on Arch, where claude updates itself.
 
 Depends on: `package_cache`
 

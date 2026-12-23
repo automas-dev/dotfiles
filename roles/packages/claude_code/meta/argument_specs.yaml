@@ -1,0 +1,8 @@
+argument_specs:
+  main:
+    description:
+      - >-
+        Follows the stable release channel, about a week behind the latest.
+        Uses Anthropic's apt repo on Ubuntu, so new versions come with system
+        updates. Uses Anthropic's installer on Arch, where claude updates
+        itself.
