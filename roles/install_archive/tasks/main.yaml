@@ -83,8 +83,6 @@
         dest: "{{ install_archive_file }}"
         checksum: "{{ install_archive_checksum }}"
         mode: "0644"
-      register: install_archive_download
-      until: install_archive_download is succeeded
       retries: 3
       delay: "{{ install_archive_retry_delay }}"
 

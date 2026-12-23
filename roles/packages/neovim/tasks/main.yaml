@@ -9,8 +9,6 @@
     version: main
     # Clone once, then leave the config alone so local changes are kept
     update: false
-  register: neovim_config_clone
-  until: neovim_config_clone is succeeded
   retries: 3
   delay: 30
   tags:
@@ -44,7 +42,7 @@
     argv:
       - "{{ neovim_nvim_bin }}"
       - --headless
-      - "+if empty({{ neovim_missing_plugins }}) | qa | endif"
+      - "+{{ neovim_check_plugins }}"
       - +cquit
   register: neovim_plugin_check
   changed_when: false
@@ -59,8 +57,8 @@
       - 10m
       - "{{ neovim_nvim_bin }}"
       - --headless
-      - "+execute 'PlugUpdate --sync' join(keys({{ neovim_missing_plugins }}))"
-      - "+if empty({{ neovim_missing_plugins }}) | qa | endif"
+      - "+{{ neovim_install_plugins }}"
+      - "+{{ neovim_check_plugins }}"
       - +cquit
   when: neovim_plugin_check.rc | default(0) != 0
   changed_when: true
@@ -76,7 +74,7 @@
     argv:
       - "{{ neovim_nvim_bin }}"
       - --headless
-      - "+if empty({{ neovim_missing_extensions }}) | qa | endif"
+      - "+{{ neovim_check_extensions }}"
       - +cquit
   register: neovim_extension_check
   changed_when: false
@@ -89,8 +87,8 @@
   ansible.builtin.shell: |
     if [ -s "$HOME/.nvm/nvm.sh" ]; then . "$HOME/.nvm/nvm.sh"; fi
     timeout 10m {{ neovim_nvim_bin }} --headless \
-      +{{ ("execute 'CocInstall -sync' join(" ~ neovim_missing_extensions ~ ")") | quote }} \
-      +{{ ("if empty(" ~ neovim_missing_extensions ~ ") | qa | endif") | quote }} \
+      +{{ neovim_install_extensions | quote }} \
+      +{{ neovim_check_extensions | quote }} \
       +cquit
   args:
     executable: /bin/bash

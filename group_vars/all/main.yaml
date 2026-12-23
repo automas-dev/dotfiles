@@ -24,5 +24,12 @@ ansible_become_exe: >-
         and ansible_facts['distribution_major_version'] | default(0) | int >= 25
      else 'sudo' }}
 
+# Environment for every task. Without these, git waits forever on a stalled
+# download and never gets to retry. Give up when it stays under 1000 bytes a
+# second for 60 seconds.
+git_stall_limit:
+  GIT_HTTP_LOW_SPEED_LIMIT: "1000"
+  GIT_HTTP_LOW_SPEED_TIME: "60"
+
 # Shared secrets, from group_vars/all/vault.yaml (vault id: shared)
 restic_password: "{{ vault_restic_password }}"

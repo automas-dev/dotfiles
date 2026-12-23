@@ -2,8 +2,6 @@
   become: true
   ansible.builtin.package:
     deb: "{{ google_chrome_deb }}"
-  register: google_chrome_install
-  until: google_chrome_install is succeeded
   retries: 3
   delay: 30
   when: ansible_facts["distribution"] == "Ubuntu"

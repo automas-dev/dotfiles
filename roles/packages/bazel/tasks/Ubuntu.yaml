@@ -7,8 +7,6 @@
     components: jdk1.8
     signed_by: https://bazel.build/bazel-release.pub.gpg
     install_python_debian: true
-  register: bazel_repo
-  until: bazel_repo is succeeded
   retries: 3
   delay: 30
 

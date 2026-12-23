@@ -1,3 +1,10 @@
+# Not creates, which is checked again before each retry: nvm.sh appears before
+# the installer is done, so a retry would be skipped.
+- name: Check for nvm
+  ansible.builtin.stat:
+    path: "{{ ansible_facts['env']['HOME'] }}/.nvm/nvm.sh"
+  register: nvm_script
+
 - name: Download nvm installer
   ansible.builtin.get_url:
     url: "{{ nvm_installer_url }}"
@@ -5,18 +12,9 @@
     mode: "0700"
     owner: "{{ ansible_facts['user_id'] }}"
     group: "{{ ansible_facts['user_id'] }}"
-  register: nvm_installer_download
-  until: nvm_installer_download is succeeded
+  when: not nvm_script.stat.exists
   retries: 3
   delay: 30
-
-# Checked once here rather than with creates, which is checked again before
-# each retry: the installer makes ~/.nvm before it downloads anything, so a
-# retry would be skipped.
-- name: Check for nvm
-  ansible.builtin.stat:
-    path: "{{ ansible_facts['env']['HOME'] }}/.nvm/nvm.sh"
-  register: nvm_script
 
 - name: Install NVM
   ansible.builtin.command: "timeout 10m {{ nvm_installer_script }}"
@@ -29,12 +27,7 @@
 # A failed install can leave an empty version folder, so look for node itself.
 - name: Install Node
   ansible.builtin.command:
-    argv:
-      - timeout
-      - 10m
-      - bash
-      - -c
-      - "source {{ ansible_facts['env']['HOME'] }}/.nvm/nvm.sh && nvm install -b {{ node_version }}"
+    cmd: timeout 10m bash -c "source {{ ansible_facts['env']['HOME'] }}/.nvm/nvm.sh && nvm install -b {{ node_version }}"
     creates: "{{ ansible_facts['env']['HOME'] }}/.nvm/versions/node/*/bin/node"
   retries: 3
   delay: 30

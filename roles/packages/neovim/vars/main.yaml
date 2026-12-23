@@ -20,3 +20,9 @@ neovim_missing_plugins: >-
   filter(copy(g:plugs), '!isdirectory(v:val.dir)
   || (v:val.branch != "" && readfile(v:val.dir . ".git/HEAD")[0] !=# "ref: refs/heads/" . v:val.branch)')
 neovim_missing_extensions: filter(copy(g:coc_global_extensions), '!isdirectory(coc#util#extension_root() . "/node_modules/" . v:val)')
+
+# Commands for nvim. The checks quit with exit code 0 when nothing is missing.
+neovim_check_plugins: if empty({{ neovim_missing_plugins }}) | qa | endif
+neovim_check_extensions: if empty({{ neovim_missing_extensions }}) | qa | endif
+neovim_install_plugins: execute 'PlugUpdate --sync' join(keys({{ neovim_missing_plugins }}))
+neovim_install_extensions: execute 'CocInstall -sync' join({{ neovim_missing_extensions }})

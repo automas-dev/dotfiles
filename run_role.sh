@@ -31,6 +31,8 @@ export ANSIBLE_RETRY_FILES_ENABLED="False"
 ansible-playbook "$@" /dev/stdin <<PLAYBOOK
 ---
 - hosts: $HOST_PATTERN
+  # Empty with an inventory from outside this repo
+  environment: "{{ git_stall_limit | default({}) }}"
   roles:
     - $ROLE
 PLAYBOOK

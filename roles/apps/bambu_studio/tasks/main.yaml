@@ -22,7 +22,6 @@
                    if bambu_studio_github_token else {}) }}
     return_content: true
   register: bambu_studio_lookup
-  until: bambu_studio_lookup is succeeded
   retries: 3
   delay: 30
   no_log: "{{ bambu_studio_github_token | length > 0 }}"

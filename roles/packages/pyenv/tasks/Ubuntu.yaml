@@ -6,7 +6,5 @@
     dest: "{{ pyenv_root }}"
     version: master
     update: false
-  register: pyenv_clone
-  until: pyenv_clone is succeeded
   retries: 3
   delay: 30

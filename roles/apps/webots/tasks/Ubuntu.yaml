@@ -7,8 +7,6 @@
     suites: binary-amd64/
     signed_by: https://cyberbotics.com/Cyberbotics.asc
     install_python_debian: true
-  register: webots_repo
-  until: webots_repo is succeeded
   retries: 3
   delay: 30
 
