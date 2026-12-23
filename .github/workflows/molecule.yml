@@ -16,6 +16,7 @@ on:
 
 # One run at a time for the whole repo: main, PRs and the weekly run share this
 # group. Without queue: max, a new run would cancel the one already waiting.
+# ci.yml cancels a PR's older run when a newer commit is pushed.
 concurrency:
   group: molecule
   queue: max
