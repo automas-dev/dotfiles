@@ -3,6 +3,8 @@
   ansible.builtin.package:
     state: present
     name: restic
+  retries: 3
+  delay: 30
 
 - name: Create user systemd folder
   ansible.builtin.file:
@@ -62,6 +64,8 @@
       - StrictHostKeyChecking=accept-new
       - -o
       - ConnectTimeout=10
+      - -o
+      - ConnectionAttempts=3
       - "{{ backups_user }}@{{ backups_host }}"
       - "true"
   register: backup_ssh_check

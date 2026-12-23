@@ -7,3 +7,5 @@
   ansible.builtin.package:
     state: present
     name: "{{ python_packages }}"
+  retries: 3
+  delay: 30

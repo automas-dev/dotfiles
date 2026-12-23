@@ -9,9 +9,13 @@
       - i3lock
       - i3status
       - ttf-dejavu
+  retries: 3
+  delay: 30
 
 - name: Install Apps
   become: true
   ansible.builtin.package:
     name: dmenu
     state: present
+  retries: 3
+  delay: 30

@@ -3,3 +3,5 @@
   ansible.builtin.package:
     state: present
     name: "{{ ansible_packages }}"
+  retries: 3
+  delay: 30

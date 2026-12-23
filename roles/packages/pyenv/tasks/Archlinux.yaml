@@ -3,3 +3,5 @@
   ansible.builtin.package:
     name: pyenv
     state: present
+  retries: 3
+  delay: 30

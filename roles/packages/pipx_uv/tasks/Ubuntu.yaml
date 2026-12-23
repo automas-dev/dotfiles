@@ -4,6 +4,8 @@
     # pipx 1.3+ keeps venvs in ~/.local/share/pipx and older versions in
     # ~/.local/pipx, but both link the command into ~/.local/bin
     creates: "{{ ansible_facts['env']['HOME'] }}/.local/bin/uv"
+  retries: 3
+  delay: 30
 
 - name: Set the uv folder
   ansible.builtin.set_fact:

@@ -4,6 +4,7 @@
 
 - name: Set up machine
   hosts: all
+  environment: "{{ git_stall_limit }}"
   pre_tasks:
     # Desktops use a local connection, so without --limit every desktop
     # in the inventory would be "set up" on this one machine.

@@ -3,3 +3,5 @@
   ansible.builtin.package:
     state: present
     name: bazel
+  retries: 3
+  delay: 30

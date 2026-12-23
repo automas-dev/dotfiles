@@ -14,6 +14,8 @@
 - name: Update flatpaks
   become: true
   ansible.builtin.command: flatpak update --noninteractive
+  retries: 3
+  delay: 30
   when: flatpak_bin.stat.exists
   register: flatpak_update
   changed_when: "'Nothing to do' not in flatpak_update.stdout"

@@ -3,6 +3,8 @@
   ansible.builtin.package:
     state: present
     name: reflector
+  retries: 3
+  delay: 30
   when: ansible_facts["distribution"] == "Archlinux"
 
 # The file reflector.service reads its options from

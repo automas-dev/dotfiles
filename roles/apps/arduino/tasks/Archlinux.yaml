@@ -7,3 +7,5 @@
       # cores itself, so arduino-avr-core is not needed.
       - arduino-ide
       - arduino-cli
+  retries: 3
+  delay: 30

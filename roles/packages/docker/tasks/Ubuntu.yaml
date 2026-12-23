@@ -14,8 +14,6 @@
     components: stable
     signed_by: https://download.docker.com/linux/ubuntu/gpg
     install_python_debian: true
-  register: docker_repo
-  until: docker_repo is succeeded
   retries: 3
   delay: 30
 
@@ -28,3 +26,5 @@
       - docker-ce-cli
       - containerd.io
       - docker-compose-plugin
+  retries: 3
+  delay: 30

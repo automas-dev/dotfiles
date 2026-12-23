@@ -3,4 +3,6 @@
   community.general.pacman:
     update_cache: true
     upgrade: true
+  retries: 3
+  delay: 30
   tags: [update, never]

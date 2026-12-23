@@ -18,8 +18,6 @@
     architectures: amd64
     signed_by: https://packages.microsoft.com/keys/microsoft.asc
     install_python_debian: true
-  register: vscode_repo
-  until: vscode_repo is succeeded
   retries: 3
   delay: 30
 
@@ -28,3 +26,5 @@
   ansible.builtin.apt:
     update_cache: true
     name: code
+  retries: 3
+  delay: 30

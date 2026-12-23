@@ -3,6 +3,8 @@
   ansible.builtin.package:
     name: uv
     state: present
+  retries: 3
+  delay: 30
 
 # Only the pacman copy should be on PATH
 - name: List pipx packages

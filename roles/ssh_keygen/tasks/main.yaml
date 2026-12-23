@@ -7,6 +7,8 @@
   ansible.builtin.package:
     name: "{{ ssh_keygen_package }}"
     state: present
+  retries: 3
+  delay: 30
 
 - name: Generate SSH Key
   ansible.builtin.user:

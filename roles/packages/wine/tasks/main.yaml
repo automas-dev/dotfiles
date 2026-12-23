@@ -6,3 +6,5 @@
       - wine
       - wine-mono
       - winetricks
+  retries: 3
+  delay: 30

@@ -7,9 +7,13 @@
     components: main
     signed_by: https://downloads.claude.ai/keys/claude-code.asc
     install_python_debian: true
+  retries: 3
+  delay: 30
 
 - name: Install Claude Code
   become: true
   ansible.builtin.apt:
     update_cache: true
     name: claude-code
+  retries: 3
+  delay: 30

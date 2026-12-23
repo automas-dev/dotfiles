@@ -7,8 +7,6 @@
     components: contrib
     signed_by: https://www.virtualbox.org/download/oracle_vbox_2016.asc
     install_python_debian: true
-  register: virtualbox_repo
-  until: virtualbox_repo is succeeded
   retries: 3
   delay: "{{ virtualbox_retry_delay }}"
 
@@ -19,3 +17,5 @@
   ansible.builtin.apt:
     update_cache: true
     name: virtualbox-7.2
+  retries: 3
+  delay: 30

@@ -1,25 +1,37 @@
+# Not creates, which is checked again before each retry: rustup appears before
+# the installer is done, so a retry would be skipped.
+- name: Check for rustup
+  ansible.builtin.stat:
+    path: "{{ ansible_facts['env']['HOME'] }}/.cargo/bin/rustup"
+  register: rustup_bin
+
 - name: Download installer
   ansible.builtin.get_url:
     url: https://sh.rustup.rs
     dest: /tmp/sh.rustup.rs
     mode: "0755"
     force: true
-  register: rust_installer_download
-  until: rust_installer_download is succeeded
+  when: not rustup_bin.stat.exists
   retries: 3
   delay: 30
 
 - name: Install rustup
   ansible.builtin.command: /tmp/sh.rustup.rs -y
-  args:
-    creates: "{{ ansible_facts['env']['HOME'] }}/.cargo/env"
+  when: not rustup_bin.stat.exists
+  changed_when: true
+  retries: 3
+  delay: 30
 
 - name: Install stable toolchain
   ansible.builtin.command: "{{ ansible_facts['env']['HOME'] }}/.cargo/bin/rustup toolchain install stable"
   args:
     creates: "{{ ansible_facts['env']['HOME'] }}/.rustup/toolchains/stable-*"
+  retries: 3
+  delay: 30
 
 - name: Install beta toolchain
   ansible.builtin.command: "{{ ansible_facts['env']['HOME'] }}/.cargo/bin/rustup toolchain install beta"
   args:
     creates: "{{ ansible_facts['env']['HOME'] }}/.rustup/toolchains/beta-*"
+  retries: 3
+  delay: 30

@@ -1,6 +1,7 @@
 # The same roles site.yaml runs, without its --limit checks
 - name: Converge
   hosts: all
+  environment: "{{ git_stall_limit }}"
   tasks:
     - name: Run roles
       ansible.builtin.include_role:

@@ -3,9 +3,13 @@
   ansible.builtin.package:
     name: bash
     state: present
+  retries: 3
+  delay: 30
 
 - name: Install bash tab completion
   become: true
   ansible.builtin.package:
     name: bash-completion
     state: present
+  retries: 3
+  delay: 30
