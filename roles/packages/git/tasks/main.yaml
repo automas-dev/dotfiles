@@ -6,11 +6,39 @@
       - git
       - git-lfs
 
-- name: Install gitconfig
-  ansible.builtin.template:
-    src: gitconfig.j2
-    dest: "{{ ansible_facts['env']['HOME'] }}/.gitconfig"
-    backup: true
-    mode: "0644"
+- name: Set up git config
   tags:
     - user_config
+  block:
+    - name: Check for ~/.config/git/config
+      ansible.builtin.stat:
+        path: "{{ ansible_facts['env']['HOME'] }}/.config/git/config"
+      register: git_managed_config
+
+    # This role used to write its settings to ~/.gitconfig. Git reads that file
+    # last, so old settings left there would override the ones below. The first
+    # run therefore backs it up and starts a new one. Later runs only create it
+    # if it's missing, because without it git config --global would write to
+    # ~/.config/git/config.
+    - name: Create ~/.gitconfig for local settings
+      ansible.builtin.copy:
+        content: |
+          # Git settings for this machine only. These override ~/.config/git/config,
+          # which Ansible manages.
+        dest: "{{ ansible_facts['env']['HOME'] }}/.gitconfig"
+        backup: true
+        force: "{{ not git_managed_config.stat.exists }}"
+        mode: "0644"
+
+    - name: Create git config folder
+      ansible.builtin.file:
+        path: "{{ ansible_facts['env']['HOME'] }}/.config/git"
+        state: directory
+        mode: "0755"
+
+    - name: Install git config
+      ansible.builtin.template:
+        src: gitconfig.j2
+        dest: "{{ ansible_facts['env']['HOME'] }}/.config/git/config"
+        backup: true
+        mode: "0644"

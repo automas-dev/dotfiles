@@ -1,9 +1,17 @@
 argument_specs:
   main:
+    description:
+      - >-
+        Settings for one machine go in ~/.gitconfig, which overrides
+        ~/.config/git/config. git config --global and gh write there too, and
+        the role leaves it alone. The one exception is the first run, which
+        backs up an existing ~/.gitconfig beside the original and starts a new
+        one, because older versions of this role wrote their settings there.
+        Copy any lines you added back from the backup.
     options:
       git_user_name:
         type: str
-        description: user.name in ~/.gitconfig
+        description: user.name in ~/.config/git/config
       git_user_email:
         type: str
-        description: user.email in ~/.gitconfig
+        description: user.email in ~/.config/git/config

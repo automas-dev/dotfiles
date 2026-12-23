@@ -1,3 +1,5 @@
+# Managed by Ansible (packages/git). Put local settings in ~/.gitconfig.
+
 [color]
 	diff = auto
 	status = auto
@@ -13,14 +15,6 @@
 
 [credential]
 	helper = cache
-
-# Use the GitHub CLI's sign-in for GitHub over HTTPS when gh is installed.
-# This does the job of gh auth setup-git, so there's no need to run that.
-[credential "https://github.com"]
-	helper = !command -v gh >/dev/null && gh auth git-credential
-
-[credential "https://gist.github.com"]
-	helper = !command -v gh >/dev/null && gh auth git-credential
 
 [push]
 	default = simple
