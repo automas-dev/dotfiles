@@ -2,6 +2,8 @@
   become: true
   # noqa: command-instead-of-module - the apt module has no --fix-broken option
   ansible.builtin.command: apt-get install --fix-broken --yes
+  retries: 3
+  delay: 30
   register: apt_fix
   changed_when: "'0 upgraded, 0 newly installed, 0 to remove' not in apt_fix.stdout"
   tags: [update, never]
@@ -12,6 +14,8 @@
     update_cache: true
     upgrade: "yes"
     autoremove: true
+  retries: 3
+  delay: 30
   tags: [update, never]
 
 - name: Check for snapd
@@ -23,6 +27,8 @@
 - name: Refresh snaps
   become: true
   ansible.builtin.command: snap refresh
+  retries: 3
+  delay: 30
   when: snap_bin.stat.exists
   register: snap_refresh
   changed_when: "'All snaps up to date' not in snap_refresh.stdout + snap_refresh.stderr"

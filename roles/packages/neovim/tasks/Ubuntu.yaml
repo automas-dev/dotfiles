@@ -3,12 +3,16 @@
   ansible.builtin.package:
     state: present
     name: vim
+  retries: 3
+  delay: 30
 
 - name: Install vim-gtk for clipboard support
   become: true
   ansible.builtin.package:
     state: present
     name: vim-gtk3
+  retries: 3
+  delay: 30
   tags:
     - desktop
     - vim-clipboard
@@ -18,6 +22,8 @@
   ansible.builtin.package:
     name: neovim
     state: present
+  retries: 3
+  delay: 30
   when: neovim_use_apt
 
 - name: Remove old neovim symlinks from ~/.local

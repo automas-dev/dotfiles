@@ -28,3 +28,5 @@
       - docker-ce-cli
       - containerd.io
       - docker-compose-plugin
+  retries: 3
+  delay: 30

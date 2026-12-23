@@ -3,12 +3,16 @@
   ansible.builtin.package:
     name: plasma
     state: present
+  retries: 3
+  delay: 30
 
 - name: Install Apps
   become: true
   ansible.builtin.package:
     name: kde-applications
     state: present
+  retries: 3
+  delay: 30
 
 - name: Enable SDDM
   become: true

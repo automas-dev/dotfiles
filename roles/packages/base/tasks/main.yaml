@@ -7,10 +7,14 @@
   ansible.builtin.package:
     state: present
     name: "{{ base_packages + base_os_packages }}"
+  retries: 3
+  delay: 30
 
 - name: Install extra packages
   become: true
   ansible.builtin.package:
     state: present
     name: "{{ base_extra_packages + base_os_extra_packages }}"
+  retries: 3
+  delay: 30
   tags: extra

@@ -31,6 +31,10 @@
           - PasswordAuthentication=no
           - -o
           - KbdInteractiveAuthentication=no
+          - -o
+          - ConnectTimeout=10
+          - -o
+          - ConnectionAttempts=3
           - -p
           - "{{ ansible_port | default(22) }}"
           - "{{ ansible_facts['user_id'] }}@{{ ansible_host | default(inventory_hostname) }}"

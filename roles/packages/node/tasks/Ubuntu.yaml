@@ -10,17 +10,33 @@
   retries: 3
   delay: 30
 
-- name: Install NVM
-  ansible.builtin.shell: "{{ nvm_installer_script }}"
-  args:
-    executable: /bin/bash
-    creates: "{{ ansible_facts['env']['HOME'] }}/.nvm"
+# Checked once here rather than with creates, which is checked again before
+# each retry: the installer makes ~/.nvm before it downloads anything, so a
+# retry would be skipped.
+- name: Check for nvm
+  ansible.builtin.stat:
+    path: "{{ ansible_facts['env']['HOME'] }}/.nvm/nvm.sh"
+  register: nvm_script
 
+- name: Install NVM
+  ansible.builtin.command: "timeout 10m {{ nvm_installer_script }}"
+  when: not nvm_script.stat.exists
+  changed_when: true
+  retries: 3
+  delay: 30
+
+# -b stops nvm from compiling Node, which is slow, when the download fails
 - name: Install Node
-  ansible.builtin.shell: "source {{ ansible_facts['env']['HOME'] }}/.nvm/nvm.sh && nvm install {{ node_version }}"
-  args:
-    executable: /bin/bash
+  ansible.builtin.command:
+    argv:
+      - timeout
+      - 10m
+      - bash
+      - -c
+      - "source {{ ansible_facts['env']['HOME'] }}/.nvm/nvm.sh && nvm install -b {{ node_version }}"
     creates: "{{ ansible_facts['env']['HOME'] }}/.nvm/versions/node"
+  retries: 3
+  delay: 30
 
 - name: Set Default Version
   ansible.builtin.shell: "source {{ ansible_facts['env']['HOME'] }}/.nvm/nvm.sh && nvm alias default {{ node_version }}"

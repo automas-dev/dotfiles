@@ -5,3 +5,5 @@
     name:
       - xorg
       - xorg-xinit
+  retries: 3
+  delay: 30

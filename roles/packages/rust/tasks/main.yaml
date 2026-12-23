@@ -9,17 +9,25 @@
   retries: 3
   delay: 30
 
+# rustup writes ~/.cargo/env before it downloads the toolchain, so check for
+# the toolchain. Otherwise a retry would be skipped.
 - name: Install rustup
   ansible.builtin.command: /tmp/sh.rustup.rs -y
   args:
-    creates: "{{ ansible_facts['env']['HOME'] }}/.cargo/env"
+    creates: "{{ ansible_facts['env']['HOME'] }}/.rustup/toolchains/stable-*"
+  retries: 3
+  delay: 30
 
 - name: Install stable toolchain
   ansible.builtin.command: "{{ ansible_facts['env']['HOME'] }}/.cargo/bin/rustup toolchain install stable"
   args:
     creates: "{{ ansible_facts['env']['HOME'] }}/.rustup/toolchains/stable-*"
+  retries: 3
+  delay: 30
 
 - name: Install beta toolchain
   ansible.builtin.command: "{{ ansible_facts['env']['HOME'] }}/.cargo/bin/rustup toolchain install beta"
   args:
     creates: "{{ ansible_facts['env']['HOME'] }}/.rustup/toolchains/beta-*"
+  retries: 3
+  delay: 30

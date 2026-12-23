@@ -29,8 +29,12 @@
         architectures: amd64
         signed_by: https://downloads.claude.ai/claude-desktop/key.asc
         install_python_debian: true
+      retries: 3
+      delay: 30
 
     - name: Install Claude Desktop
       ansible.builtin.apt:
         update_cache: true
         name: claude-desktop
+      retries: 3
+      delay: 30

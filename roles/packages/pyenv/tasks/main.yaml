@@ -7,6 +7,8 @@
   ansible.builtin.package:
     state: present
     name: "{{ pyenv_build_packages }}"
+  retries: 3
+  delay: 30
 
 # Ubuntu: pyenv from git. Arch: pyenv from pacman.
 - name: Install pyenv for this OS

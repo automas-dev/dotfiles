@@ -8,5 +8,7 @@
 
 - name: Install webots from the AUR
   ansible.builtin.command: yay -S --noconfirm --needed webots-bin
+  retries: 3
+  delay: 30
   when: webots_installed.rc != 0
   changed_when: true

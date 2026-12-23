@@ -10,6 +10,8 @@
         name:
           - bluez
           - bluez-utils
+      retries: 3
+      delay: 30
 
     # bluetooth.service only starts when there is an adapter, so without one
     # starting it would report a change on every run

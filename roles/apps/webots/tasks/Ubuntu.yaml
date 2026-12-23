@@ -17,3 +17,5 @@
   ansible.builtin.apt:
     update_cache: true
     name: webots
+  retries: 3
+  delay: 30

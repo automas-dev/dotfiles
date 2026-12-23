@@ -99,6 +99,14 @@ adds a main command, add it to `role_commands` in `molecule/shared/verify.yml`.
   `packages/neovim`) or use the vendor's own apt repo.
 - A second run must report no changes. Give every `command` or `shell` task
   `creates:`, `removes:` or `changed_when:`.
+- Give every task that uses the network `retries: 3` and `delay: 30`, package
+  installs included. Without `until`, Ansible retries until the task succeeds.
+  Make sure a retry does something: `creates:` is checked again before each
+  one, so it must name a path that only a finished install leaves behind, and
+  the command must exit non-zero when it fails (see `packages/node` and
+  `packages/neovim`). To limit a download that could hang, start the command
+  with `timeout 10m`, because the task keyword `timeout:` skips the retries.
+  Don't do that to a command that installs system packages.
 - Branch on `ansible_facts['distribution']` (`Ubuntu`, `Archlinux`). When a
   role differs a lot per OS, split it into per-OS task files instead of
   piling up `when:` blocks: `tasks/Ubuntu.yaml` and `tasks/Archlinux.yaml`,

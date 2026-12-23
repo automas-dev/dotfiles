@@ -7,6 +7,8 @@
       ansible.builtin.package:
         name: base-devel
         state: present
+      retries: 3
+      delay: 30
 
     - name: Clone Yay AUR
       ansible.builtin.git:
@@ -23,3 +25,5 @@
       args:
         chdir: "{{ yay_build_path }}"
         creates: /usr/bin/yay
+      retries: 3
+      delay: 30

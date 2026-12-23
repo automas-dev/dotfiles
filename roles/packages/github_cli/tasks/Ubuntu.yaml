@@ -15,9 +15,13 @@
     components: main
     signed_by: https://cli.github.com/packages/githubcli-archive-keyring.asc
     install_python_debian: true
+  retries: 3
+  delay: 30
 
 - name: Install GitHub CLI
   become: true
   ansible.builtin.apt:
     update_cache: true
     name: gh
+  retries: 3
+  delay: 30

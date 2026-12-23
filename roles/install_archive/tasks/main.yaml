@@ -47,6 +47,8 @@
   ansible.builtin.package:
     name: unzip
     state: present
+  retries: 3
+  delay: 30
   when: install_archive_url is search('\\.zip$')
 
 - name: Install xz for .tar.xz archives
@@ -54,6 +56,8 @@
   ansible.builtin.package:
     name: "{{ 'xz' if ansible_facts['distribution'] == 'Archlinux' else 'xz-utils' }}"
     state: present
+  retries: 3
+  delay: 30
   when: install_archive_url is search('\\.tar\\.xz$')
 
 # AppImages need FUSE 2 to run
@@ -64,6 +68,8 @@
       {{ 'fuse2' if ansible_facts['distribution'] == 'Archlinux'
          else ('libfuse2t64' if ansible_facts['distribution_major_version'] | int >= 24 else 'libfuse2') }}
     state: present
+  retries: 3
+  delay: 30
   when: install_archive_appimage
 
 - name: Download and extract {{ install_archive_name ~ ' ' ~ install_archive_version }}

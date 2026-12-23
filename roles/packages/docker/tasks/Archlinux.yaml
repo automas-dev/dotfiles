@@ -5,3 +5,5 @@
     name:
       - docker
       - docker-compose
+  retries: 3
+  delay: 30

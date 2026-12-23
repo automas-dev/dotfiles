@@ -1,6 +1,11 @@
 # The same roles site.yaml runs, without its --limit checks
 - name: Converge
   hosts: all
+  # Without these, git waits forever on a stalled download and never gets to
+  # retry. Give up when it stays under 1000 bytes a second for 60 seconds.
+  environment:
+    GIT_HTTP_LOW_SPEED_LIMIT: "1000"
+    GIT_HTTP_LOW_SPEED_TIME: "60"
   tasks:
     - name: Run roles
       ansible.builtin.include_role:

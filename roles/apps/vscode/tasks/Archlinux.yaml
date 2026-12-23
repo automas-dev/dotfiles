@@ -4,3 +4,5 @@
   ansible.builtin.package:
     name: code
     state: present
+  retries: 3
+  delay: 30

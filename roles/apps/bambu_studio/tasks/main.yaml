@@ -7,6 +7,8 @@
   ansible.builtin.package:
     state: present
     name: "{{ bambu_studio_packages }}"
+  retries: 3
+  delay: 30
 
 # The AppImage name has a build timestamp, so read it from the release.
 # A token raises GitHub's limit of 60 lookups an hour; no_log keeps it out

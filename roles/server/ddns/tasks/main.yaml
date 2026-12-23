@@ -10,6 +10,8 @@
   ansible.builtin.package:
     state: present
     name: ddclient
+  retries: 3
+  delay: 30
 
 - name: Configure /etc/ddclient/ddclient.conf
   become: true

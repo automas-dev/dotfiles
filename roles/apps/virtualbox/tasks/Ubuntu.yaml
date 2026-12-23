@@ -19,3 +19,5 @@
   ansible.builtin.apt:
     update_cache: true
     name: virtualbox-7.2
+  retries: 3
+  delay: 30

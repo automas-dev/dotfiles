@@ -3,15 +3,21 @@
   ansible.builtin.package:
     state: present
     name: "{{ desktop_apps_packages }}"
+  retries: 3
+  delay: 30
 
 - name: Install GNOME packages
   become: true
   ansible.builtin.package:
     state: present
     name: "{{ desktop_apps_gnome_packages }}"
+  retries: 3
+  delay: 30
   when: desktop_environment | default('gnome') == 'gnome'
 
 - name: Install flatpak apps
   become: true
   community.general.flatpak:
     name: "{{ desktop_apps_flatpaks }}"
+  retries: 3
+  delay: 30

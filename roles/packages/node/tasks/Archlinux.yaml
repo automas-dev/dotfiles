@@ -6,3 +6,5 @@
       - nodejs
       - npm
       - yarn
+  retries: 3
+  delay: 30

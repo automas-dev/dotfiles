@@ -34,22 +34,67 @@
   tags:
     - user_config
 
+# nvim exits 0 even when a plugin fails to install, so these tasks look for
+# missing plugins themselves. cquit makes nvim exit 1, and it also runs when
+# the check before it hits an error.
+- name: Check for missing plugins
+  ansible.builtin.command:
+    argv:
+      - "{{ neovim_nvim_bin }}"
+      - --headless
+      - "+if empty({{ neovim_missing_plugins }}) | qa | endif"
+      - +cquit
+  register: neovim_plugin_check
+  changed_when: false
+  failed_when: false
+  tags:
+    - user_config
+
 - name: Plugged Install
-  ansible.builtin.command: "{{ neovim_nvim_bin }} +'PlugInstall --sync' +qa"
-  args:
-    creates: "{{ neovim_config_path }}/plugged"
+  ansible.builtin.command:
+    argv:
+      - timeout
+      - 10m
+      - "{{ neovim_nvim_bin }}"
+      - --headless
+      - +PlugInstall --sync
+      - "+if empty({{ neovim_missing_plugins }}) | qa | endif"
+      - +cquit
+  when: neovim_plugin_check.rc | default(0) != 0
+  changed_when: true
+  retries: 3
+  delay: 30
   tags:
     - user_config
 
 # Installs the extensions listed in g:coc_global_extensions in the config.
 # Plain CocUpdate only starts the install, and nvim quits before it is done.
+- name: Check for missing CoC extensions
+  ansible.builtin.command:
+    argv:
+      - "{{ neovim_nvim_bin }}"
+      - --headless
+      - "+if empty({{ neovim_missing_extensions }}) | qa | endif"
+      - +cquit
+  register: neovim_extension_check
+  changed_when: false
+  failed_when: false
+  tags:
+    - user_config
+
 # On Ubuntu node comes from nvm, which is only on PATH after sourcing nvm.sh.
 - name: CoC Install
   ansible.builtin.shell: |
     if [ -s "$HOME/.nvm/nvm.sh" ]; then . "$HOME/.nvm/nvm.sh"; fi
-    {{ neovim_nvim_bin }} --headless +"execute 'CocInstall -sync' join(g:coc_global_extensions)" +qa
+    timeout 10m {{ neovim_nvim_bin }} --headless \
+      +{{ ("execute 'CocInstall -sync' join(" ~ neovim_missing_extensions ~ ")") | quote }} \
+      +{{ ("if empty(" ~ neovim_missing_extensions ~ ") | qa | endif") | quote }} \
+      +cquit
   args:
     executable: /bin/bash
-    creates: "{{ ansible_facts['env']['HOME'] }}/.config/coc/extensions/node_modules"
+  when: neovim_extension_check.rc | default(0) != 0
+  changed_when: true
+  retries: 3
+  delay: 30
   tags:
     - user_config

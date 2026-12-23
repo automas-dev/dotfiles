@@ -11,9 +11,13 @@
     dest: /tmp/claude-install.sh
     mode: "0755"
     force: true
+  retries: 3
+  delay: 30
   when: not claude_code_bin.stat.exists
 
 - name: Install Claude Code
-  ansible.builtin.command: /tmp/claude-install.sh stable
+  ansible.builtin.command: timeout 10m /tmp/claude-install.sh stable
+  retries: 3
+  delay: 30
   when: not claude_code_bin.stat.exists
   changed_when: true

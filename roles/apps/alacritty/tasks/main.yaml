@@ -6,6 +6,8 @@
       ansible.builtin.package:
         state: present
         name: alacritty
+      retries: 3
+      delay: 30
 
     - name: Create alacritty config folder
       ansible.builtin.file:

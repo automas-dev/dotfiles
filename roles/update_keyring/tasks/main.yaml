@@ -5,3 +5,5 @@
     name: archlinux-keyring
     # A stale keyring breaks every other pacman install, so always update it
     state: latest # noqa: package-latest
+  retries: 3
+  delay: 30

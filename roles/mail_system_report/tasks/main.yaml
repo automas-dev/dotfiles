@@ -3,6 +3,8 @@
   ansible.builtin.package:
     state: present
     name: apprise
+  retries: 3
+  delay: 30
 
 - name: Create user systemd folder
   ansible.builtin.file:
