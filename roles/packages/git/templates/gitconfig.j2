@@ -14,6 +14,14 @@
 [credential]
 	helper = cache
 
+# For GitHub over HTTPS, also use the GitHub CLI's sign-in when gh is installed.
+# gh auth setup-git writes something similar, but this file replaces it.
+[credential "https://github.com"]
+	helper = "!f() { command -v gh >/dev/null && gh auth git-credential \"$@\"; }; f"
+
+[credential "https://gist.github.com"]
+	helper = "!f() { command -v gh >/dev/null && gh auth git-credential \"$@\"; }; f"
+
 [push]
 	default = simple
 	followTags = true
