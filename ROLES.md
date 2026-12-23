@@ -361,7 +361,7 @@ Depends on: `package_cache`
 
 Install the GitHub CLI (gh)
 
-Uses GitHub's apt repo on Ubuntu, so new versions come with system updates. Doesn't sign in; run gh auth login once afterwards. The git config from packages/git then uses that sign-in for GitHub over HTTPS.
+Uses GitHub's apt repo on Ubuntu, so new versions come with system updates. Doesn't sign in; run gh auth login once afterwards. To use that sign-in for git over HTTPS, say yes when it asks to authenticate Git, or run gh auth setup-git later. Both save the setting in ~/.gitconfig.
 
 Depends on: `package_cache`
 
