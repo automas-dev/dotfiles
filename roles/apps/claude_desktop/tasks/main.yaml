@@ -13,6 +13,13 @@
         group: root
         mode: "0644"
 
+    # A .deb installed by hand has already written it, and the setting above
+    # doesn't remove it.
+    - name: Remove the apt repo added by the Claude Desktop package
+      ansible.builtin.file:
+        path: /etc/apt/sources.list.d/claude-desktop.list
+        state: absent
+
     - name: Add Claude Desktop apt repo
       ansible.builtin.deb822_repository:
         name: claude-desktop
