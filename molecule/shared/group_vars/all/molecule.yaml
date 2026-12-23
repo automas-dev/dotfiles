@@ -1,0 +1,5 @@
+# Settings for the tests only, on top of the linked main.yaml.
+# These downloads are sometimes refused on GitHub's runners, so wait longer
+# between retries than a real machine does.
+install_archive_retry_delay: 120
+virtualbox_retry_delay: 120

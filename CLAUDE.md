@@ -44,8 +44,8 @@ file is the rules for changing the repo.
 - `molecule/`: container tests. Scenarios `desktop` (Ubuntu 26.04),
   `server` (Ubuntu 24.04 and 26.04) and `arch` run each group's
   `machine_roles` twice and check a few commands. `molecule/shared/` holds
-  the shared playbooks, the image and links to each group's `main.yaml`
-  (never a vault).
+  the shared playbooks, the image, links to each group's `main.yaml`
+  (never a vault) and test-only settings in `group_vars/all/molecule.yaml`.
 - `os/`: Arch Linux base install scripts. `post-clone.sh` installs Ansible
   and the git hooks.
 
@@ -68,7 +68,8 @@ Never run a playbook against a real machine to test a change. Use
 and push to main. Its `lint` job runs vault-check, lint and docs-check; run all
 three before pushing. Its `molecule` job calls the `molecule` workflow, which
 runs the three scenarios and also runs on its own weekly to catch upstream
-changes. `increment_version` releases from main once both have passed. The
+changes. Only one `molecule` run goes at a time across the repo; the others
+queue. `increment_version` releases from main once both have passed. The
 `check` job is the one the branch ruleset requires: it passes only when every
 other job succeeded. Add any new job to its `needs`.
 A role must pass in a container: a second run reports no changes. When a role

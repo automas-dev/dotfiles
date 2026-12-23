@@ -2,3 +2,7 @@ argument_specs:
   main:
     description:
       - Adds the user to the vboxusers group. Fails on Arch on purpose because the Arch steps were never written.
+    options:
+      virtualbox_retry_delay:
+        type: int
+        description: Seconds to wait before retrying a failed download of the apt repo's signing key

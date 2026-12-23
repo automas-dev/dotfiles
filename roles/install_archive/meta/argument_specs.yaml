@@ -40,3 +40,6 @@ argument_specs:
           Desktop entry with name (the version is added unless replacing), and
           optional comment, icon (absolute or inside the app folder) and
           categories
+      install_archive_retry_delay:
+        type: int
+        description: Seconds to wait before retrying a failed download

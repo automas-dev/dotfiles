@@ -153,6 +153,10 @@ Adds the user to the vboxusers group. Fails on Arch on purpose because the Arch 
 
 Depends on: `package_cache`
 
+| Input | Type | Required | Default | Description |
+| --- | --- | --- | --- | --- |
+| `virtualbox_retry_delay` | int | no | `30` | Seconds to wait before retrying a failed download of the apt repo's signing key |
+
 ## apps/vscode
 
 Install VS Code (Microsoft's apt repo on Ubuntu, Code - OSS on Arch)
@@ -275,6 +279,7 @@ Used by other roles with include_role, not listed for machines. Installs into ~/
 | `install_archive_replace` | bool | no | `False` | Replace the installed version instead of installing beside it |
 | `install_archive_links` | list | no | `[]` | Extra links, each with src (path inside the app folder) and dest (absolute path). Their folders are created. |
 | `install_archive_desktop` | dict | no | `{}` | Desktop entry with name (the version is added unless replacing), and optional comment, icon (absolute or inside the app folder) and categories |
+| `install_archive_retry_delay` | int | no | `30` | Seconds to wait before retrying a failed download |
 
 ## local_bin
 

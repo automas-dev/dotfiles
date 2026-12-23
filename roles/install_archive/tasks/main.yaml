@@ -80,7 +80,7 @@
       register: install_archive_download
       until: install_archive_download is succeeded
       retries: 3
-      delay: 30
+      delay: "{{ install_archive_retry_delay }}"
 
     - name: Extract {{ install_archive_name ~ ' ' ~ install_archive_version }}
       ansible.builtin.unarchive:
