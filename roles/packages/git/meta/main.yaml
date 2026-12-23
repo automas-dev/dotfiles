@@ -1,6 +1,6 @@
 galaxy_info:
   author: automas-dev
-  description: Install git and git-lfs and write ~/.gitconfig
+  description: Install git and git-lfs and write ~/.config/git/config
   license: none
   min_ansible_version: '2.16'
   platforms:
