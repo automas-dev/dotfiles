@@ -242,7 +242,8 @@ The containers run systemd, so they need Docker with cgroup v2 (any recent
 Linux). Roles a host adds with `roles_extra` aren't tested, and the tests never
 read a vault. GitHub Actions runs all three on every PR and push to main, and
 every Monday so that upstream changes (renamed packages, moved downloads, new
-releases) show up even when nothing here changed.
+releases) show up even when nothing here changed. Only one runs at a
+time and the rest queue. A new push to a PR cancels that PR's older run.
 
 ## sudo-rs
 

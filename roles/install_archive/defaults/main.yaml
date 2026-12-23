@@ -3,3 +3,4 @@ install_archive_checksum: ""
 install_archive_bin: ""
 install_archive_links: []
 install_archive_desktop: {}
+install_archive_retry_delay: 30
