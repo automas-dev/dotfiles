@@ -14,8 +14,8 @@
 [credential]
 	helper = cache
 
-# For GitHub over HTTPS, also use the GitHub CLI's sign-in when gh is installed.
-# gh auth setup-git writes something similar, but this file replaces it.
+# Use the GitHub CLI's sign-in for GitHub over HTTPS when gh is installed.
+# This does the job of gh auth setup-git, so there's no need to run that.
 [credential "https://github.com"]
 	helper = !command -v gh >/dev/null && gh auth git-credential
 
