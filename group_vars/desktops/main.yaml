@@ -12,6 +12,7 @@ roles_desktop:
   # Base
   - packages/base
   - packages/git
+  - packages/github_cli
   - packages/yay
   - update_all
 
