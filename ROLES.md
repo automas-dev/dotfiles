@@ -38,7 +38,7 @@
 | [packages/bluetooth](#packagesbluetooth) | Install bluez and enable bluetooth | ArchLinux |
 | [packages/claude_code](#packagesclaude_code) | Install the Claude Code CLI | Ubuntu, ArchLinux |
 | [packages/docker](#packagesdocker) | Install Docker and add the user to the docker group | Ubuntu, ArchLinux |
-| [packages/git](#packagesgit) | Install git and git-lfs and write ~/.gitconfig | Ubuntu, ArchLinux |
+| [packages/git](#packagesgit) | Install git and git-lfs and write ~/.config/git/config | Ubuntu, ArchLinux |
 | [packages/neovim](#packagesneovim) | Install neovim and clone the dotfiles-nvim config | Ubuntu, ArchLinux |
 | [packages/node](#packagesnode) | Install Node.js (nvm on Ubuntu, packages on Arch) | Ubuntu, ArchLinux |
 | [packages/pipx](#packagespipx) | Install pipx | Ubuntu, ArchLinux |
@@ -345,14 +345,16 @@ Depends on: `package_cache`
 
 ## packages/git
 
-Install git and git-lfs and write ~/.gitconfig
+Install git and git-lfs and write ~/.config/git/config
+
+Settings for one machine go in ~/.gitconfig, which overrides ~/.config/git/config. git config --global and gh write there too, and the role leaves it alone. The one exception is the first run, which backs up an existing ~/.gitconfig beside the original and starts a new one, because older versions of this role wrote their settings there. Copy any lines you added back from the backup.
 
 Depends on: `package_cache`
 
 | Input | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
-| `git_user_name` | str | no | `Thomas Harrison` | user.name in ~/.gitconfig |
-| `git_user_email` | str | no | `theharrisoncrafter@gmail.com` | user.email in ~/.gitconfig |
+| `git_user_name` | str | no | `Thomas Harrison` | user.name in ~/.config/git/config |
+| `git_user_email` | str | no | `theharrisoncrafter@gmail.com` | user.email in ~/.config/git/config |
 
 ## packages/neovim
 
