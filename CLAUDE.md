@@ -70,9 +70,9 @@ three before pushing. Its `molecule` job calls the `molecule` workflow, which
 runs the three scenarios and also runs on its own weekly to catch upstream
 changes. Only one `molecule` run goes at a time across the repo; the others
 queue. A new push to a PR cancels that PR's older `ci` run; runs on main are
-never cancelled. `increment_version` releases from main once both have passed. The
-`check` job is the one the branch ruleset requires: it passes only when every
-other job succeeded. Add any new job to its `needs`.
+never cancelled. `increment_version` releases from main once both have passed.
+The `check` job is the one the branch ruleset requires: it passes only when
+every other job succeeded. Add any new job to its `needs`.
 A role must pass in a container: a second run reports no changes. When a role
 adds a main command, add it to `role_commands` in `molecule/shared/verify.yml`.
 
