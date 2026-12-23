@@ -36,7 +36,9 @@
 
 # nvim exits 0 even when a plugin fails to install, so these tasks look for
 # missing plugins themselves. cquit makes nvim exit 1, and it also runs when
-# the check before it hits an error.
+# the check before it hits an error. PlugUpdate also installs, and unlike
+# PlugInstall it repairs a plugin left on the wrong branch. Naming the plugins
+# keeps it from updating the others.
 - name: Check for missing plugins
   ansible.builtin.command:
     argv:
@@ -57,7 +59,7 @@
       - 10m
       - "{{ neovim_nvim_bin }}"
       - --headless
-      - +PlugInstall --sync
+      - "+execute 'PlugUpdate --sync' join(keys({{ neovim_missing_plugins }}))"
       - "+if empty({{ neovim_missing_plugins }}) | qa | endif"
       - +cquit
   when: neovim_plugin_check.rc | default(0) != 0

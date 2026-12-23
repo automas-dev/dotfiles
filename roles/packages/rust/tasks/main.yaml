@@ -9,12 +9,18 @@
   retries: 3
   delay: 30
 
-# rustup writes ~/.cargo/env before it downloads the toolchain, so check for
-# the toolchain. Otherwise a retry would be skipped.
+# Checked once here rather than with creates, which is checked again before
+# each retry: the installer adds rustup before it downloads the toolchain, so
+# a retry would be skipped.
+- name: Check for rustup
+  ansible.builtin.stat:
+    path: "{{ ansible_facts['env']['HOME'] }}/.cargo/bin/rustup"
+  register: rustup_bin
+
 - name: Install rustup
   ansible.builtin.command: /tmp/sh.rustup.rs -y
-  args:
-    creates: "{{ ansible_facts['env']['HOME'] }}/.rustup/toolchains/stable-*"
+  when: not rustup_bin.stat.exists
+  changed_when: true
   retries: 3
   delay: 30
 

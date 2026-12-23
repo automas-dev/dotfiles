@@ -13,6 +13,10 @@ neovim_nvim_bin: >-
 neovim_config_git_url: https://github.com/automas-dev/dotfiles-nvim.git
 neovim_config_path: "{{ ansible_facts['env']['HOME'] }}/.config/nvim"
 
-# Vimscript lists of what the config asks for but isn't installed
-neovim_missing_plugins: filter(values(g:plugs), '!isdirectory(v:val.dir)')
+# Vimscript for what the config asks for but isn't installed. A plugin that is
+# not on the branch the config names counts too, because vim-plug only switches
+# branches after it has cloned every plugin.
+neovim_missing_plugins: >-
+  filter(copy(g:plugs), '!isdirectory(v:val.dir)
+  || (v:val.branch != "" && readfile(v:val.dir . ".git/HEAD")[0] !=# "ref: refs/heads/" . v:val.branch)')
 neovim_missing_extensions: filter(copy(g:coc_global_extensions), '!isdirectory(coc#util#extension_root() . "/node_modules/" . v:val)')

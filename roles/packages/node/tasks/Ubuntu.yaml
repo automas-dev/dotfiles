@@ -25,7 +25,8 @@
   retries: 3
   delay: 30
 
-# -b stops nvm from compiling Node, which is slow, when the download fails
+# -b stops nvm from compiling Node, which is slow, when the download fails.
+# A failed install can leave an empty version folder, so look for node itself.
 - name: Install Node
   ansible.builtin.command:
     argv:
@@ -34,7 +35,7 @@
       - bash
       - -c
       - "source {{ ansible_facts['env']['HOME'] }}/.nvm/nvm.sh && nvm install -b {{ node_version }}"
-    creates: "{{ ansible_facts['env']['HOME'] }}/.nvm/versions/node"
+    creates: "{{ ansible_facts['env']['HOME'] }}/.nvm/versions/node/*/bin/node"
   retries: 3
   delay: 30
 
